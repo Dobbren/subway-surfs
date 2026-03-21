@@ -515,8 +515,16 @@
       window.location.reload();
     }
 
+    function fadeAndNavigate(url) {
+      var overlay = document.getElementById('transition-overlay');
+      overlay.classList.add('active');
+      setTimeout(function() {
+        try { window.top.location.href = url; } catch(e) { window.location.href = url; }
+      }, 600);
+    }
+
     function goToMenu() {
-      try { window.top.location.href = '/'; } catch(e) { window.location.href = '/'; }
+      fadeAndNavigate('/');
     }
 
     function initCoinMonitor() {
