@@ -247,46 +247,46 @@ const WithdrawPage = () => {
 
       {/* Step: Failure */}
       {step === "failure" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
+        <div className={`${modalClasses} w-[90%] max-w-[450px] p-5`}>
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
             ERRO
           </div>
-          <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center mx-auto mb-4 mt-4 border-4 border-subway-dark shadow-[0_5px_0_hsl(var(--subway-dark))]">
-            <span className="text-4xl">⚠️</span>
+          <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center mx-auto mb-2 mt-2 border-[3px] border-subway-dark shadow-[0_3px_0_hsl(var(--subway-dark))]">
+            <span className="text-2xl">⚠️</span>
           </div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
-          <p className="text-sm font-extrabold text-muted-foreground mb-5">Código de erro: #TRF-4092</p>
+          <h1 className="font-display text-lg text-card-foreground uppercase mb-0.5">Falha na Transferência</h1>
+          <p className="text-xs font-extrabold text-muted-foreground mb-3">Código de erro: #TRF-4092</p>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-4 mb-5 text-left text-sm text-card-foreground leading-relaxed">
-            <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> via <span className="font-black">{selectedMethod === "express" ? "Multicaixa Express" : "Transferência IBAN"}</span> foi bloqueada pelo sistema de segurança bancária. É necessário verificar a identidade do titular para liberar o pagamento.
-          </div>
-
-          <div className="bg-subway-gray border-[3px] border-input rounded-2xl overflow-hidden mb-5">
-            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
-              <span className="text-sm font-bold text-muted-foreground">Status</span>
-              <span className="font-black text-accent text-sm uppercase">BLOQUEADO</span>
-            </div>
-            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
-              <span className="text-sm font-bold text-muted-foreground">Método</span>
-              <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? "Multicaixa Express" : "Transferência IBAN"}</span>
-            </div>
-            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
-              <span className="text-sm font-bold text-muted-foreground">Destino</span>
-              <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
-            </div>
-            <div className="flex justify-between items-center px-4 py-3">
-              <span className="text-sm font-bold text-muted-foreground">Valor Retido</span>
-              <span className="font-black text-accent text-sm">{amountFormatted}</span>
-            </div>
+          <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi bloqueada pelo sistema de segurança bancária.
           </div>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-4 mb-6 text-left text-sm font-bold text-card-foreground leading-relaxed">
-            💡 Este bloqueio é uma medida de segurança do Banco Nacional de Angola para proteger sua conta. Resolva na próxima etapa para liberar o saque.
+          <div className="bg-subway-gray border-[3px] border-input rounded-xl overflow-hidden mb-3">
+            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
+              <span className="text-xs font-bold text-muted-foreground">Status</span>
+              <span className="font-black text-accent text-xs uppercase">BLOQUEADO</span>
+            </div>
+            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
+              <span className="text-xs font-bold text-muted-foreground">Método</span>
+              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? "Express" : "IBAN"}</span>
+            </div>
+            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
+              <span className="text-xs font-bold text-muted-foreground">Destino</span>
+              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
+            </div>
+            <div className="flex justify-between items-center px-3 py-2">
+              <span className="text-xs font-bold text-muted-foreground">Valor Retido</span>
+              <span className="font-black text-accent text-xs">{amountFormatted}</span>
+            </div>
+          </div>
+
+          <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-4 text-left text-xs font-bold text-card-foreground leading-relaxed">
+            💡 Bloqueio de segurança do BNA. Resolva na próxima etapa.
           </div>
 
           <button
             onClick={() => setStep("security")}
-            className="w-full bg-accent text-accent-foreground border-4 border-subway-dark rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(var(--subway-dark))] active:translate-y-[5px] active:shadow-none transition-all"
+            className="w-full bg-accent text-accent-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] active:translate-y-[4px] active:shadow-none transition-all"
           >
             🔓 RESOLVER BLOQUEIO
           </button>
