@@ -10831,14 +10831,17 @@
           var t = this,
             e = this.app.game.stats.score;
           (this.app.user.coins = this.app.game.stats.coins),
+            e > this.app.user.score && (this.app.user.score = e);
+          // Skip native gameover section if custom overlay is active
+          if (typeof window.__showCustomGameOver !== "function") {
             e > this.app.user.score
-              ? ((this.app.user.score = e),
-                nn.a.SDK.happyTime(1),
+              ? (nn.a.SDK.happyTime(1),
                 nn.a.hangout.saveHighscore(this.app.user.name, e).then(function () {
                   t.app.sections.open("gameover");
                 }))
-              : this.app.sections.open("gameover"),
-            this.app.user.save();
+              : this.app.sections.open("gameover");
+          }
+          this.app.user.save();
         }),
         (n.revive = function () {
           this.updateView();
