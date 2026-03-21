@@ -300,12 +300,7 @@ const WithdrawPage = () => {
           <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-secondary-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
             SEGURANÇA
           </div>
-          <div className="w-14 h-14 rounded-full border-[3px] border-secondary bg-subway-gray flex items-center justify-center mx-auto mb-2 mt-2 shadow-[0_3px_0_hsl(var(--subway-dark))]">
-            <div className="text-center">
-              <span className="text-base">⭐</span>
-              <div className="text-[8px] font-black text-secondary">BNA</div>
-            </div>
-          </div>
+          <img src={bnaLogo} alt="BNA" className="w-14 h-14 rounded-full border-[3px] border-secondary object-cover mx-auto mb-2 mt-2 shadow-[0_3px_0_hsl(var(--subway-dark))]" />
           <h1 className="font-display text-lg text-secondary uppercase mb-0.5">Protocolo de Segurança</h1>
           <p className="text-xs font-extrabold text-muted-foreground mb-3">Google Pay Angola & BNA</p>
 
