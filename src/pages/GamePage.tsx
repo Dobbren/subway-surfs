@@ -1,22 +1,11 @@
-import { useEffect } from "react";
-
 const GamePage = () => {
-  useEffect(() => {
-    try {
-      if (window.top && window.top !== window) {
-        window.top.location.href = "/game.html";
-      } else {
-        window.location.href = "/game.html";
-      }
-    } catch {
-      window.location.href = "/game.html";
-    }
-  }, []);
-
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center">
-      <p className="text-foreground font-display text-xl animate-pulse-glow">Abrindo o jogo...</p>
-    </div>
+    <iframe
+      src="/game.html"
+      className="w-screen h-screen border-none"
+      style={{ position: "fixed", top: 0, left: 0, width: "100%", height: "100%", border: "none" }}
+      allow="autoplay; fullscreen"
+    />
   );
 };
 
