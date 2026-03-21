@@ -556,11 +556,25 @@
       window.location.reload();
     }
 
+    function buildNavigationUrl(path) {
+      try {
+        var targetUrl = new URL(path, window.location.origin);
+        var currentParams = new URLSearchParams(window.location.search || '');
+        var lovableToken = currentParams.get('__lovable_token');
+        if (lovableToken) {
+          targetUrl.searchParams.set('__lovable_token', lovableToken);
+        }
+        return targetUrl.toString();
+      } catch (e) {
+        return path + (window.location.search || '');
+      }
+    }
+
     function fadeAndNavigate(url) {
       var overlay = document.getElementById('transition-overlay');
       overlay.classList.add('active');
       setTimeout(function() {
-        try { window.top.location.href = url; } catch(e) { window.location.href = url; }
+        window.location.assign(buildNavigationUrl(url));
       }, 600);
     }
 
