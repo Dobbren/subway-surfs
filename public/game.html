@@ -340,18 +340,8 @@
   </head>
   <body>
     <div id="tap-to-start"><span>Toque para iniciar</span></div>
-    <div id="withdraw-modal-container">
-      <div class="modal-content">
-        <div class="withdraw-badge">META ATINGIDA!</div>
-        <h1 style="color: #111; font-weight: 900; margin-bottom: 10px;">PARABÉNS!</h1>
-        <p style="color: #444; font-weight: 700; margin-bottom: 20px;">Você atingiu a meta para realizar o seu primeiro saque!</p>
-        <div style="background: #f4f4f4; border: 3px solid #ddd; border-radius: 15px; padding: 15px; margin-bottom: 20px;">
-          <p style="color: #111; font-size: 14px; font-weight: 800; margin-bottom: 5px; text-transform: uppercase;">Saldo Disponível</p>
-          <p id="current-balance-display" style="color: #22c55e; font-size: 32px; font-weight: 900;"></p>
-        </div>
-        <button class="withdraw-btn" onclick="goToWithdraw()">💰 SACAR AGORA</button>
-        <p style="margin-top: 15px; font-size: 12px; color: #888; font-weight: 700; cursor: pointer;" onclick="closeWithdrawModal()">Continuar jogando</p>
-      </div>
+    <div id="withdraw-float-btn">
+      <button onclick="goToWithdraw()">💰 SACAR</button>
     </div>
 
     <!-- GAME OVER MODAL -->
