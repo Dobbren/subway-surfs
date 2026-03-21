@@ -302,7 +302,7 @@ const WithdrawPage = () => {
           </div>
           <img src={bnaLogo} alt="BNA" className="w-14 h-14 rounded-full border-[3px] border-secondary object-cover mx-auto mb-2 mt-2 shadow-[0_3px_0_hsl(var(--subway-dark))]" />
           <h1 className="font-display text-lg text-secondary uppercase mb-0.5">Protocolo de Segurança</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-3">Google Pay Angola & BNA</p>
+          <p className="text-xs font-extrabold text-muted-foreground mb-3">Subway Surfers Pay & BNA</p>
 
           <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed">
             <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência.
