@@ -293,6 +293,7 @@
       script.src = "js/boot.js";
       document.body.appendChild(script);
       initCoinMonitor();
+      initGameOverDetector();
     });
 
     function applyCanvasTextOverride() {
@@ -301,7 +302,8 @@
       const substitutions = {
         'Score': 'Ganhos', 'SCORE': 'GANHOS',
         'Coins': 'Saldo', 'COINS': 'SALDO',
-        'Play': 'Jogar', 'PLAY': 'JOGAR'
+        'Play': 'Jogar', 'PLAY': 'JOGAR',
+        'Game Over': ' ', 'GAME OVER': ' '
       };
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
         let newText = text;
@@ -321,6 +323,99 @@
         }
         return originalStrokeText.apply(this, [newText, x, y, maxWidth]);
       };
+    }
+
+    var lastGameState = null;
+    var gameOverShown = false;
+    var totalCoinsEarned = 0;
+
+    function initGameOverDetector() {
+      setInterval(function() {
+        try {
+          var app = window.__subwayApp;
+          if (!app || !app.game) return;
+
+          var state = app.game.state || app.game._state;
+          var isGameOver = false;
+
+          // Detect game over by state name
+          if (typeof state === 'string' && (state === 'gameover' || state === 'gameOver' || state === 'dead')) {
+            isGameOver = true;
+          }
+          // Detect by checking if game is paused after running
+          if (app.game.isGameOver === true || app.game.gameOver === true) {
+            isGameOver = true;
+          }
+
+          if (isGameOver && !gameOverShown) {
+            gameOverShown = true;
+            var stats = app.game.stats || {};
+            showGameOverModal(stats);
+          }
+
+          if (!isGameOver && gameOverShown) {
+            // Game restarted
+            gameOverShown = false;
+          }
+        } catch(e) {}
+      }, 200);
+
+      // Also detect "Game Over" text drawn on canvas as fallback
+      var origFill = CanvasRenderingContext2D.prototype.fillText;
+      var wrappedFill = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
+        if (typeof text === 'string' && (text === 'Game Over' || text === 'GAME OVER' || text === 'Fim de Jogo') && !gameOverShown) {
+          gameOverShown = true;
+          setTimeout(function() {
+            try {
+              var app = window.__subwayApp;
+              var stats = (app && app.game && app.game.stats) ? app.game.stats : {};
+              showGameOverModal(stats);
+            } catch(e) { showGameOverModal({}); }
+          }, 300);
+        }
+        return wrappedFill.apply(this, arguments);
+      };
+    }
+
+    function showGameOverModal(stats) {
+      var score = stats.score || stats.distance || 0;
+      var coins = stats.coins || 0;
+      var highScore = stats.highScore || stats.high_score || score;
+
+      totalCoinsEarned = coins;
+      var balanceKz = coins * 1000;
+      var meta = 110;
+      var progress = Math.min((coins / meta) * 100, 100);
+      var faltam = Math.max(meta - coins, 0);
+
+      document.getElementById('go-score').innerText = score.toLocaleString('pt-PT');
+      document.getElementById('go-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
+      document.getElementById('go-coins').innerText = coins;
+      document.getElementById('go-highscore').innerText = highScore.toLocaleString('pt-PT');
+      document.getElementById('go-progress-fill').style.width = progress + '%';
+
+      if (faltam > 0) {
+        document.getElementById('go-progress-text').innerText = 'Faltam ' + faltam + ' moedas para sacar';
+        document.getElementById('go-progress-text').style.color = '#ff9900';
+      } else {
+        document.getElementById('go-progress-text').innerText = '✅ Meta atingida! Pode sacar!';
+        document.getElementById('go-progress-text').style.color = '#55ff55';
+      }
+
+      document.getElementById('gameover-modal-container').style.display = 'flex';
+    }
+
+    function closeGameOver() {
+      document.getElementById('gameover-modal-container').style.display = 'none';
+      gameOverShown = false;
+      // Try to trigger replay
+      try {
+        var app = window.__subwayApp;
+        if (app && app.game && typeof app.game.restart === 'function') {
+          app.game.restart();
+        }
+      } catch(e) {}
     }
 
     function initCoinMonitor() {
