@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import expressIcon from "@/assets/express-icon.png";
 import multicaixaIcon from "@/assets/multicaixa-icon.png";
 
-type Step = "bonus" | "choose" | "form" | "processing" | "confirmed" | "activation";
+type Step = "bonus" | "choose" | "form" | "processing" | "failure" | "security" | "activation";
 
 const BANKS = ["BAI", "BFA", "BIC", "Atlântico", "BMA", "BNI", "SOL", "Caixa Angola", "Standard Bank", "Outro"];
 
