@@ -99,7 +99,7 @@ const WithdrawPage = () => {
     if (selectedMethod === "express") {
       return `📱 MÉTODO: Multicaixa Express\n📞 NÚMERO: ${expressPhone}`;
     }
-    return `🏦 MÉTODO: Transferência IBAN\n👤 NOME: ${ibanName}\n🔢 IBAN: ${ibanCode}`;
+    return `🏦 MÉTODO: Transferência IBAN\n👤 TITULAR: ${ibanName}\n🏦 BANCO: ${ibanBank}\n🔢 IBAN: AO06 ${ibanCode}`;
   };
 
   const modalClasses = "relative z-10 bg-card border-4 border-subway-dark rounded-3xl p-8 shadow-[0_10px_0_hsl(var(--subway-dark))] text-center animate-pop-in";
