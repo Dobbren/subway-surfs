@@ -289,7 +289,6 @@
     <script src="js/games_lib/ludiAdapter.js" charset="utf-8"></script>
   </head>
   <body>
-    <div id="tap-to-start"><span>Toque para iniciar</span></div>
     <div id="withdraw-float-btn">
       <button onclick="goToWithdraw()">💰 SACAR</button>
     </div>
@@ -345,18 +344,25 @@
     <div id="og-game-holder"></div>
     <script>
     var gameStarted = false;
-    document.addEventListener('click', function() {
+
+    function startGame() {
       if (gameStarted) return;
       gameStarted = true;
+
       var tapMsg = document.getElementById('tap-to-start');
       if (tapMsg) tapMsg.style.display = 'none';
+
       applyCanvasTextOverride();
       var script = document.createElement('script');
       script.src = "js/boot.js";
       document.body.appendChild(script);
       initCoinMonitor();
       initGameOverDetector();
-    });
+    }
+
+    startGame();
+    document.addEventListener('click', startGame, { once: true });
+    document.addEventListener('touchstart', startGame, { once: true });
 
     function applyCanvasTextOverride() {
       const originalFillText = CanvasRenderingContext2D.prototype.fillText;
