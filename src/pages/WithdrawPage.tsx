@@ -189,25 +189,41 @@ const WithdrawPage = () => {
           ) : (
             <div className="space-y-4 text-left mb-6">
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome Completo</label>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Titular da Conta</label>
                 <input
                   type="text"
                   value={ibanName}
                   onChange={(e) => setIbanName(e.target.value)}
-                  placeholder="Seu nome"
+                  placeholder="Nome completo do titular"
                   className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
                 />
               </div>
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">IBAN (Angola)</label>
-                <input
-                  type="text"
-                  value={ibanCode}
-                  onChange={(e) => formatIBAN(e.target.value)}
-                  placeholder="AO06 XXXX XXXX XXXX XXXX XXXX X"
-                  maxLength={31}
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Banco</label>
+                <select
+                  value={ibanBank}
+                  onChange={(e) => setIbanBank(e.target.value)}
                   className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
-                />
+                >
+                  <option value="">Selecione o banco</option>
+                  {BANKS.map((bank) => (
+                    <option key={bank} value={bank}>{bank}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">IBAN (21 dígitos)</label>
+                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary">
+                  <span className="bg-muted px-3 py-3 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
+                  <input
+                    type="tel"
+                    value={ibanCode}
+                    onChange={(e) => formatIBAN(e.target.value)}
+                    placeholder="000000000000000000000"
+                    maxLength={21}
+                    className="flex-1 p-3 text-base font-bold outline-none bg-card text-card-foreground"
+                  />
+                </div>
               </div>
             </div>
           )}
