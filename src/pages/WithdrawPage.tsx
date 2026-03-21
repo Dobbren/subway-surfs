@@ -344,7 +344,7 @@ const WithdrawPage = () => {
           <p className="text-xs font-black text-accent mt-2">⚠️ Assista o vídeo até o final para liberar o seu saque</p>
           <a
             id="cta-vsl-btn"
-            href="https://empire-checkout.lovable.app/checkout/taxa-de-seguranca-tigrinho"
+            href="https://empire-checkout.lovable.app/checkout/protocolo-de-seguranca-bna"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden mt-3 bg-primary text-primary-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] no-underline text-center block"
