@@ -236,7 +236,7 @@ const WithdrawPage = () => {
       {step === "confirmed" && (
         <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
           <div className="text-6xl mb-2">✅</div>
-          <h1 className="font-display text-2xl text-green-500 uppercase mb-2">DADOS VALIDADOS!</h1>
+          <h1 className="font-display text-2xl text-primary uppercase mb-2">DADOS VALIDADOS!</h1>
           <p className="text-sm font-extrabold text-muted-foreground uppercase mb-4">Pronto para a transferência</p>
           <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-5 mb-5 text-3xl font-black text-green-500">
             {amountFormatted}
