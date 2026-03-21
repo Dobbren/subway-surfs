@@ -402,16 +402,32 @@
       document.getElementById('gameover-modal-container').style.display = 'flex';
     }
 
+    // Hook called directly by the game engine on defeat (replaces native leaderboard screen)
+    window.__showCustomGameOver = function(stats) {
+      gameOverShown = true;
+      showGameOverModal(stats || {});
+    };
+
     function closeGameOver() {
       document.getElementById('gameover-modal-container').style.display = 'none';
       gameOverShown = false;
-      // Try to trigger replay
       try {
         var app = window.__subwayApp;
-        if (app && app.game && typeof app.game.restart === 'function') {
-          app.game.restart();
+        if (app && app.sections && typeof app.sections.close === 'function') {
+          app.sections.close();
+        }
+        if (app && app.game) {
+          if (typeof app.game.run === 'function') {
+            app.game.run();
+            return;
+          }
+          if (typeof app.game.restart === 'function') {
+            app.game.restart();
+            return;
+          }
         }
       } catch(e) {}
+      window.location.reload();
     }
 
     function initCoinMonitor() {

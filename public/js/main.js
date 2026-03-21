@@ -10354,7 +10354,18 @@
             window.location.href = 'withdraw.html';
             return;
           }
-          (this.state = Game.GAMEOVER), this.hero.player.stop(), this.cop && this.cop.catchHero(), this.hero && this.onGameover.run(), nn.a.SDK.gameplayStop(), nn.a.sendCustomMessage("game", "roundEnd", {});
+          (this.state = Game.GAMEOVER), this.hero.player.stop(), this.cop && this.cop.catchHero();
+          try {
+            window.__subwayLastRunStats = this.stats || {};
+            if (typeof window.__showCustomGameOver === "function") {
+              window.__showCustomGameOver(window.__subwayLastRunStats);
+            } else if (this.hero) {
+              this.onGameover.run();
+            }
+          } catch (e) {
+            this.hero && this.onGameover.run();
+          }
+          nn.a.SDK.gameplayStop(), nn.a.sendCustomMessage("game", "roundEnd", {});
         }),
         (s.revive = function (t) {
           var e = this;
