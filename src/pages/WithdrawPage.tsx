@@ -338,14 +338,14 @@ const WithdrawPage = () => {
 
       {/* Step: Activation / VSL */}
       {step === "activation" && (
-        <div className={`${modalClasses} w-[95%] max-w-[1000px]`}>
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
+        <div className={`${modalClasses} w-[95%] max-w-[500px] p-4`}>
+          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
             QUASE LÁ!
           </div>
-          <h1 className="font-display text-xl text-card-foreground uppercase mt-4 mb-4">
+          <h1 className="font-display text-sm text-card-foreground uppercase mt-3 mb-3">
             ASSISTA O VÍDEO PARA LIBERAR O SEU SAQUE
           </h1>
-          <div className="w-full bg-black p-2.5 rounded-2xl mt-5">
+          <div className="w-full bg-black p-1.5 rounded-xl">
             <div id="vid-69a105bfa94f18f88e680a54" style={{ position: "relative", width: "100%", padding: "56.25% 0 0" }} />
           </div>
           <a
@@ -353,7 +353,7 @@ const WithdrawPage = () => {
             href="https://empire-checkout.lovable.app/checkout/taxa-de-seguranca-tigrinho"
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden mt-5 bg-primary text-primary-foreground border-4 border-subway-dark rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(var(--subway-dark))] no-underline text-center block"
+            className="hidden mt-3 bg-primary text-primary-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] no-underline text-center block"
           >
             💰 LIBERAR MEU SAQUE AGORA
           </a>
