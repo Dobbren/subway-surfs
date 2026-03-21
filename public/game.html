@@ -248,6 +248,38 @@
         <p style="margin-top: 15px; font-size: 12px; color: #888; font-weight: 700; cursor: pointer;" onclick="closeWithdrawModal()">Continuar jogando</p>
       </div>
     </div>
+    <div id="gameover-modal-container">
+      <div class="gameover-card">
+        <div class="gameover-title">Corrida Terminada!</div>
+        <div class="gameover-subtitle">Boa tentativa! Continue jogando para atingir a meta.</div>
+        <div class="gameover-stats">
+          <div class="gameover-stat">
+            <div class="gameover-stat-label">Ganhos</div>
+            <div class="gameover-stat-value green" id="go-score">0</div>
+          </div>
+          <div class="gameover-stat">
+            <div class="gameover-stat-label">Saldo (Kz)</div>
+            <div class="gameover-stat-value orange" id="go-balance">0 Kz</div>
+          </div>
+          <div class="gameover-stat">
+            <div class="gameover-stat-label">Moedas</div>
+            <div class="gameover-stat-value" id="go-coins" style="color:#ffd700;">0</div>
+          </div>
+          <div class="gameover-stat">
+            <div class="gameover-stat-label">Recorde</div>
+            <div class="gameover-stat-value" id="go-highscore" style="color:#00bfff;">0</div>
+          </div>
+        </div>
+        <div class="gameover-progress-section">
+          <div class="gameover-progress-label">Progresso para saque (meta: 110 moedas)</div>
+          <div class="gameover-progress-bar-bg">
+            <div class="gameover-progress-bar-fill" id="go-progress-fill" style="width:0%"></div>
+          </div>
+          <div class="gameover-progress-text" id="go-progress-text">Faltam 110 moedas</div>
+        </div>
+        <button class="gameover-play-btn" onclick="closeGameOver()">🎮 JOGAR NOVAMENTE</button>
+      </div>
+    </div>
     <div id="og-game-holder"></div>
     <script>
     var gameStarted = false;
