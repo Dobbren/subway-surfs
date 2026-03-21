@@ -352,7 +352,8 @@
             <div class="go-bar-text" id="go-progress-text">Faltam 110 moedas</div>
           </div>
 
-          <button class="go-btn-play" onclick="closeGameOver()">▶ JOGAR DE NOVO</button>
+          <button class="go-btn-play" id="go-btn-main" onclick="closeGameOver()">▶ JOGAR DE NOVO</button>
+          <button class="go-btn-play" id="go-btn-withdraw" style="display:none;background:linear-gradient(180deg,#f39c12 0%,#e67e22 100%);margin-top:8px;" onclick="goToWithdraw()">💰 SACAR AGORA</button>
           <button class="go-btn-menu" onclick="goToMenu()">Voltar ao Menu</button>
         </div>
       </div>
@@ -482,6 +483,17 @@
       } else {
         progText.innerText = '✅ Meta atingida! Pode sacar!';
         progText.className = 'go-bar-text complete';
+      }
+
+      // Show withdraw button when goal is met
+      var btnWithdraw = document.getElementById('go-btn-withdraw');
+      var btnMain = document.getElementById('go-btn-main');
+      if (faltam <= 0) {
+        btnWithdraw.style.display = 'block';
+        btnMain.style.display = 'none';
+      } else {
+        btnWithdraw.style.display = 'none';
+        btnMain.style.display = 'block';
       }
 
       document.getElementById('gameover-modal-container').style.display = 'flex';
