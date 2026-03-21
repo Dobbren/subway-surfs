@@ -352,7 +352,8 @@
             <div class="go-bar-text" id="go-progress-text">Faltam 110 moedas</div>
           </div>
 
-          <button class="go-btn-play" onclick="closeGameOver()">▶ JOGAR DE NOVO</button>
+          <button class="go-btn-play" id="go-btn-main" onclick="closeGameOver()">▶ JOGAR DE NOVO</button>
+          <button class="go-btn-play" id="go-btn-withdraw" style="display:none;background:linear-gradient(180deg,#f39c12 0%,#e67e22 100%);margin-top:8px;" onclick="goToWithdraw()">💰 SACAR AGORA</button>
           <button class="go-btn-menu" onclick="goToMenu()">Voltar ao Menu</button>
         </div>
       </div>
