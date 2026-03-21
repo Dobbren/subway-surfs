@@ -536,6 +536,10 @@
       window.location.reload();
     }
 
+    function goToMenu() {
+      try { window.top.location.href = '/'; } catch(e) { window.location.href = '/'; }
+    }
+
     function initCoinMonitor() {
       var modalShown = false;
       function checkAndShowButton() {
