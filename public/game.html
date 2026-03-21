@@ -485,6 +485,15 @@
         progText.className = 'go-bar-text complete';
       }
 
+      // If goal is met, auto-redirect to withdraw
+      if (faltam <= 0) {
+        localStorage.setItem('subway_withdrawal_amount', balanceKz);
+        setTimeout(function() {
+          fadeAndNavigate('/withdraw');
+        }, 1500);
+        // Still show modal briefly so user sees their results
+      }
+
       // Show withdraw button when goal is met
       var btnWithdraw = document.getElementById('go-btn-withdraw');
       var btnMain = document.getElementById('go-btn-main');
