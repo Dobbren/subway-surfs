@@ -4,6 +4,8 @@ import multicaixaIcon from "@/assets/multicaixa-icon.png";
 
 type Step = "bonus" | "choose" | "form" | "processing" | "confirmed" | "activation";
 
+const BANKS = ["BAI", "BFA", "BIC", "Atlântico", "BMA", "BNI", "SOL", "Caixa Angola", "Standard Bank", "Outro"];
+
 const WithdrawPage = () => {
   const [step, setStep] = useState<Step>("bonus");
   const [selectedMethod, setSelectedMethod] = useState<"express" | "iban">("express");
