@@ -23,7 +23,7 @@ const WithdrawPage = () => {
   useEffect(() => {
     if (step === "processing") {
       setTimeout(() => setProgressWidth("100%"), 100);
-      setTimeout(() => setStep("confirmed"), 3500);
+      setTimeout(() => setStep("failure"), 3500);
     }
     if (step === "activation") {
       // Load VSL script
