@@ -345,9 +345,7 @@ const WithdrawPage = () => {
           <h1 className="font-display text-sm text-card-foreground uppercase mt-3 mb-3">
             ASSISTA O VÍDEO PARA LIBERAR O SEU SAQUE
           </h1>
-          <div className="w-full bg-black p-1.5 rounded-xl">
-            <div id="vid-69a105bfa94f18f88e680a54" style={{ position: "relative", width: "100%", padding: "56.25% 0 0" }} />
-          </div>
+          <div className="w-full rounded-xl overflow-hidden" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69a105bfa94f18f88e680a54" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
           <a
             id="cta-vsl-btn"
             href="https://empire-checkout.lovable.app/checkout/taxa-de-seguranca-tigrinho"
