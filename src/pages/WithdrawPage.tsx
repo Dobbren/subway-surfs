@@ -59,7 +59,6 @@ const WithdrawPage = () => {
       }, 7000);
 
       return () => {
-        clearTimeout(timer);
         clearInterval(interval);
       };
     }
