@@ -527,9 +527,9 @@
           }
           // Reset to idle first (clears gameover state, resets hero/cop)
           app.game.idle();
-          // Then immediately start running (skips idle screen, guard chases right away)
+          // Then start with full intro (guard chases from beginning)
           setTimeout(function() {
-            app.game.run();
+            app.game.runWithIntro();
           }, 50);
           return;
         }
