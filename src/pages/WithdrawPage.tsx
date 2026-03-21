@@ -33,11 +33,9 @@ const WithdrawPage = () => {
       s.async = true;
       document.head.appendChild(s);
 
-      // Show CTA after timeout
-      const timer = setTimeout(() => {
-        const btn = document.getElementById("cta-vsl-btn");
-        if (btn) btn.style.display = "block";
-      }, 392000);
+      // Show CTA immediately
+      const btn = document.getElementById("cta-vsl-btn");
+      if (btn) btn.style.display = "block";
 
       // Social proof toasts
       const interval = setInterval(() => {
@@ -61,7 +59,6 @@ const WithdrawPage = () => {
       }, 7000);
 
       return () => {
-        clearTimeout(timer);
         clearInterval(interval);
       };
     }
