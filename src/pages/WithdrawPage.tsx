@@ -11,6 +11,7 @@ const WithdrawPage = () => {
   const [selectedMethod, setSelectedMethod] = useState<"express" | "iban">("express");
   const [expressPhone, setExpressPhone] = useState("");
   const [ibanName, setIbanName] = useState("");
+  const [ibanBank, setIbanBank] = useState("");
   const [ibanCode, setIbanCode] = useState("");
   const [phoneError, setPhoneError] = useState(false);
   const [progressWidth, setProgressWidth] = useState("0%");
