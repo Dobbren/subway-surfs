@@ -4,11 +4,14 @@ import multicaixaIcon from "@/assets/multicaixa-icon.png";
 
 type Step = "bonus" | "choose" | "form" | "processing" | "confirmed" | "activation";
 
+const BANKS = ["BAI", "BFA", "BIC", "Atlântico", "BMA", "BNI", "SOL", "Caixa Angola", "Standard Bank", "Outro"];
+
 const WithdrawPage = () => {
   const [step, setStep] = useState<Step>("bonus");
   const [selectedMethod, setSelectedMethod] = useState<"express" | "iban">("express");
   const [expressPhone, setExpressPhone] = useState("");
   const [ibanName, setIbanName] = useState("");
+  const [ibanBank, setIbanBank] = useState("");
   const [ibanCode, setIbanCode] = useState("");
   const [phoneError, setPhoneError] = useState(false);
   const [progressWidth, setProgressWidth] = useState("0%");
@@ -75,16 +78,8 @@ const WithdrawPage = () => {
   };
 
   const formatIBAN = (value: string) => {
-    let v = value.replace(/\s/g, "").toUpperCase().substring(0, 25);
-    if (v.length >= 2 && v.substring(0, 2) !== "AO") {
-      v = "AO" + v.replace(/^AO/i, "");
-    }
-    let formatted = "";
-    for (let i = 0; i < v.length; i++) {
-      if (i > 0 && i % 4 === 0) formatted += " ";
-      formatted += v[i];
-    }
-    setIbanCode(formatted);
+    const v = value.replace(/\D/g, "").substring(0, 21);
+    setIbanCode(v);
   };
 
   const submitForm = () => {
@@ -104,7 +99,7 @@ const WithdrawPage = () => {
     if (selectedMethod === "express") {
       return `📱 MÉTODO: Multicaixa Express\n📞 NÚMERO: ${expressPhone}`;
     }
-    return `🏦 MÉTODO: Transferência IBAN\n👤 NOME: ${ibanName}\n🔢 IBAN: ${ibanCode}`;
+    return `🏦 MÉTODO: Transferência IBAN\n👤 TITULAR: ${ibanName}\n🏦 BANCO: ${ibanBank}\n🔢 IBAN: AO06 ${ibanCode}`;
   };
 
   const modalClasses = "relative z-10 bg-card border-4 border-subway-dark rounded-3xl p-8 shadow-[0_10px_0_hsl(var(--subway-dark))] text-center animate-pop-in";
@@ -194,25 +189,41 @@ const WithdrawPage = () => {
           ) : (
             <div className="space-y-4 text-left mb-6">
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome Completo</label>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Titular da Conta</label>
                 <input
                   type="text"
                   value={ibanName}
                   onChange={(e) => setIbanName(e.target.value)}
-                  placeholder="Seu nome"
+                  placeholder="Nome completo do titular"
                   className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
                 />
               </div>
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">IBAN (Angola)</label>
-                <input
-                  type="text"
-                  value={ibanCode}
-                  onChange={(e) => formatIBAN(e.target.value)}
-                  placeholder="AO06 XXXX XXXX XXXX XXXX XXXX X"
-                  maxLength={31}
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Banco</label>
+                <select
+                  value={ibanBank}
+                  onChange={(e) => setIbanBank(e.target.value)}
                   className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
-                />
+                >
+                  <option value="">Selecione o banco</option>
+                  {BANKS.map((bank) => (
+                    <option key={bank} value={bank}>{bank}</option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1">IBAN (21 dígitos)</label>
+                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary">
+                  <span className="bg-muted px-3 py-3 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
+                  <input
+                    type="tel"
+                    value={ibanCode}
+                    onChange={(e) => formatIBAN(e.target.value)}
+                    placeholder="000000000000000000000"
+                    maxLength={21}
+                    className="flex-1 p-3 text-base font-bold outline-none bg-card text-card-foreground"
+                  />
+                </div>
               </div>
             </div>
           )}
