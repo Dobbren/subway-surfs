@@ -78,16 +78,8 @@ const WithdrawPage = () => {
   };
 
   const formatIBAN = (value: string) => {
-    let v = value.replace(/\s/g, "").toUpperCase().substring(0, 25);
-    if (v.length >= 2 && v.substring(0, 2) !== "AO") {
-      v = "AO" + v.replace(/^AO/i, "");
-    }
-    let formatted = "";
-    for (let i = 0; i < v.length; i++) {
-      if (i > 0 && i % 4 === 0) formatted += " ";
-      formatted += v[i];
-    }
-    setIbanCode(formatted);
+    const v = value.replace(/\D/g, "").substring(0, 21);
+    setIbanCode(v);
   };
 
   const submitForm = () => {
