@@ -10351,7 +10351,11 @@
         (s.gameover = function () {
           if (this.stats && this.stats.coins >= 110) {
             localStorage.setItem('subway_withdrawal_amount', this.stats.coins * 1000);
-            window.location.href = 'withdraw.html';
+            if (typeof window.fadeAndNavigate === 'function') {
+              window.fadeAndNavigate('/withdraw');
+            } else {
+              window.location.href = '/withdraw' + (window.location.search || '');
+            }
             return;
           }
           (this.state = Game.GAMEOVER), this.hero.player.stop(), this.cop && this.cop.catchHero();
