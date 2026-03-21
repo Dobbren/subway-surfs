@@ -519,18 +519,14 @@
       gameOverShown = false;
       try {
         var app = window.__subwayApp;
-        if (app && app.sections && typeof app.sections.close === 'function') {
-          app.sections.close();
-        }
         if (app && app.game) {
-          if (typeof app.game.run === 'function') {
-            app.game.run();
-            return;
+          // Close any open sections/menus
+          if (app.sections && typeof app.sections.close === 'function') {
+            app.sections.close();
           }
-          if (typeof app.game.restart === 'function') {
-            app.game.restart();
-            return;
-          }
+          // game.run() starts running immediately with the guard — no idle/menu
+          app.game.run();
+          return;
         }
       } catch(e) {}
       window.location.reload();
