@@ -28,67 +28,33 @@
         background-repeat: no-repeat;
         margin: 0;
       }
-      #withdraw-modal-container {
+      #withdraw-float-btn {
         position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0, 0, 0, 0.7);
-        z-index: 10000;
+        top: 80px;
+        right: 10px;
+        z-index: 9000;
         display: none;
-        align-items: center;
-        justify-content: center;
-      }
-      .modal-content {
-        background-color: white;
-        border: 5px solid #111;
-        border-radius: 24px;
-        padding: 40px 30px;
-        width: 90%;
-        max-width: 400px;
-        box-shadow: 0 10px 0 #111;
-        text-align: center;
-        position: relative;
         animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
       }
-      @keyframes popIn {
-        0% { transform: scale(0.8); opacity: 0; }
-        100% { transform: scale(1); opacity: 1; }
-      }
-      .withdraw-badge {
-        position: absolute;
-        top: -20px;
-        left: 50%;
-        transform: translateX(-50%);
-        background-color: #55ff55;
-        color: #111;
-        padding: 8px 24px;
-        border: 3px solid #111;
-        border-radius: 20px;
-        font-weight: 900;
+      #withdraw-float-btn button {
+        font-family: 'Lilita One', cursive;
+        background: linear-gradient(180deg, #4cd137 0%, #27ae60 100%);
+        color: #fff;
+        border: 3px solid #1a5c2e;
+        border-radius: 14px;
+        padding: 10px 18px;
         font-size: 16px;
-        text-transform: uppercase;
-        z-index: 3;
-      }
-      .withdraw-btn {
-        background-color: #55ff55;
-        color: #111;
-        border: 4px solid #111;
-        border-radius: 16px;
-        padding: 16px 20px;
-        font-size: 20px;
         font-weight: 900;
-        width: 100%;
         cursor: pointer;
         text-transform: uppercase;
-        box-shadow: 0 5px 0 #111;
+        text-shadow: 1px 1px 0 #1a7a3a;
+        box-shadow: 0 4px 0 #1a5c2e, 0 6px 12px rgba(0,0,0,0.3);
         transition: transform 0.1s, box-shadow 0.1s;
-        margin-top: 20px;
+        letter-spacing: 1px;
       }
-      .withdraw-btn:active {
-        transform: translateY(5px);
-        box-shadow: 0 0 0 #111;
+      #withdraw-float-btn button:active {
+        transform: translateY(4px);
+        box-shadow: 0 0 0 #1a5c2e;
       }
       #tap-to-start {
         position: fixed;
@@ -324,18 +290,8 @@
   </head>
   <body>
     <div id="tap-to-start"><span>Toque para iniciar</span></div>
-    <div id="withdraw-modal-container">
-      <div class="modal-content">
-        <div class="withdraw-badge">META ATINGIDA!</div>
-        <h1 style="color: #111; font-weight: 900; margin-bottom: 10px;">PARABÉNS!</h1>
-        <p style="color: #444; font-weight: 700; margin-bottom: 20px;">Você atingiu a meta para realizar o seu primeiro saque!</p>
-        <div style="background: #f4f4f4; border: 3px solid #ddd; border-radius: 15px; padding: 15px; margin-bottom: 20px;">
-          <p style="color: #111; font-size: 14px; font-weight: 800; margin-bottom: 5px; text-transform: uppercase;">Saldo Disponível</p>
-          <p id="current-balance-display" style="color: #22c55e; font-size: 32px; font-weight: 900;"></p>
-        </div>
-        <button class="withdraw-btn" onclick="goToWithdraw()">💰 SACAR AGORA</button>
-        <p style="margin-top: 15px; font-size: 12px; color: #888; font-weight: 700; cursor: pointer;" onclick="closeWithdrawModal()">Continuar jogando</p>
-      </div>
+    <div id="withdraw-float-btn">
+      <button onclick="goToWithdraw()">💰 SACAR</button>
     </div>
 
     <!-- GAME OVER MODAL -->
@@ -542,30 +498,20 @@
     }
 
     function initCoinMonitor() {
-      var modalShown = false;
+      var btnShown = false;
       function checkAndShowButton() {
         try {
           var app = window.__subwayApp;
           if (app && app.game && app.game.stats) {
             var coins = app.game.stats.coins;
-            if (typeof coins === 'number' && coins >= 110 && !modalShown) {
-              modalShown = true;
-              showWithdrawModal(coins);
+            if (typeof coins === 'number' && coins >= 110 && !btnShown) {
+              btnShown = true;
+              document.getElementById('withdraw-float-btn').style.display = 'block';
             }
           }
         } catch(e) {}
       }
       setInterval(checkAndShowButton, 300);
-    }
-
-    function showWithdrawModal(coins) {
-      const balance = coins * 1000;
-      document.getElementById('current-balance-display').innerText = balance.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
-      document.getElementById('withdraw-modal-container').style.display = 'flex';
-    }
-
-    function closeWithdrawModal() {
-      document.getElementById('withdraw-modal-container').style.display = 'none';
     }
 
     function goToWithdraw() {
