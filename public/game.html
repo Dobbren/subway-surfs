@@ -397,6 +397,9 @@
       // Texts to suppress entirely when game over overlay is active
       const gameOverTriggers = ['Game Over', 'GAME OVER', 'Fim de Jogo'];
 
+      // Track last seen coin value to detect coin numbers on canvas
+      var lastCoinLabel = false;
+
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
           // Detect game over
@@ -412,9 +415,22 @@
               }, 500);
             }
           }
-          // If game over overlay is shown, suppress ALL canvas text rendering
           if (gameOverShown) {
             return;
+          }
+          // Track when "Coins"/"Saldo" label is drawn — the next number is the coin count
+          if (text === 'Coins' || text === 'COINS' || text === 'Saldo' || text === 'SALDO') {
+            lastCoinLabel = true;
+          } else if (lastCoinLabel && /^\d+$/.test(text.trim())) {
+            // This is the coin count number — add saved coins
+            var saved = getSavedCoins();
+            if (saved > 0) {
+              var current = parseInt(text.trim(), 10);
+              text = (current + saved).toString();
+            }
+            lastCoinLabel = false;
+          } else {
+            lastCoinLabel = false;
           }
           for (const [key, value] of Object.entries(substitutions)) {
             if (text === key) { text = value; break; }
