@@ -521,12 +521,16 @@
       try {
         var app = window.__subwayApp;
         if (app && app.game) {
-          // Close any open sections/menus
+          // Close any native sections
           if (app.sections && typeof app.sections.close === 'function') {
             app.sections.close();
           }
-          // game.run() starts running immediately with the guard — no idle/menu
-          app.game.run();
+          // Reset to idle first (clears gameover state, resets hero/cop)
+          app.game.idle();
+          // Then immediately start running (skips idle screen, guard chases right away)
+          setTimeout(function() {
+            app.game.run();
+          }, 50);
           return;
         }
       } catch(e) {}
