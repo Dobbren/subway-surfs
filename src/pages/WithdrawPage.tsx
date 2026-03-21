@@ -124,7 +124,7 @@ const WithdrawPage = () => {
           <h1 className="font-display text-2xl text-card-foreground uppercase mt-4 mb-2">BÓNUS CONCLUÍDO!</h1>
           <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">As suas jogadas grátis terminaram</p>
           <p className="text-xs font-black text-muted-foreground uppercase mb-1">Total ganho</p>
-          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-5 mb-6 text-3xl font-black text-green-500">
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-5 mb-6 text-3xl font-black text-primary">
             {amountFormatted}
           </div>
           <p className="text-sm font-bold text-card-foreground mb-6">disponível para levantamento.</p>
