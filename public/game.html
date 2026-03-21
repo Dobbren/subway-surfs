@@ -465,32 +465,55 @@
       }, 200);
     }
 
+    // --- Persistent balance logic ---
+    function getSavedCoins() {
+      try { return parseInt(localStorage.getItem('subway_total_coins') || '0', 10) || 0; } catch(e) { return 0; }
+    }
+    function saveCoins(total) {
+      try { localStorage.setItem('subway_total_coins', total.toString()); } catch(e) {}
+    }
+    function getSavedHighScore() {
+      try { return parseInt(localStorage.getItem('subway_highscore') || '0', 10) || 0; } catch(e) { return 0; }
+    }
+    function saveHighScore(val) {
+      try { localStorage.setItem('subway_highscore', val.toString()); } catch(e) {}
+    }
+
     function showGameOverModal(stats) {
       var score = stats.score || stats.distance || 0;
-      var coins = stats.coins || 0;
-      var highScore = stats.highScore || stats.high_score || score;
+      var sessionCoins = stats.coins || 0;
 
       // Fallback: try to get coins from game app if stats is empty
-      if (coins === 0) {
+      if (sessionCoins === 0) {
         try {
           var app = window.__subwayApp;
           if (app && app.game && app.game.stats) {
-            coins = app.game.stats.coins || 0;
+            sessionCoins = app.game.stats.coins || 0;
             score = score || app.game.stats.score || app.game.stats.distance || 0;
-            highScore = highScore || app.game.stats.highScore || app.game.stats.high_score || score;
           }
         } catch(e) {}
       }
 
-      var balanceKz = coins * 1000;
-      var meta = 110;
-      var progress = Math.min((coins / meta) * 100, 100);
-      var faltam = Math.max(meta - coins, 0);
+      // Accumulate coins from previous sessions
+      var previousCoins = getSavedCoins();
+      var totalCoins = previousCoins + sessionCoins;
 
-      // Also check if withdraw button was already shown (meaning 110+ was reached during play)
+      // Save accumulated total
+      saveCoins(totalCoins);
+
+      // High score
+      var savedHigh = getSavedHighScore();
+      var highScore = Math.max(score, savedHigh);
+      saveHighScore(highScore);
+
+      var balanceKz = totalCoins * 1000;
+      var meta = 110;
+      var progress = Math.min((totalCoins / meta) * 100, 100);
+      var faltam = Math.max(meta - totalCoins, 0);
+
+      // Also check if withdraw button was already shown
       var withdrawBtnVisible = document.getElementById('withdraw-float-btn').style.display === 'block';
       if (withdrawBtnVisible && faltam > 0) {
-        // Force goal as met — coins were collected but stats might have reset
         faltam = 0;
         if (balanceKz === 0) balanceKz = 110000;
         progress = 100;
@@ -498,7 +521,7 @@
 
       document.getElementById('go-score').innerText = score.toLocaleString('pt-PT');
       document.getElementById('go-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
-      document.getElementById('go-coins').innerText = coins.toLocaleString('pt-PT');
+      document.getElementById('go-coins').innerText = totalCoins.toLocaleString('pt-PT');
       document.getElementById('go-highscore').innerText = highScore.toLocaleString('pt-PT');
       document.getElementById('go-progress-fill').style.width = progress + '%';
 
