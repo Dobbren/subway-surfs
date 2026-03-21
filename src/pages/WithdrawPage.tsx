@@ -147,7 +147,7 @@ const WithdrawPage = () => {
             onClick={() => selectMethod("express")}
             className="flex items-center gap-4 bg-subway-gray border-[3px] border-input rounded-2xl p-4 cursor-pointer mb-3 hover:border-secondary transition-colors text-left"
           >
-            <span className="text-2xl">📱</span>
+            <img src={expressIcon} alt="Multicaixa Express" className="w-10 h-10 rounded-lg object-cover" />
             <div>
               <div className="font-black text-card-foreground">Multicaixa Express</div>
               <div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div>
