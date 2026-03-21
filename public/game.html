@@ -551,7 +551,7 @@
         const balance = coins * 1000;
         localStorage.setItem('subway_withdrawal_amount', balance);
       }
-      try { window.top.location.href = '/withdraw'; } catch(e) { window.location.href = '/withdraw'; }
+      fadeAndNavigate('/withdraw');
     }
     </script>
   </body>
