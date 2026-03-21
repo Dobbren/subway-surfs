@@ -1,22 +1,22 @@
+import { useEffect } from "react";
+
 const GamePage = () => {
+  useEffect(() => {
+    try {
+      if (window.top && window.top !== window) {
+        window.top.location.href = "/game.html";
+      } else {
+        window.location.href = "/game.html";
+      }
+    } catch {
+      window.location.href = "/game.html";
+    }
+  }, []);
+
   return (
-    <iframe
-      src="/game.html"
-      title="Subway Surfers"
-      style={{
-        position: "fixed",
-        top: 0,
-        left: 0,
-        width: "100%",
-        height: "100%",
-        border: "none",
-        margin: 0,
-        padding: 0,
-        overflow: "hidden",
-      }}
-      allowFullScreen
-      allow="autoplay"
-    />
+    <div className="min-h-screen bg-background flex items-center justify-center">
+      <p className="text-foreground font-display text-xl animate-pulse-glow">Abrindo o jogo...</p>
+    </div>
   );
 };
 
