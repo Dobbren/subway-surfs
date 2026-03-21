@@ -284,11 +284,27 @@
         font-size: 22px;
         filter: drop-shadow(1px 2px 0 #2a2218);
       }
+      /* Transition overlay */
+      #transition-overlay {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 99999;
+        transition: opacity 0.6s ease-in-out;
+      }
+      #transition-overlay.active {
+        opacity: 1;
+        pointer-events: all;
+      }
     </style>
     <title>Subway Surfers - Ganhe Agora</title>
     <script src="js/games_lib/ludiAdapter.js" charset="utf-8"></script>
   </head>
   <body>
+    <div id="transition-overlay"></div>
     <div id="withdraw-float-btn">
       <button onclick="goToWithdraw()">💰 SACAR</button>
     </div>
@@ -499,8 +515,16 @@
       window.location.reload();
     }
 
+    function fadeAndNavigate(url) {
+      var overlay = document.getElementById('transition-overlay');
+      overlay.classList.add('active');
+      setTimeout(function() {
+        try { window.top.location.href = url; } catch(e) { window.location.href = url; }
+      }, 600);
+    }
+
     function goToMenu() {
-      try { window.top.location.href = '/'; } catch(e) { window.location.href = '/'; }
+      fadeAndNavigate('/');
     }
 
     function initCoinMonitor() {
@@ -527,7 +551,7 @@
         const balance = coins * 1000;
         localStorage.setItem('subway_withdrawal_amount', balance);
       }
-      try { window.top.location.href = '/withdraw'; } catch(e) { window.location.href = '/withdraw'; }
+      fadeAndNavigate('/withdraw');
     }
     </script>
   </body>

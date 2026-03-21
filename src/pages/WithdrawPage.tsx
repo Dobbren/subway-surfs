@@ -105,9 +105,15 @@ const WithdrawPage = () => {
 
   return (
     <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden"
+      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden animate-[fadeInFromBlack_0.8s_ease-out_forwards]"
       style={{ backgroundImage: "url('/assets/preload/hero-bg.jpg')" }}
     >
+      <style>{`
+        @keyframes fadeInFromBlack {
+          0% { opacity: 0; }
+          100% { opacity: 1; }
+        }
+      `}</style>
       <div className="absolute inset-0 bg-black/60 z-0" />
 
       {/* Step: Bonus */}
