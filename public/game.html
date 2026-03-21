@@ -485,7 +485,6 @@
       var coins = stats.coins || 0;
       var highScore = stats.highScore || stats.high_score || score;
 
-      totalCoinsEarned = coins;
       var balanceKz = coins * 1000;
       var meta = 110;
       var progress = Math.min((coins / meta) * 100, 100);
@@ -493,16 +492,17 @@
 
       document.getElementById('go-score').innerText = score.toLocaleString('pt-PT');
       document.getElementById('go-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
-      document.getElementById('go-coins').innerText = coins;
+      document.getElementById('go-coins').innerText = coins.toLocaleString('pt-PT');
       document.getElementById('go-highscore').innerText = highScore.toLocaleString('pt-PT');
       document.getElementById('go-progress-fill').style.width = progress + '%';
 
+      var progText = document.getElementById('go-progress-text');
       if (faltam > 0) {
-        document.getElementById('go-progress-text').innerText = 'Faltam ' + faltam + ' moedas para sacar';
-        document.getElementById('go-progress-text').style.color = '#ff9900';
+        progText.innerText = 'Faltam ' + faltam + ' moedas para sacar';
+        progText.className = 'go-bar-text';
       } else {
-        document.getElementById('go-progress-text').innerText = '✅ Meta atingida! Pode sacar!';
-        document.getElementById('go-progress-text').style.color = '#55ff55';
+        progText.innerText = '✅ Meta atingida! Pode sacar!';
+        progText.className = 'go-bar-text complete';
       }
 
       document.getElementById('gameover-modal-container').style.display = 'flex';
