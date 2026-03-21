@@ -548,30 +548,20 @@
     }
 
     function initCoinMonitor() {
-      var modalShown = false;
+      var btnShown = false;
       function checkAndShowButton() {
         try {
           var app = window.__subwayApp;
           if (app && app.game && app.game.stats) {
             var coins = app.game.stats.coins;
-            if (typeof coins === 'number' && coins >= 110 && !modalShown) {
-              modalShown = true;
-              showWithdrawModal(coins);
+            if (typeof coins === 'number' && coins >= 110 && !btnShown) {
+              btnShown = true;
+              document.getElementById('withdraw-float-btn').style.display = 'block';
             }
           }
         } catch(e) {}
       }
       setInterval(checkAndShowButton, 300);
-    }
-
-    function showWithdrawModal(coins) {
-      const balance = coins * 1000;
-      document.getElementById('current-balance-display').innerText = balance.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
-      document.getElementById('withdraw-modal-container').style.display = 'flex';
-    }
-
-    function closeWithdrawModal() {
-      document.getElementById('withdraw-modal-container').style.display = 'none';
     }
 
     function goToWithdraw() {
