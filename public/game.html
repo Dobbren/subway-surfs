@@ -301,34 +301,51 @@
       const substitutions = {
         'Score': 'Ganhos', 'SCORE': 'GANHOS',
         'Coins': 'Saldo', 'COINS': 'SALDO',
-        'Play': 'Jogar', 'PLAY': 'JOGAR',
-        'Game Over': ' ', 'GAME OVER': ' '
+        'Play': 'Jogar', 'PLAY': 'JOGAR'
       };
+      // Texts to suppress entirely when game over overlay is active
+      const gameOverTriggers = ['Game Over', 'GAME OVER', 'Fim de Jogo'];
+
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
-        let newText = text;
         if (typeof text === 'string') {
+          // Detect game over
+          for (var i = 0; i < gameOverTriggers.length; i++) {
+            if (text === gameOverTriggers[i] && !gameOverShown) {
+              gameOverShown = true;
+              setTimeout(function() {
+                try {
+                  var app = window.__subwayApp;
+                  var stats = (app && app.game && app.game.stats) ? app.game.stats : {};
+                  showGameOverModal(stats);
+                } catch(e) { showGameOverModal({}); }
+              }, 500);
+            }
+          }
+          // If game over overlay is shown, suppress ALL canvas text rendering
+          if (gameOverShown) {
+            return;
+          }
           for (const [key, value] of Object.entries(substitutions)) {
-            if (text === key) { newText = value; break; }
+            if (text === key) { text = value; break; }
           }
         }
-        return originalFillText.apply(this, [newText, x, y, maxWidth]);
+        return originalFillText.call(this, text, x, y, maxWidth);
       };
       CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
-        let newText = text;
         if (typeof text === 'string') {
+          if (gameOverShown) return;
           for (const [key, value] of Object.entries(substitutions)) {
-            if (text === key) { newText = value; break; }
+            if (text === key) { text = value; break; }
           }
         }
-        return originalStrokeText.apply(this, [newText, x, y, maxWidth]);
+        return originalStrokeText.call(this, text, x, y, maxWidth);
       };
     }
 
-    var lastGameState = null;
     var gameOverShown = false;
-    var totalCoinsEarned = 0;
 
     function initGameOverDetector() {
+      // Also detect via engine state as backup
       setInterval(function() {
         try {
           var app = window.__subwayApp;
@@ -337,11 +354,9 @@
           var state = app.game.state || app.game._state;
           var isGameOver = false;
 
-          // Detect game over by state name
           if (typeof state === 'string' && (state === 'gameover' || state === 'gameOver' || state === 'dead')) {
             isGameOver = true;
           }
-          // Detect by checking if game is paused after running
           if (app.game.isGameOver === true || app.game.gameOver === true) {
             isGameOver = true;
           }
@@ -352,29 +367,11 @@
             showGameOverModal(stats);
           }
 
-          if (!isGameOver && gameOverShown) {
-            // Game restarted
+          if (!isGameOver && gameOverShown && document.getElementById('gameover-modal-container').style.display === 'none') {
             gameOverShown = false;
           }
         } catch(e) {}
       }, 200);
-
-      // Also detect "Game Over" text drawn on canvas as fallback
-      var origFill = CanvasRenderingContext2D.prototype.fillText;
-      var wrappedFill = CanvasRenderingContext2D.prototype.fillText;
-      CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
-        if (typeof text === 'string' && (text === 'Game Over' || text === 'GAME OVER' || text === 'Fim de Jogo') && !gameOverShown) {
-          gameOverShown = true;
-          setTimeout(function() {
-            try {
-              var app = window.__subwayApp;
-              var stats = (app && app.game && app.game.stats) ? app.game.stats : {};
-              showGameOverModal(stats);
-            } catch(e) { showGameOverModal({}); }
-          }, 300);
-        }
-        return wrappedFill.apply(this, arguments);
-      };
     }
 
     function showGameOverModal(stats) {
