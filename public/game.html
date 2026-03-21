@@ -116,117 +116,207 @@
         50% { opacity: 0.4; }
         100% { opacity: 1; }
       }
+      /* ===== GAME OVER MODAL - Subway Style ===== */
+      @import url('https://fonts.googleapis.com/css2?family=Lilita+One&display=swap');
+
       #gameover-modal-container {
         position: fixed;
         top: 0; left: 0;
         width: 100%; height: 100%;
-        background: rgba(0,0,0,0.95);
+        background: rgba(0,0,0,0.75);
         z-index: 9500;
         display: none;
         align-items: center;
         justify-content: center;
         flex-direction: column;
       }
-      .gameover-card {
-        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-        border: 4px solid #55ff55;
-        border-radius: 24px;
-        padding: 30px 24px;
-        width: 90%;
-        max-width: 380px;
+
+      .go-card {
+        background: #f5f0e1;
+        border: 6px solid #2a2218;
+        border-radius: 28px;
+        width: 92%;
+        max-width: 360px;
         text-align: center;
-        animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        box-shadow: 0 0 40px rgba(85,255,85,0.2);
-      }
-      .gameover-title {
-        color: #ff4444;
-        font-size: 28px;
-        font-weight: 900;
-        text-transform: uppercase;
-        margin-bottom: 6px;
-        text-shadow: 2px 2px 0 #111;
-      }
-      .gameover-subtitle {
-        color: #aaa;
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 20px;
-      }
-      .gameover-stats {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        margin-bottom: 18px;
-      }
-      .gameover-stat {
-        background: rgba(255,255,255,0.06);
-        border: 2px solid rgba(255,255,255,0.1);
-        border-radius: 14px;
-        padding: 14px 8px;
-      }
-      .gameover-stat-label {
-        color: #888;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        margin-bottom: 4px;
-      }
-      .gameover-stat-value {
-        color: #fff;
-        font-size: 22px;
-        font-weight: 900;
-      }
-      .gameover-stat-value.green { color: #55ff55; }
-      .gameover-stat-value.orange { color: #ff9900; }
-      .gameover-progress-section {
-        background: rgba(255,255,255,0.06);
-        border: 2px solid rgba(255,255,255,0.1);
-        border-radius: 14px;
-        padding: 14px;
-        margin-bottom: 18px;
-      }
-      .gameover-progress-label {
-        color: #aaa;
-        font-size: 12px;
-        font-weight: 700;
-        margin-bottom: 8px;
-      }
-      .gameover-progress-bar-bg {
-        background: rgba(255,255,255,0.1);
-        border-radius: 10px;
-        height: 14px;
+        animation: goPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        box-shadow: 0 8px 0 #2a2218, 0 16px 40px rgba(0,0,0,0.5);
         overflow: hidden;
+        position: relative;
       }
-      .gameover-progress-bar-fill {
-        background: linear-gradient(90deg, #55ff55, #22c55e);
-        height: 100%;
-        border-radius: 10px;
-        transition: width 0.6s ease;
+
+      @keyframes goPopIn {
+        0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+        100% { transform: scale(1) rotate(0deg); opacity: 1; }
       }
-      .gameover-progress-text {
-        color: #55ff55;
+
+      /* Header band */
+      .go-header {
+        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        padding: 18px 20px 14px;
+        position: relative;
+        border-bottom: 4px solid #2a2218;
+      }
+      .go-header-title {
+        font-family: 'Lilita One', cursive;
+        color: #fff;
+        font-size: 32px;
+        text-transform: uppercase;
+        text-shadow: 3px 3px 0 #2a2218, -1px -1px 0 #2a2218, 1px -1px 0 #2a2218, -1px 1px 0 #2a2218;
+        letter-spacing: 1px;
+        margin: 0;
+        line-height: 1;
+      }
+      .go-header-sub {
+        font-family: 'Lilita One', cursive;
+        color: #ffeaa7;
+        font-size: 14px;
+        margin-top: 4px;
+        text-shadow: 1px 1px 0 #2a2218;
+      }
+
+      /* Score section */
+      .go-body {
+        padding: 16px 20px 20px;
+      }
+
+      .go-score-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: #fff;
+        border: 3px solid #2a2218;
+        border-radius: 14px;
+        padding: 10px 16px;
+        margin-bottom: 8px;
+        box-shadow: 0 3px 0 #d4cbb8;
+      }
+      .go-score-label {
+        font-family: 'Lilita One', cursive;
+        color: #5a4e3c;
+        font-size: 16px;
+        text-transform: uppercase;
+      }
+      .go-score-value {
+        font-family: 'Lilita One', cursive;
+        font-size: 22px;
+        color: #2a2218;
+      }
+      .go-score-value.coins-color { color: #f39c12; }
+      .go-score-value.kz-color { color: #27ae60; }
+      .go-score-value.record-color { color: #3498db; }
+
+      /* Progress bar */
+      .go-progress-box {
+        background: #fff;
+        border: 3px solid #2a2218;
+        border-radius: 14px;
+        padding: 12px 14px;
+        margin: 12px 0;
+        box-shadow: 0 3px 0 #d4cbb8;
+      }
+      .go-progress-title {
+        font-family: 'Lilita One', cursive;
+        color: #5a4e3c;
         font-size: 13px;
-        font-weight: 800;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .go-bar-track {
+        background: #e8e0cc;
+        border: 2px solid #c4b998;
+        border-radius: 20px;
+        height: 22px;
+        overflow: hidden;
+        position: relative;
+      }
+      .go-bar-fill {
+        background: linear-gradient(90deg, #f39c12, #e67e22);
+        height: 100%;
+        border-radius: 20px;
+        transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        position: relative;
+      }
+      .go-bar-fill::after {
+        content: '';
+        position: absolute;
+        top: 3px; left: 4px; right: 4px;
+        height: 6px;
+        background: rgba(255,255,255,0.35);
+        border-radius: 10px;
+      }
+      .go-bar-text {
+        font-family: 'Lilita One', cursive;
+        color: #8b7d5e;
+        font-size: 13px;
         margin-top: 6px;
       }
-      .gameover-play-btn {
-        background: #55ff55;
-        color: #111;
-        border: 4px solid #111;
+      .go-bar-text.complete { color: #27ae60; }
+
+      /* Coin icon inline */
+      .go-coin-icon {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        background: radial-gradient(circle at 35% 35%, #ffd700, #d4a000);
+        border-radius: 50%;
+        border: 2px solid #a07800;
+        vertical-align: middle;
+        margin-right: 4px;
+        box-shadow: inset 0 -2px 3px rgba(0,0,0,0.2);
+      }
+
+      /* Buttons */
+      .go-btn-play {
+        font-family: 'Lilita One', cursive;
+        background: linear-gradient(180deg, #4cd137 0%, #27ae60 100%);
+        color: #fff;
+        border: 4px solid #2a2218;
         border-radius: 16px;
-        padding: 16px 20px;
-        font-size: 20px;
-        font-weight: 900;
+        padding: 14px 20px;
+        font-size: 22px;
         width: 100%;
         cursor: pointer;
         text-transform: uppercase;
-        box-shadow: 0 5px 0 #111;
+        text-shadow: 2px 2px 0 #1a7a3a;
+        box-shadow: 0 6px 0 #1a5c2e, 0 8px 12px rgba(0,0,0,0.2);
         transition: transform 0.1s, box-shadow 0.1s;
+        letter-spacing: 1px;
+        margin-top: 4px;
       }
-      .gameover-play-btn:active {
-        transform: translateY(5px);
-        box-shadow: 0 0 0 #111;
+      .go-btn-play:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 #1a5c2e;
+      }
+
+      .go-btn-menu {
+        font-family: 'Lilita One', cursive;
+        background: none;
+        border: none;
+        color: #8b7d5e;
+        font-size: 14px;
+        cursor: pointer;
+        margin-top: 12px;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      /* Decorative stars */
+      .go-stars {
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 4px;
+      }
+      .go-star {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        filter: drop-shadow(1px 2px 0 #2a2218);
       }
     </style>
     <title>Subway Surfers - Ganhe Agora</title>
@@ -247,39 +337,55 @@
         <p style="margin-top: 15px; font-size: 12px; color: #888; font-weight: 700; cursor: pointer;" onclick="closeWithdrawModal()">Continuar jogando</p>
       </div>
     </div>
+
+    <!-- GAME OVER MODAL -->
     <div id="gameover-modal-container">
-      <div class="gameover-card">
-        <div class="gameover-title">Corrida Terminada!</div>
-        <div class="gameover-subtitle">Boa tentativa! Continue jogando para atingir a meta.</div>
-        <div class="gameover-stats">
-          <div class="gameover-stat">
-            <div class="gameover-stat-label">Ganhos</div>
-            <div class="gameover-stat-value green" id="go-score">0</div>
-          </div>
-          <div class="gameover-stat">
-            <div class="gameover-stat-label">Saldo (Kz)</div>
-            <div class="gameover-stat-value orange" id="go-balance">0 Kz</div>
-          </div>
-          <div class="gameover-stat">
-            <div class="gameover-stat-label">Moedas</div>
-            <div class="gameover-stat-value" id="go-coins" style="color:#ffd700;">0</div>
-          </div>
-          <div class="gameover-stat">
-            <div class="gameover-stat-label">Recorde</div>
-            <div class="gameover-stat-value" id="go-highscore" style="color:#00bfff;">0</div>
-          </div>
+      <div class="go-card">
+        <div class="go-stars">
+          <span class="go-star">⭐</span>
+          <span class="go-star" style="font-size:28px;margin-top:-6px;">⭐</span>
+          <span class="go-star">⭐</span>
         </div>
-        <div class="gameover-progress-section">
-          <div class="gameover-progress-label">Progresso para saque (meta: 110 moedas)</div>
-          <div class="gameover-progress-bar-bg">
-            <div class="gameover-progress-bar-fill" id="go-progress-fill" style="width:0%"></div>
-          </div>
-          <div class="gameover-progress-text" id="go-progress-text">Faltam 110 moedas</div>
+        <div class="go-header">
+          <div class="go-header-title">Corrida Terminada</div>
+          <div class="go-header-sub">Boa tentativa! Tenta outra vez!</div>
         </div>
-        <button class="gameover-play-btn" onclick="closeGameOver()">🎮 JOGAR NOVAMENTE</button>
+        <div class="go-body">
+          <!-- Score -->
+          <div class="go-score-row">
+            <span class="go-score-label">🏃 Pontos</span>
+            <span class="go-score-value" id="go-score">0</span>
+          </div>
+          <!-- Coins -->
+          <div class="go-score-row">
+            <span class="go-score-label"><span class="go-coin-icon"></span> Moedas</span>
+            <span class="go-score-value coins-color" id="go-coins">0</span>
+          </div>
+          <!-- Balance Kz -->
+          <div class="go-score-row">
+            <span class="go-score-label">💰 Saldo</span>
+            <span class="go-score-value kz-color" id="go-balance">0 Kz</span>
+          </div>
+          <!-- High Score -->
+          <div class="go-score-row">
+            <span class="go-score-label">🏆 Recorde</span>
+            <span class="go-score-value record-color" id="go-highscore">0</span>
+          </div>
+
+          <!-- Progress -->
+          <div class="go-progress-box">
+            <div class="go-progress-title">Progresso para saque</div>
+            <div class="go-bar-track">
+              <div class="go-bar-fill" id="go-progress-fill" style="width:0%"></div>
+            </div>
+            <div class="go-bar-text" id="go-progress-text">Faltam 110 moedas</div>
+          </div>
+
+          <button class="go-btn-play" onclick="closeGameOver()">▶ JOGAR DE NOVO</button>
+          <button class="go-btn-menu" onclick="goToMenu()">Voltar ao Menu</button>
+        </div>
       </div>
     </div>
-    <div id="og-game-holder"></div>
     <script>
     var gameStarted = false;
     document.addEventListener('click', function() {
