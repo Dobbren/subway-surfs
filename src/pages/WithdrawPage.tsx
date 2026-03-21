@@ -158,7 +158,7 @@ const WithdrawPage = () => {
             onClick={() => selectMethod("iban")}
             className="flex items-center gap-4 bg-subway-gray border-[3px] border-input rounded-2xl p-4 cursor-pointer hover:border-secondary transition-colors text-left"
           >
-            <span className="text-2xl">🏦</span>
+            <img src={multicaixaIcon} alt="Transferência IBAN" className="w-10 h-10 rounded-lg object-cover" />
             <div>
               <div className="font-black text-card-foreground">Transferência IBAN</div>
               <div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div>
