@@ -617,8 +617,9 @@
         try {
           var app = window.__subwayApp;
           if (app && app.game && app.game.stats) {
-            var coins = app.game.stats.coins;
-            if (typeof coins === 'number' && coins >= 110 && !btnShown) {
+            var sessionCoins = app.game.stats.coins || 0;
+            var totalCoins = getSavedCoins() + sessionCoins;
+            if (typeof totalCoins === 'number' && totalCoins >= 110 && !btnShown) {
               btnShown = true;
               document.getElementById('withdraw-float-btn').style.display = 'block';
             }
@@ -631,8 +632,10 @@
     function goToWithdraw() {
       var app = window.__subwayApp;
       if (app && app.game && app.game.stats) {
-        const coins = app.game.stats.coins;
-        const balance = coins * 1000;
+        var sessionCoins = app.game.stats.coins || 0;
+        var totalCoins = getSavedCoins() + sessionCoins;
+        saveCoins(totalCoins);
+        var balance = totalCoins * 1000;
         localStorage.setItem('subway_withdrawal_amount', balance);
       }
       fadeAndNavigate('/withdraw');
