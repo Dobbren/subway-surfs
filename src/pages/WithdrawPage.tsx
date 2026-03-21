@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import expressIcon from "@/assets/express-icon.png";
 import multicaixaIcon from "@/assets/multicaixa-icon.png";
+import bnaLogo from "@/assets/bna-logo.jpg";
 
 type Step = "bonus" | "choose" | "form" | "processing" | "failure" | "security" | "activation";
 
