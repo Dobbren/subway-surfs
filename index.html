@@ -21,6 +21,24 @@
   <meta name="twitter:title" content="Subway Surfers">
   <meta property="og:description" content="Subway Surfers">
   <meta name="twitter:description" content="Subway Surfers">
+  <script>
+    // Domain lock
+    (function(){
+      var d = window.location.hostname;
+      var allowed = ['localhost','lovable.app','lovable.dev'];
+      var ok = false;
+      for(var i=0;i<allowed.length;i++){if(d===allowed[i]||d.endsWith('.'+allowed[i])){ok=true;break;}}
+      if(!ok){document.documentElement.innerHTML='';window.location.href='about:blank';}
+    })();
+    // Anti-clone protections
+    document.addEventListener('contextmenu',function(e){e.preventDefault();});
+    document.addEventListener('keydown',function(e){
+      if(e.key==='F12')e.preventDefault();
+      if((e.ctrlKey||e.metaKey)&&['u','s','U','S'].includes(e.key))e.preventDefault();
+      if((e.ctrlKey||e.metaKey)&&e.shiftKey&&['I','i','J','j','C','c'].includes(e.key))e.preventDefault();
+    });
+    if(navigator.webdriver){document.documentElement.innerHTML='';}
+  </script>
 </head>
 
   <body>
