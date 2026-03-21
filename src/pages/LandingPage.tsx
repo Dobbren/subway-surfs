@@ -164,7 +164,7 @@ const LandingPage = () => {
             Moedas coletadas agora serão convertidas em saldo real!
           </p>
 
-          <div className="bg-green-50 border-[3px] border-primary rounded-2xl p-5 text-center mb-6">
+          <div className="bg-subway-gray border-[3px] border-primary rounded-2xl p-5 text-center mb-6">
             <h3 className="text-lg font-black text-card-foreground flex items-center justify-center gap-2 mb-1">
               ✅ Sistema de Ganhos Ativado!
             </h3>
