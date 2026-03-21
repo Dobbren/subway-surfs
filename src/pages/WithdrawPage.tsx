@@ -248,46 +248,45 @@ const WithdrawPage = () => {
       {/* Step: Failure */}
       {step === "failure" && (
         <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          {/* Warning icon */}
-          <div className="w-20 h-20 rounded-full bg-destructive flex items-center justify-center mx-auto mb-4">
+          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
+            ERRO
+          </div>
+          <div className="w-20 h-20 rounded-full bg-accent flex items-center justify-center mx-auto mb-4 mt-4 border-4 border-subway-dark shadow-[0_5px_0_hsl(var(--subway-dark))]">
             <span className="text-4xl">⚠️</span>
           </div>
-          <h1 className="font-display text-2xl text-accent uppercase mb-1">Falha na Transferência</h1>
+          <h1 className="font-display text-2xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
           <p className="text-sm font-extrabold text-muted-foreground mb-5">Código de erro: #TRF-4092</p>
 
-          {/* Error message box */}
-          <div className="bg-[hsl(30,20%,12%)] border-2 border-[hsl(40,60%,30%)] rounded-xl p-4 mb-5 text-left text-sm text-card-foreground leading-relaxed">
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-4 mb-5 text-left text-sm text-card-foreground leading-relaxed">
             <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> via <span className="font-black">{selectedMethod === "express" ? "Multicaixa Express" : "Transferência IBAN"}</span> foi bloqueada pelo sistema de segurança bancária. É necessário verificar a identidade do titular para liberar o pagamento.
           </div>
 
-          {/* Summary table */}
-          <div className="bg-[hsl(30,20%,12%)] border-2 border-[hsl(40,60%,30%)] rounded-xl overflow-hidden mb-5">
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[hsl(40,60%,30%)]">
-              <span className="text-sm text-muted-foreground">Status</span>
-              <span className="font-black text-accent text-sm">BLOQUEADO</span>
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl overflow-hidden mb-5">
+            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
+              <span className="text-sm font-bold text-muted-foreground">Status</span>
+              <span className="font-black text-accent text-sm uppercase">BLOQUEADO</span>
             </div>
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[hsl(40,60%,30%)]">
-              <span className="text-sm text-muted-foreground">Método</span>
+            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
+              <span className="text-sm font-bold text-muted-foreground">Método</span>
               <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? "Multicaixa Express" : "Transferência IBAN"}</span>
             </div>
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[hsl(40,60%,30%)]">
-              <span className="text-sm text-muted-foreground">Destino</span>
+            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
+              <span className="text-sm font-bold text-muted-foreground">Destino</span>
               <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
             </div>
             <div className="flex justify-between items-center px-4 py-3">
-              <span className="text-sm text-muted-foreground">Valor Retido</span>
-              <span className="font-black text-primary text-sm">{amountFormatted}</span>
+              <span className="text-sm font-bold text-muted-foreground">Valor Retido</span>
+              <span className="font-black text-accent text-sm">{amountFormatted}</span>
             </div>
           </div>
 
-          {/* Info note */}
-          <div className="bg-[hsl(30,20%,12%)] border-2 border-[hsl(40,60%,30%)] rounded-xl p-4 mb-6 text-left text-sm text-muted-foreground leading-relaxed">
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-4 mb-6 text-left text-sm font-bold text-card-foreground leading-relaxed">
             💡 Este bloqueio é uma medida de segurança do Banco Nacional de Angola para proteger sua conta. Resolva na próxima etapa para liberar o saque.
           </div>
 
           <button
             onClick={() => setStep("security")}
-            className="w-full bg-destructive text-destructive-foreground border-4 border-[hsl(0,60%,25%)] rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(0,60%,25%)] active:translate-y-[5px] active:shadow-none transition-all"
+            className="w-full bg-accent text-accent-foreground border-4 border-subway-dark rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(var(--subway-dark))] active:translate-y-[5px] active:shadow-none transition-all"
           >
             🔓 RESOLVER BLOQUEIO
           </button>
@@ -297,40 +296,40 @@ const WithdrawPage = () => {
       {/* Step: Security */}
       {step === "security" && (
         <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          {/* BNA seal */}
-          <div className="w-20 h-20 rounded-full border-4 border-[hsl(40,60%,40%)] bg-[hsl(40,30%,15%)] flex items-center justify-center mx-auto mb-2 shadow-[0_0_30px_hsl(40,60%,30%/0.4)]">
+          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-secondary text-secondary-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
+            SEGURANÇA
+          </div>
+          <div className="w-20 h-20 rounded-full border-4 border-secondary bg-subway-gray flex items-center justify-center mx-auto mb-2 mt-4 shadow-[0_5px_0_hsl(var(--subway-dark))]">
             <div className="text-center">
               <span className="text-xl">⭐</span>
-              <div className="text-[10px] font-black text-[hsl(40,60%,50%)]">BNA</div>
+              <div className="text-[10px] font-black text-secondary">BNA</div>
             </div>
           </div>
-          <h1 className="font-display text-2xl text-[hsl(40,80%,55%)] uppercase mb-1">Protocolo de Segurança</h1>
+          <h1 className="font-display text-2xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
           <p className="text-sm font-extrabold text-muted-foreground mb-5">Google Pay Angola & BNA</p>
 
-          {/* Action notice */}
-          <div className="bg-[hsl(30,20%,12%)] border-2 border-[hsl(40,60%,30%)] rounded-xl p-4 mb-5 text-left text-sm text-card-foreground leading-relaxed">
-            <span className="font-black text-[hsl(40,80%,55%)] underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, é obrigatória a ativação da chave de segurança para liberar a transferência bancária.
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-4 mb-5 text-left text-sm text-card-foreground leading-relaxed">
+            <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, é obrigatória a ativação da chave de segurança para liberar a transferência bancária.
           </div>
 
-          {/* Summary table */}
-          <div className="bg-[hsl(30,20%,12%)] border-2 border-[hsl(40,60%,30%)] rounded-xl overflow-hidden mb-6">
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[hsl(40,60%,30%)]">
-              <span className="text-sm text-muted-foreground">Método Escolhido</span>
+          <div className="bg-subway-gray border-[3px] border-input rounded-2xl overflow-hidden mb-6">
+            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
+              <span className="text-sm font-bold text-muted-foreground">Método Escolhido</span>
               <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? "Multicaixa Express" : "Transferência IBAN"}</span>
             </div>
-            <div className="flex justify-between items-center px-4 py-3 border-b border-[hsl(40,60%,30%)]">
-              <span className="text-sm text-muted-foreground">Destino</span>
+            <div className="flex justify-between items-center px-4 py-3 border-b-[3px] border-input">
+              <span className="text-sm font-bold text-muted-foreground">Destino</span>
               <span className="font-black text-card-foreground text-sm">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
             </div>
             <div className="flex justify-between items-center px-4 py-3">
-              <span className="text-sm text-muted-foreground">Valor Bloqueado</span>
-              <span className="font-black text-primary text-sm">{amountFormatted}</span>
+              <span className="text-sm font-bold text-muted-foreground">Valor Bloqueado</span>
+              <span className="font-black text-accent text-sm">{amountFormatted}</span>
             </div>
           </div>
 
           <button
             onClick={() => setStep("activation")}
-            className="w-full bg-[hsl(120,40%,25%)] text-primary-foreground border-4 border-[hsl(120,40%,18%)] rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(120,40%,15%)] active:translate-y-[5px] active:shadow-none transition-all"
+            className="w-full bg-primary text-primary-foreground border-4 border-subway-dark rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(var(--subway-dark))] active:translate-y-[5px] active:shadow-none transition-all"
           >
             🔓 RESOLVER E LIBERAR AGORA
           </button>
