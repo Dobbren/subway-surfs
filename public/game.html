@@ -485,6 +485,17 @@
         progText.className = 'go-bar-text complete';
       }
 
+      // Show withdraw button when goal is met
+      var btnWithdraw = document.getElementById('go-btn-withdraw');
+      var btnMain = document.getElementById('go-btn-main');
+      if (faltam <= 0) {
+        btnWithdraw.style.display = 'block';
+        btnMain.style.display = 'none';
+      } else {
+        btnWithdraw.style.display = 'none';
+        btnMain.style.display = 'block';
+      }
+
       document.getElementById('gameover-modal-container').style.display = 'flex';
     }
 
