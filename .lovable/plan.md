@@ -1,29 +1,35 @@
 
 
-## Transição Fluida do Jogo para a Página de Saque
+## Corrigir Persistência de Moedas ao Jogar Novamente
 
 ### Problema
-Quando o utilizador clica em "SACAR", a navegação é abrupta — `window.top.location.href = '/withdraw'` causa um carregamento completo de página, resultando numa transição brusca (tela branca/preta instantânea).
+Quando o jogador morre e clica "JOGAR DE NOVO", as moedas da sessão anterior podem não estar a ser guardadas/acumuladas corretamente, fazendo com que o saldo não reflita o progresso real.
 
-### Solução
-Adicionar uma animação de fade-out no `game.html` antes de redirecionar, criando uma transição suave e natural. Simultaneamente, adicionar uma animação de fade-in na `WithdrawPage` ao carregar.
+### Causa Raiz
+Há um risco de duplicação ou perda de moedas porque:
+1. `showGameOverModal` guarda as moedas, mas se for chamada múltiplas vezes (detector por intervalo + canvas trigger), pode duplicar o valor
+2. Quando o jogo reinicia via `closeGameOver()`, não há garantia de que o save já foi feito antes do reset do engine
 
-### Alterações
+### Alterações em `public/game.html`
 
-**1. `public/game.html` — Overlay de transição + animação de saída**
-- Adicionar um `<div id="transition-overlay">` fixo, inicialmente invisível (opacity 0, pointer-events none), com fundo preto e z-index alto
-- Adicionar CSS de transição: `transition: opacity 0.6s ease-in-out`
-- Modificar `goToWithdraw()` para:
-  1. Ativar o overlay (opacity → 1)
-  2. Aguardar 600ms (duração da animação)
-  3. Só então redirecionar para `/withdraw`
-- Aplicar a mesma lógica ao `goToMenu()` para consistência
+**1. Adicionar flag anti-duplicação no save**
+- Adicionar variável `sessionAlreadySaved = false` que é setada `true` após o primeiro save em `showGameOverModal`
+- Resetar para `false` em `closeGameOver()` quando o jogador recomeça
+- Assim, mesmo que `showGameOverModal` seja chamada 2x (canvas + intervalo), as moedas só são adicionadas uma vez
 
-**2. `src/pages/WithdrawPage.tsx` — Animação de entrada**
-- Envolver o conteúdo principal num wrapper com classe de animação fade-in
-- O container principal começa com `opacity-0` e transiciona para `opacity-100` via `animate-fade-in` ou transição CSS de ~500ms
-- Resultado: overlay escuro no jogo → fade-in do modal de saque = transição cinematográfica
+**2. Guardar moedas ANTES de mostrar o modal**
+- Mover a lógica de `saveCoins(totalCoins)` para o início de `showGameOverModal`, antes de qualquer UI update
+- Garantir que mesmo que o utilizador feche a página, as moedas ficam salvas
 
-### Resultado Esperado
-Jogo → fade escuro suave (0.6s) → página de saque aparece gradualmente (0.5s). Sem cortes abruptos.
+**3. Registar as moedas da sessão separadamente**
+- Guardar `subway_last_session_coins` com o valor da sessão atual para debug
+- No `closeGameOver()`, confirmar que o save foi feito antes de reiniciar
+
+**4. Prevenir que o Score label no canvas mostre valor errado**
+- No canvas override, usar `getSavedCoins()` que já tem o total acumulado — quando o jogo reinicia e o engine mostra `0` moedas, o override mostra `0 + savedTotal = savedTotal`
+
+### Resultado
+- Sessão 1: coleta 50 moedas → morre → salva 50 → HUD mostra 50
+- Sessão 2: começa com HUD a mostrar 50, coleta mais 30 → morre → salva 80 → HUD mostra 80
+- Saldo nunca se perde nem duplica
 
