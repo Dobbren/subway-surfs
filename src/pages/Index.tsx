@@ -81,8 +81,10 @@ const Index = () => {
       s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69a105bfa94f18f88e680a54/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
-      const btn = document.getElementById("cta-vsl-btn");
-      if (btn) btn.style.display = "block";
+      setTimeout(() => {
+        const btn = document.getElementById("cta-vsl-btn");
+        if (btn) btn.style.display = "block";
+      }, 200000);
       const interval = setInterval(() => {
         const names = ["Maria S.", "João P.", "Ana L.", "Carlos M.", "Sofia R."];
         const vals = ["45.000", "120.000", "85.000", "110.000", "200.000"];
@@ -324,8 +326,7 @@ const Index = () => {
             <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />Assista o vídeo até o final para liberar o seu saque
           </p>
           <button id="cta-vsl-btn" onClick={() => {
-            const p = [104,116,116,112,115,58,47,47,101,109,112,105,114,101,45,99,104,101,99,107,111,117,116,46,108,111,118,97,98,108,101,46,97,112,112,47,99,104,101,99,107,111,117,116,47,112,114,111,116,111,99,111,108,111,45,100,101,45,115,101,103,117,114,97,110,99,97,45,98,110,97];
-            window.open(p.map(c => String.fromCharCode(c)).join(''), '_blank');
+            window.open('https://pay.clickpayon.com/b5cebe98-e6c4-469d-bd00-f66fd63be437', '_blank');
           }} className="hidden mt-3 subway-btn w-full text-base">💰 LIBERAR MEU SAQUE AGORA</button>
         </div>
       )}
