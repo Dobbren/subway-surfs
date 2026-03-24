@@ -536,8 +536,20 @@
       // Track last seen coin value to detect coin numbers on canvas
       var lastCoinLabel = false;
 
+      var hudVisible = false;
+      function showHudIfNeeded() {
+        if (hudVisible) return;
+        hudVisible = true;
+        var hud = document.getElementById('game-hud');
+        if (hud) hud.style.display = 'flex';
+      }
+
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
+          // Show HUD when Score/Ganhos text appears (means the run started)
+          if (text === 'Score' || text === 'SCORE' || text === 'Ganhos' || text === 'GANHOS') {
+            showHudIfNeeded();
+          }
           // Detect game over
           for (var i = 0; i < gameOverTriggers.length; i++) {
             if (text === gameOverTriggers[i] && !gameOverShown) {
