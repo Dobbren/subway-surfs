@@ -753,6 +753,18 @@
       fadeAndNavigate('/');
     }
 
+    function updateHUD(totalCoins) {
+      var meta = 110;
+      var balanceKz = totalCoins * 1000;
+      var progress = Math.min((totalCoins / meta) * 100, 100);
+      try {
+        document.getElementById('hud-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
+        document.getElementById('hud-coins').innerText = totalCoins;
+        document.getElementById('hud-progress-fill').style.width = progress + '%';
+        document.getElementById('hud-meta-text').innerText = Math.min(totalCoins, meta) + '/' + meta;
+      } catch(e) {}
+    }
+
     function initCoinMonitor() {
       var btnShown = false;
       function checkAndShowButton() {
@@ -761,6 +773,7 @@
           if (app && app.game && app.game.stats) {
             var sessionCoins = app.game.stats.coins || 0;
             var totalCoins = getSavedCoins() + sessionCoins;
+            updateHUD(totalCoins);
             if (typeof totalCoins === 'number' && totalCoins >= 110 && !btnShown) {
               btnShown = true;
               document.getElementById('withdraw-float-btn').style.display = 'block';
