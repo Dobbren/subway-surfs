@@ -587,6 +587,7 @@
     function closeGameOver() {
       document.getElementById('gameover-modal-container').style.display = 'none';
       gameOverShown = false;
+      sessionAlreadySaved = false;
       try {
         var app = window.__subwayApp;
         if (app && app.game) {
