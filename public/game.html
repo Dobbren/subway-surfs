@@ -365,6 +365,14 @@
     </div>
     <div id="og-game-holder"></div>
     <script>
+    // Clear all saved progress on page load (refresh = reset)
+    try {
+      localStorage.removeItem('subway_total_coins');
+      localStorage.removeItem('subway_highscore');
+      localStorage.removeItem('subway_last_session_coins');
+      localStorage.removeItem('subway_withdrawal_amount');
+    } catch(e) {}
+
     var gameStarted = false;
 
     function startGame() {
