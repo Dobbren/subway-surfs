@@ -411,7 +411,7 @@
     <div id="game-hud">
       <div class="hud-row">
         <div class="hud-badge">💰 <span class="hud-val" id="hud-balance">0 Kz</span></div>
-        <div class="hud-badge" style="background:rgba(45,138,78,0.7);border-color:rgba(85,255,85,0.3);">🎯 <span class="hud-val" id="hud-meta-text">0/110</span></div>
+        
         <div class="hud-progress-wrap">
           <div class="hud-progress-track">
             <div class="hud-progress-fill" id="hud-progress-fill" style="width:0%"></div>
@@ -761,7 +761,7 @@
         document.getElementById('hud-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
         document.getElementById('hud-coins').innerText = totalCoins;
         document.getElementById('hud-progress-fill').style.width = progress + '%';
-        document.getElementById('hud-meta-text').innerText = Math.min(totalCoins, meta) + '/' + meta;
+        
       } catch(e) {}
     }
 
