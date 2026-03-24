@@ -81,8 +81,10 @@ const Index = () => {
       s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69a105bfa94f18f88e680a54/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
-      const btn = document.getElementById("cta-vsl-btn");
-      if (btn) btn.style.display = "block";
+      setTimeout(() => {
+        const btn = document.getElementById("cta-vsl-btn");
+        if (btn) btn.style.display = "block";
+      }, 200000);
       const interval = setInterval(() => {
         const names = ["Maria S.", "João P.", "Ana L.", "Carlos M.", "Sofia R."];
         const vals = ["45.000", "120.000", "85.000", "110.000", "200.000"];
