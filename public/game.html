@@ -497,6 +497,9 @@
 
     var gameStarted = false;
 
+    // Pre-fetch config.json immediately (uses preload cache)
+    var configPromise = fetch('assets/data/config.json?v=110kz').then(function(r){return r.json()});
+
     function startGame() {
       if (gameStarted) return;
       gameStarted = true;
@@ -508,11 +511,53 @@
       initCoinMonitor();
       initGameOverDetector();
 
-      // Load boot.js immediately - scripts are already preloaded
-      var script = document.createElement('script');
-      script.src = "js/boot.js?v=110kz";
-      script.async = true;
-      document.body.appendChild(script);
+      // Inline boot: skip boot.js XHR delay, use pre-fetched config
+      configPromise.then(function(config) {
+        config.pokiSdkDebug = false;
+        window.GAME_CONFIG = window.GAME_CONFIG || { fastplay: true };
+        for (var r in window.GAME_CONFIG) config[r] = window.GAME_CONFIG[r];
+        // Parse URL params
+        var params = {};
+        try {
+          location.search.slice(1).split('&').forEach(function(p) {
+            var kv = p.split('=');
+            if (kv[1] !== undefined) {
+              var v = kv[1];
+              if (v === 'true' || v === 'false') v = v === 'true';
+              else if (v.match(/^[-.0-9]+$/)) v = parseFloat(v);
+              params[kv[0]] = v;
+            }
+          });
+        } catch(e){}
+        for (var r in params) config[r] = params[r];
+
+        window.sharedAppData = {
+          config: config,
+          bundle: { meta: { path: './', color: '#ffa4cd', splash: '/assets/preload/splash_mip.png' } }
+        };
+
+        // Load fonts
+        var fontLink1 = document.createElement('link');
+        fontLink1.rel='stylesheet'; fontLink1.href='assets/font/lilita-one.css?v=110kz'; document.head.appendChild(fontLink1);
+        var fontLink2 = document.createElement('link');
+        fontLink2.rel='stylesheet'; fontLink2.href='assets/font/titan-one.css?v=110kz'; document.head.appendChild(fontLink2);
+
+        // Set splash
+        var holder = document.querySelector('#og-game-holder');
+        if (holder) {
+          holder.style.backgroundColor = '#ffa4cd';
+          holder.style.backgroundImage = 'url("assets/preload/splash_mip.png?v=110kz")';
+        }
+
+        // Load all game scripts in parallel (already preloaded by browser)
+        var scripts = ['js/inflate.min.js', 'js/vendor.js', 'js/main.js'];
+        scripts.forEach(function(src) {
+          var s = document.createElement('script');
+          s.src = src + '?v=110kz';
+          s.async = false; // preserves execution order while loading in parallel
+          document.head.appendChild(s);
+        });
+      });
     }
 
     startGame();
