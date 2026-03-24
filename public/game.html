@@ -39,7 +39,7 @@
         top: 80px; left: 0; right: 0;
         z-index: 8500;
         padding: 8px 10px 6px;
-        background: linear-gradient(180deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.3) 70%, transparent 100%);
+        background: none;
         display: flex;
         flex-direction: column;
         gap: 4px;
@@ -410,14 +410,19 @@
     <!-- IN-GAME HUD -->
     <div id="game-hud">
       <div class="hud-row">
-        <div class="hud-badge">💰 <span class="hud-val" id="hud-balance">0 Kz</span></div>
-        
         <div class="hud-progress-wrap">
           <div class="hud-progress-track">
             <div class="hud-progress-fill" id="hud-progress-fill" style="width:0%"></div>
           </div>
         </div>
         <div class="hud-badge">🪙 <span class="hud-val orange" id="hud-coins">0</span></div>
+      </div>
+      <div class="hud-row" style="margin-top:4px;">
+        <div style="background:rgba(0,0,0,0.6);border:1px solid rgba(255,193,7,0.4);border-radius:12px;padding:6px 14px;display:flex;align-items:center;gap:6px;font-family:'Lilita One',cursive;">
+          <span style="font-size:14px;">💰</span>
+          <span style="font-size:10px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px;">Faturamento</span>
+          <span class="hud-val" id="hud-balance" style="font-size:16px;color:#55ff55;margin-left:4px;">0 Kz</span>
+        </div>
       </div>
     </div>
 
