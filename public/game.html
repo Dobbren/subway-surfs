@@ -406,6 +406,21 @@
   </head>
   <body>
     <div id="transition-overlay"></div>
+
+    <!-- IN-GAME HUD -->
+    <div id="game-hud">
+      <div class="hud-row">
+        <div class="hud-badge">💰 <span class="hud-val" id="hud-balance">0 Kz</span></div>
+        <div class="hud-progress-wrap">
+          <div class="hud-progress-track">
+            <div class="hud-progress-fill" id="hud-progress-fill" style="width:0%"></div>
+          </div>
+          <span class="hud-meta-text" id="hud-meta-text">0/110</span>
+        </div>
+        <div class="hud-badge">🪙 <span class="hud-val orange" id="hud-coins">0</span></div>
+      </div>
+    </div>
+
     <div id="withdraw-float-btn">
       <button onclick="goToWithdraw()">💰 SACAR</button>
     </div>
