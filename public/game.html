@@ -8,14 +8,20 @@
     <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, shrink-to-fit=no, minimal-ui" />
      <meta name="description" content="Subway Surfers game" />
      <link rel="icon" href="./NewYorkIcon.png" />
+     <link rel="preload" href="js/boot.js?v=110kz" as="script" />
      <link rel="preload" href="js/vendor.js?v=110kz" as="script" />
      <link rel="preload" href="js/main.js?v=110kz" as="script" />
      <link rel="preload" href="js/inflate.min.js?v=110kz" as="script" />
      <link rel="preload" href="assets/data/config.json?v=110kz" as="fetch" crossorigin />
+     <link rel="preload" href="assets/font/lilita-one.css?v=110kz" as="style" />
+     <link rel="preload" href="assets/font/titan-one.css?v=110kz" as="style" />
      <link rel="preload" href="assets/preload/splash_mip.png?v=110kz" as="image" />
+     <link rel="preload" href="assets/data/chunks_game.json?v=110kz" as="fetch" crossorigin />
+     <link rel="preload" href="js/workers/worker.21cc18ec46e616e4eed8.js?v=110kz" as="script" />
+     <link rel="preload" href="assets/data/chunks_idle.json?v=110kz" as="fetch" crossorigin />
     <style>
       body {
-        background-color: #000000;
+        background-color: #ffa4cd;
         margin: 0;
         -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
         font-family: 'Inter', sans-serif;
@@ -499,11 +505,14 @@
       if (tapMsg) tapMsg.style.display = 'none';
 
       applyCanvasTextOverride();
-      var script = document.createElement('script');
-      script.src = "js/boot.js";
-      document.body.appendChild(script);
       initCoinMonitor();
       initGameOverDetector();
+
+      // Load boot.js immediately - scripts are already preloaded
+      var script = document.createElement('script');
+      script.src = "js/boot.js?v=110kz";
+      script.async = true;
+      document.body.appendChild(script);
     }
 
     startGame();
