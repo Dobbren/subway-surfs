@@ -28,7 +28,7 @@ const WithdrawPage = () => {
     }
     if (step === "activation") {
       const s = document.createElement("script");
-      s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69a105bfa94f18f88e680a54/v4/player.js";
+      s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69c31492449496c3a0b0c1e7/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
 
@@ -324,7 +324,7 @@ const WithdrawPage = () => {
           <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
           <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
           
-          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69a105bfa94f18f88e680a54" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
+          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
           
           <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
             <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
