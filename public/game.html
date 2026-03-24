@@ -450,6 +450,7 @@
     }
 
     var gameOverShown = false;
+    var sessionAlreadySaved = false;
 
     function initGameOverDetector() {
       // Also detect via engine state as backup
@@ -510,12 +511,17 @@
         } catch(e) {}
       }
 
-      // Accumulate coins from previous sessions
+      // Anti-duplication: only save once per session
       var previousCoins = getSavedCoins();
-      var totalCoins = previousCoins + sessionCoins;
-
-      // Save accumulated total
-      saveCoins(totalCoins);
+      var totalCoins;
+      if (!sessionAlreadySaved) {
+        totalCoins = previousCoins + sessionCoins;
+        saveCoins(totalCoins);
+        try { localStorage.setItem('subway_last_session_coins', sessionCoins.toString()); } catch(e) {}
+        sessionAlreadySaved = true;
+      } else {
+        totalCoins = previousCoins; // already includes this session's coins
+      }
 
       // High score
       var savedHigh = getSavedHighScore();
@@ -581,6 +587,7 @@
     function closeGameOver() {
       document.getElementById('gameover-modal-container').style.display = 'none';
       gameOverShown = false;
+      sessionAlreadySaved = false;
       try {
         var app = window.__subwayApp;
         if (app && app.game) {
