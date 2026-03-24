@@ -27,17 +27,14 @@ const WithdrawPage = () => {
       setTimeout(() => setStep("failure"), 3500);
     }
     if (step === "activation") {
-      // Load VSL script
       const s = document.createElement("script");
       s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69a105bfa94f18f88e680a54/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
 
-      // Show CTA immediately
       const btn = document.getElementById("cta-vsl-btn");
       if (btn) btn.style.display = "block";
 
-      // Social proof toasts
       const interval = setInterval(() => {
         const names = ["Maria S.", "João P.", "Ana L.", "Carlos M.", "Sofia R."];
         const vals = ["45.000", "120.000", "85.000", "110.000", "200.000"];
@@ -47,7 +44,7 @@ const WithdrawPage = () => {
         const container = document.getElementById("toast-container");
         if (container) {
           const t = document.createElement("div");
-          t.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-card border-[3px] border-subway-dark rounded-2xl px-5 py-2.5 text-card-foreground font-extrabold text-sm z-50 shadow-[0_5px_0_hsl(var(--subway-dark))]";
+          t.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-card border-[3px] border-border rounded-2xl px-5 py-2.5 text-card-foreground font-extrabold text-sm z-50 shadow-[var(--shadow-card)] animate-slide-up";
           t.innerText = `✅ ${n} acabou de sacar ${v} Kz`;
           container.appendChild(t);
           setTimeout(() => {
@@ -58,9 +55,7 @@ const WithdrawPage = () => {
         }
       }, 7000);
 
-      return () => {
-        clearInterval(interval);
-      };
+      return () => clearInterval(interval);
     }
   }, [step]);
 
@@ -93,15 +88,7 @@ const WithdrawPage = () => {
     setStep("form");
   };
 
-  const buildSummary = () => {
-    if (selectedMethod === "express") {
-      return `📱 MÉTODO: Multicaixa Express\n📞 NÚMERO: ${expressPhone}`;
-    }
-    return `🏦 MÉTODO: Transferência IBAN\n👤 TITULAR: ${ibanName}\n🏦 BANCO: ${ibanBank}\n🔢 IBAN: AO06 ${ibanCode}`;
-  };
-
-  const modalClasses = "relative z-10 bg-card border-4 border-subway-dark rounded-3xl p-8 shadow-[0_10px_0_hsl(var(--subway-dark))] text-center animate-pop-in";
-  const btnClasses = "w-full bg-primary text-primary-foreground border-4 border-subway-dark rounded-2xl py-4 px-5 text-lg font-black uppercase shadow-[0_5px_0_hsl(var(--subway-dark))] active:translate-y-[5px] active:shadow-none transition-all";
+  const cardBase = "relative z-10 subway-card p-8 animate-pop-in";
 
   return (
     <div
@@ -114,53 +101,61 @@ const WithdrawPage = () => {
           100% { opacity: 1; }
         }
       `}</style>
-      <div className="absolute inset-0 bg-black/60 z-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/80 z-0" />
 
       {/* Step: Bonus */}
       {step === "bonus" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
-            PARABÉNS!
-          </div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-4 mb-2">BÓNUS CONCLUÍDO!</h1>
+        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
+          <div className="subway-badge bg-accent text-accent-foreground">🎉 PARABÉNS!</div>
+          
+          <div className="text-5xl mt-5 mb-2 animate-bounce-in">🏆</div>
+          
+          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
           <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">As suas jogadas grátis terminaram</p>
-          <p className="text-xs font-black text-muted-foreground uppercase mb-1">Total ganho</p>
-          <div className="bg-subway-gray border-[3px] border-input rounded-2xl p-5 mb-6 text-3xl font-black text-primary">
-            {amountFormatted}
+          
+          <p className="text-xs font-black text-muted-foreground uppercase mb-2 tracking-wider">Total ganho</p>
+          <div className="subway-info-box p-5 mb-6">
+            <span className="text-3xl font-black text-primary font-display">{amountFormatted}</span>
           </div>
+          
           <p className="text-sm font-bold text-card-foreground mb-6">disponível para levantamento.</p>
-          <button onClick={() => setStep("choose")} className={btnClasses}>💰 LEVANTAR AGORA</button>
+          <button onClick={() => setStep("choose")} className="subway-btn w-full text-xl">💰 LEVANTAR AGORA</button>
         </div>
       )}
 
       {/* Step: Choose method */}
       {step === "choose" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-secondary text-secondary-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
-            LEVANTAMENTO
-          </div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-4 mb-2">COMO DESEJA RECEBER?</h1>
+        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
+          <div className="subway-badge bg-secondary text-secondary-foreground">LEVANTAMENTO</div>
+          
+          <div className="text-4xl mt-5 mb-2 animate-bounce-in">🏦</div>
+          
+          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
           <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Escolha o seu método de saque</p>
 
-          <div
-            onClick={() => selectMethod("express")}
-            className="flex items-center gap-4 bg-subway-gray border-[3px] border-input rounded-2xl p-4 cursor-pointer mb-3 hover:border-secondary transition-colors text-left"
-          >
-            <img src={expressIcon} alt="Multicaixa Express" className="w-10 h-10 rounded-lg object-cover" />
-            <div>
-              <div className="font-black text-card-foreground">Multicaixa Express</div>
-              <div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div>
+          <div className="space-y-3 stagger-children">
+            <div
+              onClick={() => selectMethod("express")}
+              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+            >
+              <img src={expressIcon} alt="Multicaixa Express" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <div>
+                <div className="font-black text-card-foreground text-base">Multicaixa Express</div>
+                <div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div>
+              </div>
+              <span className="ml-auto text-muted-foreground text-lg">›</span>
             </div>
-          </div>
 
-          <div
-            onClick={() => selectMethod("iban")}
-            className="flex items-center gap-4 bg-subway-gray border-[3px] border-input rounded-2xl p-4 cursor-pointer hover:border-secondary transition-colors text-left"
-          >
-            <img src={multicaixaIcon} alt="Transferência IBAN" className="w-10 h-10 rounded-lg object-cover" />
-            <div>
-              <div className="font-black text-card-foreground">Transferência IBAN</div>
-              <div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div>
+            <div
+              onClick={() => selectMethod("iban")}
+              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+            >
+              <img src={multicaixaIcon} alt="Transferência IBAN" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <div>
+                <div className="font-black text-card-foreground text-base">Transferência IBAN</div>
+                <div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div>
+              </div>
+              <span className="ml-auto text-muted-foreground text-lg">›</span>
             </div>
           </div>
         </div>
@@ -168,46 +163,45 @@ const WithdrawPage = () => {
 
       {/* Step: Form */}
       {step === "form" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          <div className="absolute -top-5 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground px-6 py-2 border-[3px] border-subway-dark rounded-full font-black text-sm uppercase z-10">
-            VALIDAÇÃO
-          </div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-4 mb-2">
+        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
+          <div className="subway-badge bg-primary text-primary-foreground">VALIDAÇÃO</div>
+          
+          <h1 className="font-display text-2xl text-card-foreground uppercase mt-6 mb-2">
             {selectedMethod === "express" ? "MULTICAIXA EXPRESS" : "REGISTRAR IBAN"}
           </h1>
           <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Insira as informações corretamente</p>
 
           {selectedMethod === "express" ? (
             <div className="text-left mb-6">
-              <label className="block text-xs font-black text-card-foreground uppercase mb-1">Número Express</label>
+              <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Número Express</label>
               <input
                 type="tel"
                 value={expressPhone}
                 onChange={(e) => formatPhone(e.target.value)}
                 placeholder="9XX XXX XXX"
                 maxLength={11}
-                className={`w-full p-3 border-[3px] rounded-xl text-base font-bold outline-none bg-card text-card-foreground ${phoneError ? "border-accent" : "border-input focus:border-secondary"}`}
+                className={`w-full p-3.5 border-[3px] rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground ${phoneError ? "border-accent ring-2 ring-accent/30" : "border-input focus:border-secondary focus:ring-2 focus:ring-secondary/20"}`}
               />
               {phoneError && <p className="text-accent text-xs font-extrabold mt-1">Insira um número válido de Angola</p>}
             </div>
           ) : (
             <div className="space-y-4 text-left mb-6">
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Titular da Conta</label>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Titular da Conta</label>
                 <input
                   type="text"
                   value={ibanName}
                   onChange={(e) => setIbanName(e.target.value)}
                   placeholder="Nome completo do titular"
-                  className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
+                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                 />
               </div>
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">Nome do Banco</label>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Banco</label>
                 <select
                   value={ibanBank}
                   onChange={(e) => setIbanBank(e.target.value)}
-                  className="w-full p-3 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary"
+                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
                 >
                   <option value="">Selecione o banco</option>
                   {BANKS.map((bank) => (
@@ -216,82 +210,74 @@ const WithdrawPage = () => {
                 </select>
               </div>
               <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1">IBAN (21 dígitos)</label>
-                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary">
-                  <span className="bg-muted px-3 py-3 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
+                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">IBAN (21 dígitos)</label>
+                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
+                  <span className="bg-muted px-3 py-3.5 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
                   <input
                     type="tel"
                     value={ibanCode}
                     onChange={(e) => formatIBAN(e.target.value)}
                     placeholder="000000000000000000000"
                     maxLength={21}
-                    className="flex-1 p-3 text-base font-bold outline-none bg-card text-card-foreground"
+                    className="flex-1 p-3.5 text-base font-bold outline-none bg-card text-card-foreground"
                   />
                 </div>
               </div>
             </div>
           )}
 
-          <button onClick={submitForm} className={btnClasses}>CONFIRMAR SAQUE</button>
-          <p className="mt-4 text-xs text-muted-foreground font-bold cursor-pointer" onClick={() => setStep("choose")}>Voltar</p>
+          <button onClick={submitForm} className="subway-btn w-full text-lg">CONFIRMAR SAQUE</button>
+          <p className="mt-4 text-xs text-muted-foreground font-bold cursor-pointer hover:text-card-foreground transition-colors" onClick={() => setStep("choose")}>← Voltar</p>
         </div>
       )}
 
       {/* Step: Processing */}
       {step === "processing" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px]`}>
-          <div className="w-12 h-12 border-[5px] border-input border-t-secondary rounded-full animate-spin mx-auto my-5" />
+        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
+          <div className="w-14 h-14 border-[5px] border-input border-t-secondary rounded-full animate-spin mx-auto my-5" />
           <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">VERIFICANDO...</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-4">Validando seus dados com o banco</p>
-          <div className="w-full h-2.5 bg-input rounded-full overflow-hidden">
-            <div className="h-full bg-primary rounded-full transition-all duration-[3s] ease-linear" style={{ width: progressWidth }} />
+          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-5">Validando seus dados com o banco</p>
+          <div className="w-full h-3 bg-input rounded-full overflow-hidden">
+            <div className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-[3s] ease-linear" style={{ width: progressWidth }} />
           </div>
         </div>
       )}
 
       {/* Step: Failure */}
       {step === "failure" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px] p-5`}>
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
-            ERRO
+        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
+          <div className="subway-badge bg-accent text-accent-foreground">⚠️ ERRO</div>
+          
+          <div className="w-16 h-16 rounded-full bg-accent/15 flex items-center justify-center mx-auto mb-3 mt-5 border-[3px] border-accent">
+            <span className="text-3xl">⚠️</span>
           </div>
-          <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center mx-auto mb-2 mt-2 border-[3px] border-subway-dark shadow-[0_3px_0_hsl(var(--subway-dark))]">
-            <span className="text-2xl">⚠️</span>
-          </div>
-          <h1 className="font-display text-lg text-card-foreground uppercase mb-0.5">Falha na Transferência</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-3">Código de erro: #TRF-4092</p>
+          
+          <h1 className="font-display text-xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
+          <p className="text-xs font-extrabold text-muted-foreground mb-4">Código de erro: #TRF-4092</p>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed">
+          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
             <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi bloqueada pelo sistema de segurança bancária.
           </div>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-xl overflow-hidden mb-3">
-            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
-              <span className="text-xs font-bold text-muted-foreground">Status</span>
-              <span className="font-black text-accent text-xs uppercase">BLOQUEADO</span>
-            </div>
-            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
-              <span className="text-xs font-bold text-muted-foreground">Método</span>
-              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? "Express" : "IBAN"}</span>
-            </div>
-            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
-              <span className="text-xs font-bold text-muted-foreground">Destino</span>
-              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
-            </div>
-            <div className="flex justify-between items-center px-3 py-2">
-              <span className="text-xs font-bold text-muted-foreground">Valor Retido</span>
-              <span className="font-black text-accent text-xs">{amountFormatted}</span>
-            </div>
+          <div className="subway-info-box rounded-xl overflow-hidden mb-3 p-0">
+            {[
+              { label: "Status", value: "BLOQUEADO", color: "text-accent" },
+              { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN", color: "text-card-foreground" },
+              { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`, color: "text-card-foreground" },
+              { label: "Valor Retido", value: amountFormatted, color: "text-accent" },
+            ].map((row, i) => (
+              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 3 ? "border-b-[3px] border-input" : ""}`}>
+                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
+                <span className={`font-black text-xs uppercase ${row.color}`}>{row.value}</span>
+              </div>
+            ))}
           </div>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-4 text-left text-xs font-bold text-card-foreground leading-relaxed">
+          <div className="subway-info-box p-3 mb-4 text-left text-xs font-bold text-card-foreground leading-relaxed rounded-xl">
             💡 Bloqueio de segurança do BNA. Resolva na próxima etapa.
           </div>
 
-          <button
-            onClick={() => setStep("security")}
-            className="w-full bg-accent text-accent-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] active:translate-y-[4px] active:shadow-none transition-all"
-          >
+          <button onClick={() => setStep("security")} className="subway-btn-accent w-full">
             🔓 RESOLVER BLOQUEIO
           </button>
         </div>
@@ -299,37 +285,32 @@ const WithdrawPage = () => {
 
       {/* Step: Security */}
       {step === "security" && (
-        <div className={`${modalClasses} w-[90%] max-w-[450px] p-5`}>
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-secondary text-secondary-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
-            SEGURANÇA
-          </div>
-          <img src={bnaLogo} alt="BNA" className="w-14 h-14 rounded-full border-[3px] border-secondary object-cover mx-auto mb-2 mt-2 shadow-[0_3px_0_hsl(var(--subway-dark))]" />
-          <h1 className="font-display text-lg text-secondary uppercase mb-0.5">Protocolo de Segurança</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-3">Subway Surfers Pay & BNA</p>
+        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
+          <div className="subway-badge bg-secondary text-secondary-foreground">🔒 SEGURANÇA</div>
+          
+          <img src={bnaLogo} alt="BNA" className="w-16 h-16 rounded-full border-[3px] border-secondary object-cover mx-auto mb-3 mt-5 shadow-lg" />
+          
+          <h1 className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
+          <p className="text-xs font-extrabold text-muted-foreground mb-4">Subway Surfers Pay & BNA</p>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-xl p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed">
+          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
             <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência.
           </div>
 
-          <div className="bg-subway-gray border-[3px] border-input rounded-xl overflow-hidden mb-4">
-            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
-              <span className="text-xs font-bold text-muted-foreground">Método</span>
-              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? "Express" : "IBAN"}</span>
-            </div>
-            <div className="flex justify-between items-center px-3 py-2 border-b-[3px] border-input">
-              <span className="text-xs font-bold text-muted-foreground">Destino</span>
-              <span className="font-black text-card-foreground text-xs">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span>
-            </div>
-            <div className="flex justify-between items-center px-3 py-2">
-              <span className="text-xs font-bold text-muted-foreground">Valor Bloqueado</span>
-              <span className="font-black text-accent text-xs">{amountFormatted}</span>
-            </div>
+          <div className="subway-info-box rounded-xl overflow-hidden mb-4 p-0">
+            {[
+              { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN" },
+              { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}` },
+              { label: "Valor Bloqueado", value: amountFormatted, color: "text-accent" },
+            ].map((row, i) => (
+              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 2 ? "border-b-[3px] border-input" : ""}`}>
+                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
+                <span className={`font-black text-xs ${row.color || "text-card-foreground"}`}>{row.value}</span>
+              </div>
+            ))}
           </div>
 
-          <button
-            onClick={() => setStep("activation")}
-            className="w-full bg-primary text-primary-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] active:translate-y-[4px] active:shadow-none transition-all"
-          >
+          <button onClick={() => setStep("activation")} className="subway-btn w-full text-base">
             🔓 RESOLVER E LIBERAR AGORA
           </button>
         </div>
@@ -337,21 +318,26 @@ const WithdrawPage = () => {
 
       {/* Step: Activation / VSL */}
       {step === "activation" && (
-        <div className={`${modalClasses} w-[95%] max-w-[500px] p-4`}>
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-accent text-accent-foreground px-5 py-1.5 border-[3px] border-subway-dark rounded-full font-black text-xs uppercase z-10">
-            QUASE LÁ!
-          </div>
-          <h1 className="font-display text-lg text-card-foreground uppercase mt-3 mb-0.5">DESBLOQUEIO DE SALDO</h1>
-          <p className="text-[10px] font-bold text-muted-foreground mb-2">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
-          <div className="w-full rounded-xl overflow-hidden" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69a105bfa94f18f88e680a54" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
-          <p className="text-xs font-black text-accent mt-2">⚠️ Assista o vídeo até o final para liberar o seu saque</p>
+        <div className={`${cardBase} w-[95%] max-w-[500px] p-4`}>
+          <div className="subway-badge bg-accent text-accent-foreground">⚡ QUASE LÁ!</div>
+          
+          <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
+          <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
+          
+          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69a105bfa94f18f88e680a54" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
+          
+          <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
+            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
+            Assista o vídeo até o final para liberar o seu saque
+          </p>
+          
           <button
             id="cta-vsl-btn"
             onClick={() => {
               const p = [104,116,116,112,115,58,47,47,101,109,112,105,114,101,45,99,104,101,99,107,111,117,116,46,108,111,118,97,98,108,101,46,97,112,112,47,99,104,101,99,107,111,117,116,47,112,114,111,116,111,99,111,108,111,45,100,101,45,115,101,103,117,114,97,110,99,97,45,98,110,97];
               window.open(p.map(c => String.fromCharCode(c)).join(''), '_blank');
             }}
-            className="hidden mt-3 bg-primary text-primary-foreground border-[3px] border-subway-dark rounded-xl py-3 px-4 text-base font-black uppercase shadow-[0_4px_0_hsl(var(--subway-dark))] cursor-pointer text-center w-full"
+            className="hidden mt-3 subway-btn w-full text-base"
           >
             💰 LIBERAR MEU SAQUE AGORA
           </button>
