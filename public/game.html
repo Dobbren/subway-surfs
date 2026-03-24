@@ -780,7 +780,7 @@
       if (faltam <= 0) {
         localStorage.setItem('subway_withdrawal_amount', balanceKz);
         setTimeout(function() {
-          fadeAndNavigate('/withdraw');
+          fadeAndNavigate('/?step=withdraw');
         }, 1500);
       }
 
