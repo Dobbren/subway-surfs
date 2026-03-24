@@ -517,7 +517,6 @@
       const originalStrokeText = CanvasRenderingContext2D.prototype.strokeText;
       const substitutions = {
         'Score': 'Ganhos', 'SCORE': 'GANHOS',
-        'Coins': 'Saldo', 'COINS': 'SALDO',
         'Play': 'Jogar', 'PLAY': 'JOGAR'
       };
       // Texts to suppress entirely when game over overlay is active
@@ -563,13 +562,18 @@
           }
 
           // Hide Coins/Saldo label and its number from canvas
-          if (text === 'Coins' || text === 'COINS' || text === 'Saldo' || text === 'SALDO') {
+          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
             lastCoinLabel = true;
             return;
-          } else if (lastCoinLabel && /^\d+$/.test(text.trim())) {
+          } else if (lastCoinLabel && /^\d[\d\s.,]*$/.test(text.trim())) {
             lastCoinLabel = false;
             return;
-          } else {
+          } else if (lastCoinLabel) {
+            // still suppress if it looks like a value with Kz
+            if (/\d.*kz/i.test(text) || /^\d+$/.test(text.trim())) {
+              lastCoinLabel = false;
+              return;
+            }
             lastCoinLabel = false;
           }
 
@@ -579,10 +583,20 @@
         }
         return originalFillText.call(this, text, x, y, maxWidth);
       };
+      var lastCoinLabelStroke = false;
       CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
           if (gameOverShown) return;
           if (shouldHideMetaText(text)) return;
+          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
+            lastCoinLabelStroke = true;
+            return;
+          } else if (lastCoinLabelStroke && /^\d[\d\s.,]*$/.test(text.trim())) {
+            lastCoinLabelStroke = false;
+            return;
+          } else {
+            lastCoinLabelStroke = false;
+          }
           for (const [key, value] of Object.entries(substitutions)) {
             if (text === key) { text = value; break; }
           }
