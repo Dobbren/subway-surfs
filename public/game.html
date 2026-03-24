@@ -94,7 +94,9 @@
         position: fixed;
         top: 0; left: 0;
         width: 100%; height: 100%;
-        background: rgba(0,0,0,0.75);
+        background: rgba(0,0,0,0.8);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         z-index: 9500;
         display: none;
         align-items: center;
@@ -103,36 +105,37 @@
       }
 
       .go-card {
-        background: #f5f0e1;
-        border: 6px solid #2a2218;
-        border-radius: 28px;
+        background: #ebe5d3;
+        border: 5px solid #33281a;
+        border-radius: 24px;
         width: 92%;
         max-width: 360px;
         text-align: center;
-        animation: goPopIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-        box-shadow: 0 8px 0 #2a2218, 0 16px 40px rgba(0,0,0,0.5);
+        animation: goPopIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        box-shadow: 0 8px 0 #33281a, 0 20px 50px rgba(0,0,0,0.5);
         overflow: hidden;
         position: relative;
       }
 
       @keyframes goPopIn {
-        0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+        0% { transform: scale(0.6) rotate(-2deg); opacity: 0; }
+        60% { transform: scale(1.03) rotate(0.5deg); opacity: 1; }
         100% { transform: scale(1) rotate(0deg); opacity: 1; }
       }
 
       /* Header band */
       .go-header {
-        background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
-        padding: 18px 20px 14px;
+        background: linear-gradient(135deg, #d63031 0%, #b71c1c 100%);
+        padding: 20px 20px 16px;
         position: relative;
-        border-bottom: 4px solid #2a2218;
+        border-bottom: 4px solid #33281a;
       }
       .go-header-title {
         font-family: 'Lilita One', cursive;
         color: #fff;
-        font-size: 32px;
+        font-size: 30px;
         text-transform: uppercase;
-        text-shadow: 3px 3px 0 #2a2218, -1px -1px 0 #2a2218, 1px -1px 0 #2a2218, -1px 1px 0 #2a2218;
+        text-shadow: 3px 3px 0 #1a1008, -1px -1px 0 #1a1008, 1px -1px 0 #1a1008, -1px 1px 0 #1a1008;
         letter-spacing: 1px;
         margin: 0;
         line-height: 1;
@@ -140,60 +143,66 @@
       .go-header-sub {
         font-family: 'Lilita One', cursive;
         color: #ffeaa7;
-        font-size: 14px;
-        margin-top: 4px;
-        text-shadow: 1px 1px 0 #2a2218;
+        font-size: 13px;
+        margin-top: 6px;
+        text-shadow: 1px 1px 0 #1a1008;
+        letter-spacing: 0.5px;
       }
 
       /* Score section */
       .go-body {
-        padding: 16px 20px 20px;
+        padding: 14px 18px 20px;
       }
 
       .go-score-row {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #fff;
-        border: 3px solid #2a2218;
+        background: #faf6ec;
+        border: 3px solid #33281a;
         border-radius: 14px;
-        padding: 10px 16px;
-        margin-bottom: 8px;
+        padding: 10px 14px;
+        margin-bottom: 7px;
         box-shadow: 0 3px 0 #d4cbb8;
+        transition: transform 0.15s;
+      }
+      .go-score-row:active {
+        transform: scale(0.98);
       }
       .go-score-label {
         font-family: 'Lilita One', cursive;
         color: #5a4e3c;
-        font-size: 16px;
+        font-size: 15px;
         text-transform: uppercase;
       }
       .go-score-value {
         font-family: 'Lilita One', cursive;
-        font-size: 22px;
-        color: #2a2218;
+        font-size: 20px;
+        color: #33281a;
       }
-      .go-score-value.coins-color { color: #f39c12; }
-      .go-score-value.kz-color { color: #27ae60; }
-      .go-score-value.record-color { color: #3498db; }
+      .go-score-value.coins-color { color: #e67e22; }
+      .go-score-value.kz-color { color: #2d8a4e; }
+      .go-score-value.record-color { color: #2980b9; }
 
       /* Progress bar */
       .go-progress-box {
-        background: #fff;
-        border: 3px solid #2a2218;
+        background: #faf6ec;
+        border: 3px solid #33281a;
         border-radius: 14px;
         padding: 12px 14px;
-        margin: 12px 0;
+        margin: 10px 0;
         box-shadow: 0 3px 0 #d4cbb8;
       }
       .go-progress-title {
         font-family: 'Lilita One', cursive;
         color: #5a4e3c;
-        font-size: 13px;
+        font-size: 12px;
         margin-bottom: 8px;
         text-transform: uppercase;
+        letter-spacing: 0.5px;
       }
       .go-bar-track {
-        background: #e8e0cc;
+        background: #e0d8c4;
         border: 2px solid #c4b998;
         border-radius: 20px;
         height: 22px;
@@ -218,16 +227,16 @@
       .go-bar-text {
         font-family: 'Lilita One', cursive;
         color: #8b7d5e;
-        font-size: 13px;
+        font-size: 12px;
         margin-top: 6px;
       }
-      .go-bar-text.complete { color: #27ae60; }
+      .go-bar-text.complete { color: #2d8a4e; font-size: 13px; }
 
       /* Coin icon inline */
       .go-coin-icon {
         display: inline-block;
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
         background: radial-gradient(circle at 35% 35%, #ffd700, #d4a000);
         border-radius: 50%;
         border: 2px solid #a07800;
@@ -239,24 +248,24 @@
       /* Buttons */
       .go-btn-play {
         font-family: 'Lilita One', cursive;
-        background: linear-gradient(180deg, #4cd137 0%, #27ae60 100%);
+        background: linear-gradient(180deg, #2d8a4e 0%, #1e6b3a 100%);
         color: #fff;
-        border: 4px solid #2a2218;
+        border: 4px solid #33281a;
         border-radius: 16px;
         padding: 14px 20px;
-        font-size: 22px;
+        font-size: 20px;
         width: 100%;
         cursor: pointer;
         text-transform: uppercase;
-        text-shadow: 2px 2px 0 #1a7a3a;
-        box-shadow: 0 6px 0 #1a5c2e, 0 8px 12px rgba(0,0,0,0.2);
+        text-shadow: 2px 2px 0 #145028;
+        box-shadow: 0 5px 0 #145028, 0 8px 16px rgba(0,0,0,0.25);
         transition: transform 0.1s, box-shadow 0.1s;
         letter-spacing: 1px;
         margin-top: 4px;
       }
       .go-btn-play:active {
         transform: translateY(4px);
-        box-shadow: 0 2px 0 #1a5c2e;
+        box-shadow: 0 1px 0 #145028;
       }
 
       .go-btn-menu {
@@ -264,12 +273,14 @@
         background: none;
         border: none;
         color: #8b7d5e;
-        font-size: 14px;
+        font-size: 13px;
         cursor: pointer;
         margin-top: 12px;
         text-decoration: underline;
         text-underline-offset: 3px;
+        transition: color 0.2s;
       }
+      .go-btn-menu:active { color: #5a4e3c; }
 
       /* Decorative stars */
       .go-stars {
@@ -287,8 +298,18 @@
         align-items: center;
         justify-content: center;
         font-size: 22px;
-        filter: drop-shadow(1px 2px 0 #2a2218);
+        filter: drop-shadow(1px 2px 0 #33281a);
+        animation: starBounce 0.5s ease-out forwards;
       }
+      .go-star:nth-child(1) { animation-delay: 0.1s; }
+      .go-star:nth-child(2) { animation-delay: 0.2s; }
+      .go-star:nth-child(3) { animation-delay: 0.3s; }
+      @keyframes starBounce {
+        0% { transform: scale(0); opacity: 0; }
+        60% { transform: scale(1.3); }
+        100% { transform: scale(1); opacity: 1; }
+      }
+
       /* Transition overlay */
       #transition-overlay {
         position: fixed;

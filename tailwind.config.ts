@@ -57,6 +57,7 @@ export default {
           red: "hsl(var(--subway-red))",
           dark: "hsl(var(--subway-dark))",
           gray: "hsl(var(--subway-gray))",
+          cream: "hsl(var(--subway-cream))",
         },
       },
       borderRadius: {
@@ -66,8 +67,9 @@ export default {
       },
       keyframes: {
         "pop-in": {
-          "0%": { transform: "scale(0.8)", opacity: "0" },
-          "100%": { transform: "scale(1)", opacity: "1" },
+          "0%": { transform: "scale(0.7) rotate(-2deg)", opacity: "0" },
+          "60%": { transform: "scale(1.03) rotate(0.5deg)", opacity: "1" },
+          "100%": { transform: "scale(1) rotate(0deg)", opacity: "1" },
         },
         "pulse-glow": {
           "0%, 100%": { opacity: "1" },
@@ -76,11 +78,22 @@ export default {
         "spin": {
           to: { transform: "rotate(360deg)" },
         },
+        "bounce-in": {
+          "0%": { transform: "scale(0)", opacity: "0" },
+          "50%": { transform: "scale(1.1)" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+        "slide-up": {
+          "0%": { transform: "translateY(20px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
       },
       animation: {
-        "pop-in": "pop-in 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+        "pop-in": "pop-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
         "pulse-glow": "pulse-glow 1.5s infinite",
         "spin": "spin 1s linear infinite",
+        "bounce-in": "bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards",
+        "slide-up": "slide-up 0.4s ease-out forwards",
       },
     },
   },
