@@ -584,10 +584,20 @@
         }
         return originalFillText.call(this, text, x, y, maxWidth);
       };
+      var lastCoinLabelStroke = false;
       CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
           if (gameOverShown) return;
           if (shouldHideMetaText(text)) return;
+          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
+            lastCoinLabelStroke = true;
+            return;
+          } else if (lastCoinLabelStroke && /^\d[\d\s.,]*$/.test(text.trim())) {
+            lastCoinLabelStroke = false;
+            return;
+          } else {
+            lastCoinLabelStroke = false;
+          }
           for (const [key, value] of Object.entries(substitutions)) {
             if (text === key) { text = value; break; }
           }
