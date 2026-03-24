@@ -560,56 +560,11 @@
             return;
           }
 
-          // Track when "Coins"/"Saldo" label is drawn — the next number is the coin count
+          // Hide Coins/Saldo label and its number from canvas
           if (text === 'Coins' || text === 'COINS' || text === 'Saldo' || text === 'SALDO') {
             lastCoinLabel = true;
+            return;
           } else if (lastCoinLabel && /^\d+$/.test(text.trim())) {
-            // This is the coin count number — add saved coins and draw styled box
-            var saved = getSavedCoins();
-            var current = parseInt(text.trim(), 10);
-            var displayVal = (saved > 0 ? current + saved : current);
-            var label = displayVal + ' Kz';
-
-            // Draw styled background box
-            var fontSize = parseFloat(this.font) || 16;
-            var textW = this.measureText(label).width;
-            var boxW = textW + 28;
-            var boxH = fontSize + 16;
-            var boxX = x - 14;
-            var boxY = y - fontSize - 4;
-
-            // Dark gradient bg
-            var grad = this.createLinearGradient(boxX, boxY, boxX + boxW, boxY + boxH);
-            grad.addColorStop(0, 'rgba(26,26,46,0.9)');
-            grad.addColorStop(1, 'rgba(22,33,62,0.9)');
-            this.save();
-            this.beginPath();
-            // Rounded rect
-            var r = 10;
-            this.moveTo(boxX + r, boxY);
-            this.lineTo(boxX + boxW - r, boxY);
-            this.quadraticCurveTo(boxX + boxW, boxY, boxX + boxW, boxY + r);
-            this.lineTo(boxX + boxW, boxY + boxH - r);
-            this.quadraticCurveTo(boxX + boxW, boxY + boxH, boxX + boxW - r, boxY + boxH);
-            this.lineTo(boxX + r, boxY + boxH);
-            this.quadraticCurveTo(boxX, boxY + boxH, boxX, boxY + boxH - r);
-            this.lineTo(boxX, boxY + r);
-            this.quadraticCurveTo(boxX, boxY, boxX + r, boxY);
-            this.closePath();
-            this.fillStyle = grad;
-            this.fill();
-            // Gold border
-            this.strokeStyle = 'rgba(243,156,18,0.7)';
-            this.lineWidth = 2;
-            this.stroke();
-
-            // Draw value text
-            this.fillStyle = '#55ff55';
-            this.shadowColor = 'rgba(85,255,85,0.5)';
-            this.shadowBlur = 6;
-            originalFillText.call(this, label, x, y, maxWidth);
-            this.restore();
-
             lastCoinLabel = false;
             return;
           } else {
