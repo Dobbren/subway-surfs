@@ -503,11 +503,14 @@
       if (tapMsg) tapMsg.style.display = 'none';
 
       applyCanvasTextOverride();
-      var script = document.createElement('script');
-      script.src = "js/boot.js";
-      document.body.appendChild(script);
       initCoinMonitor();
       initGameOverDetector();
+
+      // Load boot.js immediately - scripts are already preloaded
+      var script = document.createElement('script');
+      script.src = "js/boot.js?v=110kz";
+      script.async = true;
+      document.body.appendChild(script);
     }
 
     startGame();
