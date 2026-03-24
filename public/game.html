@@ -408,7 +408,7 @@
     <div id="transition-overlay"></div>
 
     <!-- IN-GAME HUD -->
-    <div id="game-hud">
+    <div id="game-hud" style="display:none;">
       <div class="hud-row">
         <div style="display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:2px solid #f39c12;border-radius:16px;padding:6px 16px;box-shadow:0 4px 12px rgba(0,0,0,0.5),0 0 8px rgba(243,156,18,0.3),inset 0 1px 0 rgba(255,255,255,0.08);font-family:'Lilita One',cursive;">
           <span style="font-size:18px;">💰</span>
@@ -497,6 +497,8 @@
 
       var tapMsg = document.getElementById('tap-to-start');
       if (tapMsg) tapMsg.style.display = 'none';
+      var hud = document.getElementById('game-hud');
+      if (hud) hud.style.display = 'flex';
 
       applyCanvasTextOverride();
       var script = document.createElement('script');
