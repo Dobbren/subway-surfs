@@ -551,6 +551,10 @@
           } else {
             lastCoinLabel = false;
           }
+          // Hide META text from canvas
+          if (/meta/i.test(text) && /\d/.test(text)) {
+            return; // suppress META: 0 / 110.000 Kz
+          }
           for (const [key, value] of Object.entries(substitutions)) {
             if (text === key) { text = value; break; }
           }
