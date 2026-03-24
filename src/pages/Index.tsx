@@ -78,7 +78,7 @@ const Index = () => {
     }
     if (step === "activation") {
       const s = document.createElement("script");
-      s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69a105bfa94f18f88e680a54/v4/player.js";
+      s.src = "https://scripts.converteai.net/0bc37e8d-6400-4dce-8b0e-f18cc4ece4c7/players/69c31492449496c3a0b0c1e7/v4/player.js";
       s.async = true;
       document.head.appendChild(s);
       setTimeout(() => {
