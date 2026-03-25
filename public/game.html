@@ -423,12 +423,16 @@
             <span id="hud-balance" style="font-size:18px;color:#55ff55;text-shadow:0 0 6px rgba(85,255,85,0.4);font-family:'Lilita One',cursive;">0 Kz</span>
           </div>
         </div>
-        <div class="hud-progress-wrap">
+        <div class="hud-progress-wrap" style="flex-direction:column;gap:2px;">
+          <div style="display:flex;justify-content:space-between;width:100%;font-family:'Lilita One',cursive;font-size:9px;color:rgba(255,255,255,0.7);text-shadow:1px 1px 0 #000;">
+            <span>0 Kz</span>
+            <span id="hud-progress-label" style="color:#f39c12;font-size:10px;">0 / 110.000 Kz</span>
+            <span>110.000 Kz</span>
+          </div>
           <div class="hud-progress-track">
             <div class="hud-progress-fill" id="hud-progress-fill" style="width:0%"></div>
           </div>
         </div>
-        <div class="hud-badge">🪙 <span class="hud-val orange" id="hud-coins">0</span></div>
       </div>
     </div>
 
