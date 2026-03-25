@@ -603,17 +603,6 @@
       // Track last seen coin value to detect coin numbers on canvas
       var lastCoinLabel = false;
 
-        if (hudVisible) return;
-        hudVisible = true;
-        runStarted = true;
-        var hud = document.getElementById('game-hud');
-        if (hud) hud.style.display = 'flex';
-        // Force immediate HUD update
-        try {
-          var totalCoins = getSavedCoins();
-          updateHUD(totalCoins);
-        } catch(e) {}
-      }
 
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
