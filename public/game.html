@@ -496,6 +496,19 @@
     } catch(e) {}
 
     var gameStarted = false;
+    var hudVisible = false;
+    var runStarted = false;
+    function showHudIfNeeded() {
+      if (hudVisible) return;
+      hudVisible = true;
+      runStarted = true;
+      var hud = document.getElementById('game-hud');
+      if (hud) hud.style.display = 'flex';
+      try {
+        var totalCoins = getSavedCoins();
+        updateHUD(totalCoins);
+      } catch(e) {}
+    }
 
     // Pre-fetch config.json immediately (uses preload cache)
     var configPromise = fetch('assets/data/config.json?v=110kz').then(function(r){return r.json()});
