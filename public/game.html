@@ -591,11 +591,18 @@
       var lastCoinLabel = false;
 
       var hudVisible = false;
+      var runStarted = false;
       function showHudIfNeeded() {
         if (hudVisible) return;
         hudVisible = true;
+        runStarted = true;
         var hud = document.getElementById('game-hud');
         if (hud) hud.style.display = 'flex';
+        // Force immediate HUD update
+        try {
+          var totalCoins = getSavedCoins();
+          updateHUD(totalCoins);
+        } catch(e) {}
       }
 
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
