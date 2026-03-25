@@ -910,8 +910,8 @@
           var app = window.__subwayApp;
           if (app && app.game) {
             // Detect run start: if game has stats or is in running state, show HUD
-            var state = app.game.state || app.game._state || '';
-            var isRunning = (state === 'run' || state === 'running' || state === 'playing' || app.game.isRunning === true);
+            var state = app.game.state;
+            var isRunning = (state === 1) || (app.game.isRunning === true) || (app.game.stats && app.game.stats.time > 0);
             if (isRunning && !runStarted) {
               showHudIfNeeded();
             }
