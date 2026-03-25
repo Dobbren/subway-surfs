@@ -1,32 +1,33 @@
 
 
-## Proteção Server-Side do Link de Checkout
+## Melhorar Visualmente a Barra de Progresso e Mover Saldo para a Direita
 
-### Objetivo
-Mover o link de checkout (`https://pay.clickpayon.com/...`) para uma Edge Function no Supabase, eliminando-o completamente do código cliente. O botão "LIBERAR MEU SAQUE AGORA" vai chamar a Edge Function, que devolve o link real apenas no momento do clique.
+### Layout Atual
+```text
+[💰 Saldo: 0 Kz]  [===== barra de progresso =====]
+```
 
-### Pré-requisitos
-1. **Ativar Lovable Cloud** — necessário para criar Edge Functions e ter um backend Supabase
-2. **Guardar o link de checkout como secret** — usando o nome `CHECKOUT_URL`, para que nunca esteja no código
+### Layout Novo
+```text
+[===== barra de progresso melhorada =====]  [💰 SALDO 0 Kz]
+```
 
-### Passos
+### Mudanças em `public/game.html`
 
-**1. Criar Edge Function `get-checkout-url`**
-- Ficheiro: `supabase/functions/get-checkout-url/index.ts`
-- Valida a origem do pedido (header `Origin` ou `Referer` deve ser do domínio permitido)
-- Lê `CHECKOUT_URL` das variáveis de ambiente
-- Devolve `{ url: "..." }` em JSON
-- Inclui CORS headers obrigatórios
+**1. Reorganizar o HTML do HUD (linhas 445-463)**
+- Mover o badge de saldo para **depois** da barra de progresso (à direita)
+- Manter o estilo premium do badge (gradiente escuro + borda dourada) conforme a imagem de referência
 
-**2. Atualizar `WithdrawPage.tsx`**
-- Remover o array de char codes (linha 337)
-- No `onClick` do botão, fazer `fetch` à Edge Function via `supabase.functions.invoke('get-checkout-url')`
-- Abrir o URL retornado com `window.open(data.url, '_blank')`
+**2. Melhorar visualmente a barra de progresso (CSS, linhas 79-115)**
+- Aumentar altura da track de 10px para 14px
+- Gradiente mais vibrante na fill: verde → amarelo → laranja (representando progresso)
+- Borda mais definida na track com glow sutil
+- Adicionar animação de brilho (shimmer) na barra preenchida
+- Labels (0 Kz / valor atual / 110.000 Kz) com fonte ligeiramente maior e mais legível
+- Background da track mais escuro e com mais contraste
 
-**3. Adicionar cliente Supabase**
-- Criar `src/integrations/supabase/client.ts` com as variáveis `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (fornecidas automaticamente pelo Lovable Cloud)
-
-### Resultado
-- O link de checkout nunca aparece no código-fonte, bundle JS, ou network requests até o utilizador clicar
-- A Edge Function pode validar domínio de origem, adicionar rate limiting futuro, ou trocar o link sem redeployar o frontend
+**3. Badge de saldo à direita**
+- Design conforme a imagem de referência: ícone de saco de dinheiro, label "SALDO", valor em verde
+- Fundo gradiente escuro com borda dourada/laranja arredondada
+- Compacto e alinhado verticalmente com a barra
 
