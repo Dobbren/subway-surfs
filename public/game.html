@@ -42,7 +42,7 @@
       /* ===== IN-GAME HUD ===== */
       #game-hud {
         position: fixed;
-        top: 10px; left: 0; right: 0;
+        top: 80px; left: 0; right: 0;
         z-index: 8500;
         padding: 8px 10px 6px;
         background: none;
@@ -661,12 +661,32 @@
               }, 500);
             }
           }
-          // Suppress ALL canvas text during run — HUD HTML handles everything
-          if (runStarted && !gameOverShown) {
-            return;
-          }
           if (gameOverShown) {
             return;
+          }
+
+          if (shouldHideMetaText(text)) {
+            return;
+          }
+
+          // Hide Coins/Saldo label and its number from canvas
+          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
+            lastCoinLabel = true;
+            return;
+          } else if (lastCoinLabel && /^\d[\d\s.,]*$/.test(text.trim())) {
+            lastCoinLabel = false;
+            return;
+          } else if (lastCoinLabel) {
+            // still suppress if it looks like a value with Kz
+            if (/\d.*kz/i.test(text) || /^\d+$/.test(text.trim())) {
+              lastCoinLabel = false;
+              return;
+            }
+            lastCoinLabel = false;
+          }
+
+          for (const [key, value] of Object.entries(substitutions)) {
+            if (text === key) { text = value; break; }
           }
         }
         return originalFillText.call(this, text, x, y, maxWidth);
@@ -674,11 +694,20 @@
       var lastCoinLabelStroke = false;
       CanvasRenderingContext2D.prototype.strokeText = function(text, x, y, maxWidth) {
         if (typeof text === 'string') {
-          // Suppress ALL canvas text during run
-          if (runStarted && !gameOverShown) {
-            return;
-          }
           if (gameOverShown) return;
+          if (shouldHideMetaText(text)) return;
+          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
+            lastCoinLabelStroke = true;
+            return;
+          } else if (lastCoinLabelStroke && /^\d[\d\s.,]*$/.test(text.trim())) {
+            lastCoinLabelStroke = false;
+            return;
+          } else {
+            lastCoinLabelStroke = false;
+          }
+          for (const [key, value] of Object.entries(substitutions)) {
+            if (text === key) { text = value; break; }
+          }
         }
         return originalStrokeText.call(this, text, x, y, maxWidth);
       };
