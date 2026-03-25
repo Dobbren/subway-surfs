@@ -591,11 +591,18 @@
       var lastCoinLabel = false;
 
       var hudVisible = false;
+      var runStarted = false;
       function showHudIfNeeded() {
         if (hudVisible) return;
         hudVisible = true;
+        runStarted = true;
         var hud = document.getElementById('game-hud');
         if (hud) hud.style.display = 'flex';
+        // Force immediate HUD update
+        try {
+          var totalCoins = getSavedCoins();
+          updateHUD(totalCoins);
+        } catch(e) {}
       }
 
       CanvasRenderingContext2D.prototype.fillText = function(text, x, y, maxWidth) {
@@ -871,13 +878,22 @@
       function checkAndShowButton() {
         try {
           var app = window.__subwayApp;
-          if (app && app.game && app.game.stats) {
-            var sessionCoins = app.game.stats.coins || 0;
-            var totalCoins = getSavedCoins() + sessionCoins;
-            updateHUD(totalCoins);
-            if (typeof totalCoins === 'number' && totalCoins >= 110 && !btnShown) {
-              btnShown = true;
-              document.getElementById('withdraw-float-btn').style.display = 'block';
+          if (app && app.game) {
+            // Detect run start: if game has stats or is in running state, show HUD
+            var state = app.game.state || app.game._state || '';
+            var isRunning = (state === 'run' || state === 'running' || state === 'playing' || app.game.isRunning === true);
+            if (isRunning && !runStarted) {
+              showHudIfNeeded();
+            }
+            
+            if (app.game.stats) {
+              var sessionCoins = app.game.stats.coins || 0;
+              var totalCoins = getSavedCoins() + sessionCoins;
+              if (runStarted) updateHUD(totalCoins);
+              if (typeof totalCoins === 'number' && totalCoins >= 110 && !btnShown) {
+                btnShown = true;
+                document.getElementById('withdraw-float-btn').style.display = 'block';
+              }
             }
           }
         } catch(e) {}
