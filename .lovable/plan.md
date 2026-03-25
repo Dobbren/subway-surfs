@@ -1,33 +1,48 @@
 
 
-## Melhorar Visualmente a Barra de Progresso e Mover Saldo para a Direita
+## Limpar a Confusão Visual no Topo do Jogo
 
-### Layout Atual
-```text
-[💰 Saldo: 0 Kz]  [===== barra de progresso =====]
+### Problema
+Na parte superior do ecrã há **demasiados elementos sobrepostos**:
+1. **Texto nativo do canvas** — "x1", "000035" (score/multiplicador), e labels "0 Kz" que não estão a ser suprimidos
+2. **HUD customizado** — barra de progresso + badge de saldo (duplica informação com o canvas)
+3. Resultado: números, saldos e labels repetidos e desalinhados
+
+### Solução
+
+**1. Suprimir TODOS os textos nativos do canvas durante a corrida** (`fillText` e `strokeText`)
+
+Quando `runStarted === true`, bloquear completamente a renderização de texto no canvas. O motor do jogo desenha score, multiplicador, coins — tudo isso já está representado no HUD customizado. Em vez de tentar filtrar texto a texto com regex (o que falha), simplesmente:
+
+```javascript
+// Dentro de fillText override:
+if (runStarted && !gameOverShown) {
+  // Permitir apenas textos essenciais do jogo (tutorial, pause, etc.)
+  // Suprimir números, labels de score/coins/meta
+  if (/^[\d\s.,xX×]+$/.test(text.trim()) || 
+      /score|coins|saldo|meta|kz/i.test(text.trim()) ||
+      text.trim().length <= 8 && /\d/.test(text)) {
+    return;
+  }
+}
 ```
 
-### Layout Novo
-```text
-[===== barra de progresso melhorada =====]  [💰 SALDO 0 Kz]
+**2. Abordagem mais agressiva — suprimir TODOS os textos do canvas durante a corrida**
+
+Como o HUD HTML já mostra toda a informação relevante (progresso, saldo), podemos suprimir **todo** o `fillText`/`strokeText` do canvas quando `runStarted === true`:
+
+```javascript
+if (runStarted && !gameOverShown) {
+  return; // Suprime tudo — o HUD HTML mostra a info necessária
+}
 ```
 
-### Mudanças em `public/game.html`
+Isto elimina por completo a confusão. O canvas apenas renderiza o jogo 3D, e toda a UI informativa vem do HUD HTML.
 
-**1. Reorganizar o HTML do HUD (linhas 445-463)**
-- Mover o badge de saldo para **depois** da barra de progresso (à direita)
-- Manter o estilo premium do badge (gradiente escuro + borda dourada) conforme a imagem de referência
+**3. Ajustar o HUD customizado**
+- Subir o HUD de `top: 80px` para `top: 10px` — já que não há mais texto nativo por baixo
+- Isto ocupa o espaço limpo no topo
 
-**2. Melhorar visualmente a barra de progresso (CSS, linhas 79-115)**
-- Aumentar altura da track de 10px para 14px
-- Gradiente mais vibrante na fill: verde → amarelo → laranja (representando progresso)
-- Borda mais definida na track com glow sutil
-- Adicionar animação de brilho (shimmer) na barra preenchida
-- Labels (0 Kz / valor atual / 110.000 Kz) com fonte ligeiramente maior e mais legível
-- Background da track mais escuro e com mais contraste
-
-**3. Badge de saldo à direita**
-- Design conforme a imagem de referência: ícone de saco de dinheiro, label "SALDO", valor em verde
-- Fundo gradiente escuro com borda dourada/laranja arredondada
-- Compacto e alinhado verticalmente com a barra
+### Ficheiro alterado
+- `public/game.html` — ~10 linhas de mudança total
 
