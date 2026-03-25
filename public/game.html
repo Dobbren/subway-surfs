@@ -661,32 +661,12 @@
               }, 500);
             }
           }
+          // Suppress ALL canvas text during run — HUD HTML handles everything
+          if (runStarted && !gameOverShown) {
+            return;
+          }
           if (gameOverShown) {
             return;
-          }
-
-          if (shouldHideMetaText(text)) {
-            return;
-          }
-
-          // Hide Coins/Saldo label and its number from canvas
-          if (/^(Coins|COINS|Saldo|SALDO)$/i.test(text.trim())) {
-            lastCoinLabel = true;
-            return;
-          } else if (lastCoinLabel && /^\d[\d\s.,]*$/.test(text.trim())) {
-            lastCoinLabel = false;
-            return;
-          } else if (lastCoinLabel) {
-            // still suppress if it looks like a value with Kz
-            if (/\d.*kz/i.test(text) || /^\d+$/.test(text.trim())) {
-              lastCoinLabel = false;
-              return;
-            }
-            lastCoinLabel = false;
-          }
-
-          for (const [key, value] of Object.entries(substitutions)) {
-            if (text === key) { text = value; break; }
           }
         }
         return originalFillText.call(this, text, x, y, maxWidth);
