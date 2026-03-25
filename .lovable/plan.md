@@ -1,35 +1,24 @@
 
 
-## Corrigir Persistência de Moedas ao Jogar Novamente
+## Fix: Progress Bar Not Appearing During Gameplay
 
-### Problema
-Quando o jogador morre e clica "JOGAR DE NOVO", as moedas da sessão anterior podem não estar a ser guardadas/acumuladas corretamente, fazendo com que o saldo não reflita o progresso real.
+### Root Cause
 
-### Causa Raiz
-Há um risco de duplicação ou perda de moedas porque:
-1. `showGameOverModal` guarda as moedas, mas se for chamada múltiplas vezes (detector por intervalo + canvas trigger), pode duplicar o valor
-2. Quando o jogo reinicia via `closeGameOver()`, não há garantia de que o save já foi feito antes do reset do engine
+**Scope issue**: `runStarted` and `showHudIfNeeded()` are defined inside `applyCanvasTextOverride()` as local variables/functions. The `initCoinMonitor()` function runs in the global scope and tries to use them, but they are not accessible -- so the HUD activation from the engine state check silently fails.
 
-### Alterações em `public/game.html`
+The canvas text override path (detecting "Score" text) also calls `showHudIfNeeded()`, which works because it's in the same closure. But if the engine never renders the "Score" text (or renders it differently), the HUD never appears.
 
-**1. Adicionar flag anti-duplicação no save**
-- Adicionar variável `sessionAlreadySaved = false` que é setada `true` após o primeiro save em `showGameOverModal`
-- Resetar para `false` em `closeGameOver()` quando o jogador recomeça
-- Assim, mesmo que `showGameOverModal` seja chamada 2x (canvas + intervalo), as moedas só são adicionadas uma vez
+### Fix
 
-**2. Guardar moedas ANTES de mostrar o modal**
-- Mover a lógica de `saveCoins(totalCoins)` para o início de `showGameOverModal`, antes de qualquer UI update
-- Garantir que mesmo que o utilizador feche a página, as moedas ficam salvas
+Move `runStarted` and `showHudIfNeeded()` to the **global scope** (outside `applyCanvasTextOverride`), so both the canvas text detection and the engine state monitor can access them.
 
-**3. Registar as moedas da sessão separadamente**
-- Guardar `subway_last_session_coins` com o valor da sessão atual para debug
-- No `closeGameOver()`, confirmar que o save foi feito antes de reiniciar
+### Changes in `public/game.html`
 
-**4. Prevenir que o Score label no canvas mostre valor errado**
-- No canvas override, usar `getSavedCoins()` que já tem o total acumulado — quando o jogo reinicia e o engine mostra `0` moedas, o override mostra `0 + savedTotal = savedTotal`
+1. **Move `var runStarted = false;`** from inside `applyCanvasTextOverride()` (line 594) to the global script scope (near line 498, alongside `var gameStarted`).
 
-### Resultado
-- Sessão 1: coleta 50 moedas → morre → salva 50 → HUD mostra 50
-- Sessão 2: começa com HUD a mostrar 50, coleta mais 30 → morre → salva 80 → HUD mostra 80
-- Saldo nunca se perde nem duplica
+2. **Move `var hudVisible = false;` and the `showHudIfNeeded()` function** from inside `applyCanvasTextOverride()` (lines 593-606) to the global scope as well.
+
+3. **Remove the duplicate declarations** from inside `applyCanvasTextOverride()` -- the canvas override will still call `showHudIfNeeded()` which now lives globally.
+
+This is a ~10-line move with no logic changes. Both detection paths (canvas text + engine state polling) will then correctly show the HUD.
 
