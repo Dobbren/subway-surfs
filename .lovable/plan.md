@@ -1,38 +1,20 @@
 
 
-## Fix: Barra de Progresso Não Aparece no Jogo
+## Fix: Rota `/withdraw` Mostra 404
 
-### Causa Raiz
+### Problema
+A rota `/withdraw` não existe no router. A app usa `/?step=withdraw`, mas alguém pode aceder diretamente a `/withdraw` e vê o erro 404.
 
-A detecção do estado do jogo está errada. O código atual verifica strings como `'run'`, `'running'`, `'playing'`, mas o motor do jogo usa **números**:
-- `0` = IDLE
-- `1` = RUNNING  
-- `2` = PAUSED
-- `3` = GAMEOVER
+### Correção em `src/App.tsx`
 
-Por isso `showHudIfNeeded()` nunca é chamado pelo monitor de estado.
+Adicionar uma rota `/withdraw` que redireciona para `/?step=withdraw` usando `Navigate`:
 
-### Correção em `public/game.html`
+```tsx
+import { Navigate } from "react-router-dom";
 
-**1. Corrigir a detecção de estado na função `initCoinMonitor`** (~linha 913-916):
-
-Substituir:
-```javascript
-var state = app.game.state || app.game._state || '';
-var isRunning = (state === 'run' || state === 'running' || state === 'playing' || app.game.isRunning === true);
+// Na lista de Routes, adicionar antes do "*":
+<Route path="/withdraw" element={<Navigate to="/?step=withdraw" replace />} />
 ```
 
-Por:
-```javascript
-var state = app.game.state;
-var isRunning = (state === 1 || app.game.isRunning === true);
-```
-
-**2. Adicionar fallback extra**: Se `app.game.stats` existir e tiver `time > 0`, também considerar como "running" — garantia dupla:
-
-```javascript
-var isRunning = (state === 1) || (app.game.isRunning === true) || (app.game.stats && app.game.stats.time > 0);
-```
-
-Isso vai fazer a barra de progresso aparecer imediatamente quando a corrida começar.
+Isso é uma única linha de mudança. Qualquer acesso a `/withdraw` será redirecionado automaticamente para a rota correta.
 
