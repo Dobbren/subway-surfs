@@ -900,8 +900,6 @@
       try {
         document.getElementById('hud-balance').innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' Kz';
         document.getElementById('hud-progress-fill').style.width = progress + '%';
-        var label = document.getElementById('hud-progress-label');
-        if (label) label.innerText = balanceKz.toLocaleString('pt-PT').replace(/,/g, '.') + ' / 110.000 Kz';
       } catch(e) {}
     }
 
