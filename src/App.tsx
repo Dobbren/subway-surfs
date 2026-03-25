@@ -16,6 +16,7 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
+          <Route path="/withdraw" element={<Navigate to="/?step=withdraw" replace />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
