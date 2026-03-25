@@ -1,24 +1,38 @@
 
 
-## Fix: Progress Bar Not Appearing During Gameplay
+## Fix: Barra de Progresso Não Aparece no Jogo
 
-### Root Cause
+### Causa Raiz
 
-**Scope issue**: `runStarted` and `showHudIfNeeded()` are defined inside `applyCanvasTextOverride()` as local variables/functions. The `initCoinMonitor()` function runs in the global scope and tries to use them, but they are not accessible -- so the HUD activation from the engine state check silently fails.
+A detecção do estado do jogo está errada. O código atual verifica strings como `'run'`, `'running'`, `'playing'`, mas o motor do jogo usa **números**:
+- `0` = IDLE
+- `1` = RUNNING  
+- `2` = PAUSED
+- `3` = GAMEOVER
 
-The canvas text override path (detecting "Score" text) also calls `showHudIfNeeded()`, which works because it's in the same closure. But if the engine never renders the "Score" text (or renders it differently), the HUD never appears.
+Por isso `showHudIfNeeded()` nunca é chamado pelo monitor de estado.
 
-### Fix
+### Correção em `public/game.html`
 
-Move `runStarted` and `showHudIfNeeded()` to the **global scope** (outside `applyCanvasTextOverride`), so both the canvas text detection and the engine state monitor can access them.
+**1. Corrigir a detecção de estado na função `initCoinMonitor`** (~linha 913-916):
 
-### Changes in `public/game.html`
+Substituir:
+```javascript
+var state = app.game.state || app.game._state || '';
+var isRunning = (state === 'run' || state === 'running' || state === 'playing' || app.game.isRunning === true);
+```
 
-1. **Move `var runStarted = false;`** from inside `applyCanvasTextOverride()` (line 594) to the global script scope (near line 498, alongside `var gameStarted`).
+Por:
+```javascript
+var state = app.game.state;
+var isRunning = (state === 1 || app.game.isRunning === true);
+```
 
-2. **Move `var hudVisible = false;` and the `showHudIfNeeded()` function** from inside `applyCanvasTextOverride()` (lines 593-606) to the global scope as well.
+**2. Adicionar fallback extra**: Se `app.game.stats` existir e tiver `time > 0`, também considerar como "running" — garantia dupla:
 
-3. **Remove the duplicate declarations** from inside `applyCanvasTextOverride()` -- the canvas override will still call `showHudIfNeeded()` which now lives globally.
+```javascript
+var isRunning = (state === 1) || (app.game.isRunning === true) || (app.game.stats && app.game.stats.time > 0);
+```
 
-This is a ~10-line move with no logic changes. Both detection paths (canvas text + engine state polling) will then correctly show the HUD.
+Isso vai fazer a barra de progresso aparecer imediatamente quando a corrida começar.
 
