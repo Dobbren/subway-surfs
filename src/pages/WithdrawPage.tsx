@@ -91,8 +91,8 @@ const WithdrawPage = () => {
   const cardBase = "relative z-10 subway-card p-8 animate-pop-in";
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden animate-[fadeInFromBlack_0.8s_ease-out_forwards]"
+    <main
+      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden p-4 animate-[fadeInFromBlack_0.8s_ease-out_forwards]"
       style={{ backgroundImage: "url('/assets/preload/hero-bg.jpg')" }}
     >
       <style>{`
@@ -101,26 +101,28 @@ const WithdrawPage = () => {
           100% { opacity: 1; }
         }
       `}</style>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/80 z-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70 z-0" />
 
       {/* Step: Bonus */}
       {step === "bonus" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-accent text-accent-foreground">🎉 PARABÉNS!</div>
-          
-          <div className="text-5xl mt-5 mb-2 animate-bounce-in">🏆</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">As suas jogadas grátis terminaram</p>
-          
-          <p className="text-xs font-black text-muted-foreground uppercase mb-2 tracking-wider">Total ganho</p>
-          <div className="subway-info-box p-5 mb-6">
-            <span className="text-3xl font-black text-primary font-display">{amountFormatted}</span>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="bonus-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">🎉 PARABÉNS!</div>
+          <div className="text-5xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏆</div>
+          <h1 id="bonus-title" className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">As suas jogadas grátis terminaram</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase mb-2 tracking-[0.2em]">Total ganho</p>
+          <div className="subway-info-box p-6 mb-8 bg-primary/5 border-primary/20">
+            <span className="text-4xl font-black text-primary font-display tabular-nums tracking-tighter">{amountFormatted}</span>
           </div>
-          
-          <p className="text-sm font-bold text-card-foreground mb-6">disponível para levantamento.</p>
-          <button onClick={() => setStep("choose")} className="subway-btn w-full text-xl">💰 LEVANTAR AGORA</button>
-        </div>
+          <p className="text-sm font-bold text-card-foreground mb-8">disponível para levantamento imediato.</p>
+          <button 
+            onClick={() => setStep("choose")} 
+            className="subway-btn w-full text-xl"
+            aria-label="Levantar dinheiro agora"
+          >
+            💰 LEVANTAR AGORA
+          </button>
+        </section>
       )}
 
       {/* Step: Choose method */}
