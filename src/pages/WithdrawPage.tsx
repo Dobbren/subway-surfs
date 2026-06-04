@@ -347,7 +347,7 @@ const WithdrawPage = () => {
       )}
 
       <div id="toast-container" />
-    </div>
+    </main>
   );
 };
 

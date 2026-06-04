@@ -371,7 +371,7 @@ const Index = () => {
       )}
 
       <div id="toast-container" />
-    </div>
+    </main>
   );
 };
 
