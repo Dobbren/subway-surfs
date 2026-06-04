@@ -253,45 +253,48 @@ const Index = () => {
       )}
 
       {step === "form" && (
-        <div className={cardBase}>
-          <div className="subway-badge bg-primary text-primary-foreground">VALIDAÇÃO</div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-6 mb-2">{selectedMethod === "express" ? "MULTICAIXA EXPRESS" : "REGISTRAR IBAN"}</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Insira as informações corretamente</p>
+        <section className={cardBase} aria-labelledby="form-title">
+          <div className="subway-badge bg-primary text-primary-foreground" role="status">VALIDAÇÃO</div>
+          <h1 id="form-title" className="font-display text-2xl text-card-foreground uppercase mt-8 mb-2">
+            {selectedMethod === "express" ? "MULTICAIXA EXPRESS" : "REGISTRAR IBAN"}
+          </h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Insira as informações corretamente</p>
           {selectedMethod === "express" ? (
-            <div className="text-left mb-6">
-              <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Número Express</label>
-              <input type="tel" value={expressPhone} onChange={(e) => formatPhoneWithdraw(e.target.value)} placeholder="9XX XXX XXX" maxLength={11}
-                className={`w-full p-3.5 border-[3px] rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground ${phoneError ? "border-accent ring-2 ring-accent/30" : "border-input focus:border-secondary focus:ring-2 focus:ring-secondary/20"}`} />
-              {phoneError && <p className="text-accent text-xs font-extrabold mt-1">Insira um número válido de Angola</p>}
+            <div className="text-left mb-8 group">
+              <label htmlFor="expressPhone" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Número Express</label>
+              <input id="expressPhone" type="tel" value={expressPhone} onChange={(e) => formatPhoneWithdraw(e.target.value)} placeholder="9XX XXX XXX" maxLength={11}
+                className={`w-full p-4 border rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground shadow-sm ${phoneError ? "border-accent ring-2 ring-accent/20" : "border-border focus:border-secondary focus:ring-2 focus:ring-secondary/10"}`} />
+              {phoneError && <p className="text-accent text-[10px] font-black uppercase mt-2 tracking-widest" role="alert">Insira um número válido de Angola</p>}
             </div>
           ) : (
-            <div className="space-y-4 text-left mb-6">
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Titular da Conta</label>
-                <input type="text" value={ibanName} onChange={(e) => setIbanName(e.target.value)} placeholder="Nome completo do titular"
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all" />
+            <div className="space-y-5 text-left mb-8">
+              <div className="group">
+                <label htmlFor="ibanName" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Nome do Titular</label>
+                <input id="ibanName" type="text" value={ibanName} onChange={(e) => setIbanName(e.target.value)} placeholder="Nome completo"
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm" />
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Banco</label>
-                <select value={ibanBank} onChange={(e) => setIbanBank(e.target.value)}
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all">
+              <div className="group">
+                <label htmlFor="ibanBank" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Banco</label>
+                <select id="ibanBank" value={ibanBank} onChange={(e) => setIbanBank(e.target.value)}
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm appearance-none"
+                  style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.25rem' }}>
                   <option value="">Selecione o banco</option>
                   {BANKS.map((bank) => <option key={bank} value={bank}>{bank}</option>)}
                 </select>
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">IBAN (21 dígitos)</label>
-                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
-                  <span className="bg-muted px-3 py-3.5 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
-                  <input type="tel" value={ibanCode} onChange={(e) => formatIBAN(e.target.value)} placeholder="000000000000000000000" maxLength={21}
-                    className="flex-1 p-3.5 text-base font-bold outline-none bg-card text-card-foreground" />
+              <div className="group">
+                <label htmlFor="ibanCode" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">IBAN (21 dígitos)</label>
+                <div className="flex items-center border border-border rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/10 transition-all shadow-sm">
+                  <span className="bg-muted px-4 py-4 text-sm font-black text-muted-foreground border-r border-border">AO06</span>
+                  <input id="ibanCode" type="tel" value={ibanCode} onChange={(e) => formatIBAN(e.target.value)} placeholder="0000 0000 0000 0000 0000 0" maxLength={21}
+                    className="flex-1 p-4 text-base font-bold outline-none bg-card text-card-foreground" />
                 </div>
               </div>
             </div>
           )}
           <button onClick={submitForm} className="subway-btn w-full text-lg">CONFIRMAR SAQUE</button>
-          <p className="mt-4 text-xs text-muted-foreground font-bold cursor-pointer hover:text-card-foreground transition-colors" onClick={() => setStep("choose")}>← Voltar</p>
-        </div>
+          <button className="mt-6 text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em] hover:text-secondary transition-colors" onClick={() => setStep("choose")}>← Voltar</button>
+        </section>
       )}
 
       {step === "processing" && (
