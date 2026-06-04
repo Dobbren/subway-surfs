@@ -18,48 +18,48 @@
 
 @layer base {
   :root {
-    --background: 210 20% 98%;
-    --foreground: 224 71.4% 4%;
+    --background: 0 0% 6%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 224 71.4% 4%;
+    --card: 40 33% 92%;
+    --card-foreground: 30 20% 12%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 224 71.4% 4%;
+    --popover: 40 33% 92%;
+    --popover-foreground: 30 20% 12%;
 
-    --primary: 142.1 76.2% 36.3%;
-    --primary-foreground: 355.7 100% 97.3%;
+    --primary: 130 65% 45%;
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 24.6 95% 53.1%;
+    --secondary: 36 100% 50%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 220 14.3% 95.9%;
-    --muted-foreground: 220 8.9% 46.1%;
+    --muted: 35 20% 90%;
+    --muted-foreground: 30 10% 45%;
 
-    --accent: 0 84.2% 60.2%;
-    --accent-foreground: 210 20% 98%;
+    --accent: 0 85% 55%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 220 13% 91%;
-    --input: 220 13% 91%;
-    --ring: 24.6 95% 53.1%;
+    --border: 30 20% 15%;
+    --input: 35 15% 78%;
+    --ring: 36 100% 50%;
 
-    --radius: 0.75rem;
+    --radius: 1rem;
 
-    --subway-green: 142.1 76.2% 36.3%;
-    --subway-orange: 24.6 95% 53.1%;
-    --subway-red: 0 84.2% 60.2%;
-    --subway-dark: 224 71.4% 4%;
-    --subway-gray: 220 14.3% 95.9%;
-    --subway-cream: 210 20% 98%;
+    --subway-green: 130 65% 45%;
+    --subway-orange: 36 100% 50%;
+    --subway-red: 0 85% 55%;
+    --subway-dark: 30 20% 12%;
+    --subway-gray: 35 20% 94%;
+    --subway-cream: 40 33% 92%;
 
     --font-display: 'Lilita One', 'Inter', sans-serif;
     --font-body: 'Inter', sans-serif;
 
-    --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
-    --shadow-btn: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-card: 0 8px 0 hsl(var(--subway-dark)), 0 16px 40px rgba(0,0,0,0.4);
+    --shadow-btn: 0 5px 0 hsl(var(--subway-dark));
   }
 }
 
@@ -95,30 +95,36 @@
 
   /* Subway-style card */
   .subway-card {
-    @apply bg-card border border-border rounded-[1.5rem] shadow-lg text-center overflow-hidden;
+    @apply bg-card border-4 border-border rounded-3xl shadow-[var(--shadow-card)] text-center;
   }
 
   /* Subway-style button */
   .subway-btn {
-    @apply font-display bg-primary text-primary-foreground rounded-xl py-3.5 px-6 text-lg font-black uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+    @apply font-display bg-primary text-primary-foreground border-4 border-border rounded-2xl py-4 px-5 text-lg font-black uppercase;
+    box-shadow: var(--shadow-btn);
+    @apply active:translate-y-[5px] active:shadow-none transition-all;
   }
 
   .subway-btn-secondary {
-    @apply font-display bg-secondary text-secondary-foreground rounded-xl py-3.5 px-6 text-lg font-black uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+    @apply font-display bg-secondary text-secondary-foreground border-4 border-border rounded-2xl py-4 px-5 text-lg font-black uppercase;
+    box-shadow: var(--shadow-btn);
+    @apply active:translate-y-[5px] active:shadow-none transition-all;
   }
 
   .subway-btn-accent {
-    @apply font-display bg-accent text-accent-foreground rounded-xl py-3 px-5 text-base font-black uppercase tracking-wider shadow-md hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all duration-200;
+    @apply font-display bg-accent text-accent-foreground border-[3px] border-border rounded-xl py-3 px-4 text-base font-black uppercase;
+    box-shadow: 0 4px 0 hsl(var(--subway-dark));
+    @apply active:translate-y-[4px] active:shadow-none transition-all;
   }
 
   /* Badge/chip */
   .subway-badge {
-    @apply absolute -top-3 left-1/2 -translate-x-1/2 px-5 py-1.5 rounded-full font-black text-xs uppercase z-10 shadow-sm border border-black/5;
+    @apply absolute -top-5 left-1/2 -translate-x-1/2 px-6 py-2 border-[3px] border-border rounded-full font-black text-sm uppercase z-10;
   }
 
   /* Info box */
   .subway-info-box {
-    @apply bg-muted/50 border border-border rounded-xl p-4;
+    @apply bg-subway-gray border-[3px] border-input rounded-2xl p-4;
   }
 
   /* Shimmer effect for buttons */
