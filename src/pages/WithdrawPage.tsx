@@ -127,83 +127,86 @@ const WithdrawPage = () => {
 
       {/* Step: Choose method */}
       {step === "choose" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">LEVANTAMENTO</div>
-          
-          <div className="text-4xl mt-5 mb-2 animate-bounce-in">🏦</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Escolha o seu método de saque</p>
-
-          <div className="space-y-3 stagger-children">
-            <div
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="choose-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">LEVANTAMENTO</div>
+          <div className="text-4xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏦</div>
+          <h1 id="choose-title" className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Escolha o seu método de saque</p>
+          <div className="space-y-4 stagger-children">
+            <button
               onClick={() => selectMethod("express")}
-              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+              className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary hover:bg-secondary/5 transition-all hover:scale-[1.02] text-left group"
+              aria-label="Receber via Multicaixa Express"
             >
-              <img src={expressIcon} alt="Multicaixa Express" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <img src={expressIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary/30 transition-colors" />
               <div>
-                <div className="font-black text-card-foreground text-base">Multicaixa Express</div>
-                <div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div>
+                <div className="font-black text-card-foreground text-base tracking-tight">Multicaixa Express</div>
+                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Receba no seu Express</div>
               </div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
-
-            <div
+              <span className="ml-auto text-muted-foreground text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+            </button>
+            <button
               onClick={() => selectMethod("iban")}
-              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+              className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary hover:bg-secondary/5 transition-all hover:scale-[1.02] text-left group"
+              aria-label="Receber via Transferência IBAN"
             >
-              <img src={multicaixaIcon} alt="Transferência IBAN" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <img src={multicaixaIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary/30 transition-colors" />
               <div>
-                <div className="font-black text-card-foreground text-base">Transferência IBAN</div>
-                <div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div>
+                <div className="font-black text-card-foreground text-base tracking-tight">Transferência IBAN</div>
+                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Qualquer banco de Angola</div>
               </div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
+              <span className="ml-auto text-muted-foreground text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+            </button>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Step: Form */}
       {step === "form" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-primary text-primary-foreground">VALIDAÇÃO</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-6 mb-2">
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="form-title">
+          <div className="subway-badge bg-primary text-primary-foreground" role="status">VALIDAÇÃO</div>
+          <h1 id="form-title" className="font-display text-2xl text-card-foreground uppercase mt-8 mb-2">
             {selectedMethod === "express" ? "MULTICAIXA EXPRESS" : "REGISTRAR IBAN"}
           </h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Insira as informações corretamente</p>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Insira as informações corretamente</p>
 
           {selectedMethod === "express" ? (
-            <div className="text-left mb-6">
-              <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Número Express</label>
+            <div className="text-left mb-8 group">
+              <label htmlFor="expressPhone" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Número Express</label>
               <input
+                id="expressPhone"
                 type="tel"
                 value={expressPhone}
                 onChange={(e) => formatPhone(e.target.value)}
                 placeholder="9XX XXX XXX"
                 maxLength={11}
-                className={`w-full p-3.5 border-[3px] rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground ${phoneError ? "border-accent ring-2 ring-accent/30" : "border-input focus:border-secondary focus:ring-2 focus:ring-secondary/20"}`}
+                aria-required="true"
+                aria-invalid={!!phoneError}
+                className={`w-full p-4 border rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground shadow-sm ${phoneError ? "border-accent ring-2 ring-accent/20" : "border-border focus:border-secondary focus:ring-2 focus:ring-secondary/10"}`}
               />
-              {phoneError && <p className="text-accent text-xs font-extrabold mt-1">Insira um número válido de Angola</p>}
+              {phoneError && <p className="text-accent text-[10px] font-black uppercase mt-2 tracking-widest" role="alert">Insira um número válido de Angola</p>}
             </div>
           ) : (
-            <div className="space-y-4 text-left mb-6">
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Titular da Conta</label>
+            <div className="space-y-5 text-left mb-8">
+              <div className="group">
+                <label htmlFor="ibanName" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Nome do Titular da Conta</label>
                 <input
+                  id="ibanName"
                   type="text"
                   value={ibanName}
                   onChange={(e) => setIbanName(e.target.value)}
                   placeholder="Nome completo do titular"
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Banco</label>
+              <div className="group">
+                <label htmlFor="ibanBank" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Nome do Banco</label>
                 <select
+                  id="ibanBank"
                   value={ibanBank}
                   onChange={(e) => setIbanBank(e.target.value)}
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm appearance-none"
+                  style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.25rem' }}
                 >
                   <option value="">Selecione o banco</option>
                   {BANKS.map((bank) => (
@@ -211,17 +214,18 @@ const WithdrawPage = () => {
                   ))}
                 </select>
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">IBAN (21 dígitos)</label>
-                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
-                  <span className="bg-muted px-3 py-3.5 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
+              <div className="group">
+                <label htmlFor="ibanCode" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">IBAN (21 dígitos)</label>
+                <div className="flex items-center border border-border rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/10 transition-all shadow-sm">
+                  <span className="bg-muted px-4 py-4 text-sm font-black text-muted-foreground border-r border-border" aria-hidden="true">AO06</span>
                   <input
+                    id="ibanCode"
                     type="tel"
                     value={ibanCode}
                     onChange={(e) => formatIBAN(e.target.value)}
-                    placeholder="000000000000000000000"
+                    placeholder="0000 0000 0000 0000 0000 0"
                     maxLength={21}
-                    className="flex-1 p-3.5 text-base font-bold outline-none bg-card text-card-foreground"
+                    className="flex-1 p-4 text-base font-bold outline-none bg-card text-card-foreground"
                   />
                 </div>
               </div>
@@ -229,8 +233,13 @@ const WithdrawPage = () => {
           )}
 
           <button onClick={submitForm} className="subway-btn w-full text-lg">CONFIRMAR SAQUE</button>
-          <p className="mt-4 text-xs text-muted-foreground font-bold cursor-pointer hover:text-card-foreground transition-colors" onClick={() => setStep("choose")}>← Voltar</p>
-        </div>
+          <button 
+            className="mt-6 text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em] hover:text-secondary transition-colors" 
+            onClick={() => setStep("choose")}
+          >
+            ← Voltar para métodos
+          </button>
+        </section>
       )}
 
       {/* Step: Processing */}
