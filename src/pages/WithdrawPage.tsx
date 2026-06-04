@@ -91,8 +91,8 @@ const WithdrawPage = () => {
   const cardBase = "relative z-10 subway-card p-8 animate-pop-in";
 
   return (
-    <div
-      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden animate-[fadeInFromBlack_0.8s_ease-out_forwards]"
+    <main
+      className="min-h-screen flex items-center justify-center bg-cover bg-center bg-fixed relative overflow-x-hidden p-4 animate-[fadeInFromBlack_0.8s_ease-out_forwards]"
       style={{ backgroundImage: "url('/assets/preload/hero-bg.jpg')" }}
     >
       <style>{`
@@ -101,107 +101,112 @@ const WithdrawPage = () => {
           100% { opacity: 1; }
         }
       `}</style>
-      <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/60 to-black/80 z-0" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70 z-0" />
 
       {/* Step: Bonus */}
       {step === "bonus" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-accent text-accent-foreground">🎉 PARABÉNS!</div>
-          
-          <div className="text-5xl mt-5 mb-2 animate-bounce-in">🏆</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">As suas jogadas grátis terminaram</p>
-          
-          <p className="text-xs font-black text-muted-foreground uppercase mb-2 tracking-wider">Total ganho</p>
-          <div className="subway-info-box p-5 mb-6">
-            <span className="text-3xl font-black text-primary font-display">{amountFormatted}</span>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="bonus-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">🎉 PARABÉNS!</div>
+          <div className="text-5xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏆</div>
+          <h1 id="bonus-title" className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">As suas jogadas grátis terminaram</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase mb-2 tracking-[0.2em]">Total ganho</p>
+          <div className="subway-info-box p-6 mb-8 bg-primary/5 border-primary/20">
+            <span className="text-4xl font-black text-primary font-display tabular-nums tracking-tighter">{amountFormatted}</span>
           </div>
-          
-          <p className="text-sm font-bold text-card-foreground mb-6">disponível para levantamento.</p>
-          <button onClick={() => setStep("choose")} className="subway-btn w-full text-xl">💰 LEVANTAR AGORA</button>
-        </div>
+          <p className="text-sm font-bold text-card-foreground mb-8">disponível para levantamento imediato.</p>
+          <button 
+            onClick={() => setStep("choose")} 
+            className="subway-btn w-full text-xl"
+            aria-label="Levantar dinheiro agora"
+          >
+            💰 LEVANTAR AGORA
+          </button>
+        </section>
       )}
 
       {/* Step: Choose method */}
       {step === "choose" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">LEVANTAMENTO</div>
-          
-          <div className="text-4xl mt-5 mb-2 animate-bounce-in">🏦</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Escolha o seu método de saque</p>
-
-          <div className="space-y-3 stagger-children">
-            <div
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="choose-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">LEVANTAMENTO</div>
+          <div className="text-4xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏦</div>
+          <h1 id="choose-title" className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Escolha o seu método de saque</p>
+          <div className="space-y-4 stagger-children">
+            <button
               onClick={() => selectMethod("express")}
-              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+              className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary hover:bg-secondary/5 transition-all hover:scale-[1.02] text-left group"
+              aria-label="Receber via Multicaixa Express"
             >
-              <img src={expressIcon} alt="Multicaixa Express" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <img src={expressIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary/30 transition-colors" />
               <div>
-                <div className="font-black text-card-foreground text-base">Multicaixa Express</div>
-                <div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div>
+                <div className="font-black text-card-foreground text-base tracking-tight">Multicaixa Express</div>
+                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Receba no seu Express</div>
               </div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
-
-            <div
+              <span className="ml-auto text-muted-foreground text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+            </button>
+            <button
               onClick={() => selectMethod("iban")}
-              className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left"
+              className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary hover:bg-secondary/5 transition-all hover:scale-[1.02] text-left group"
+              aria-label="Receber via Transferência IBAN"
             >
-              <img src={multicaixaIcon} alt="Transferência IBAN" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
+              <img src={multicaixaIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary/30 transition-colors" />
               <div>
-                <div className="font-black text-card-foreground text-base">Transferência IBAN</div>
-                <div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div>
+                <div className="font-black text-card-foreground text-base tracking-tight">Transferência IBAN</div>
+                <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Qualquer banco de Angola</div>
               </div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
+              <span className="ml-auto text-muted-foreground text-xl transition-transform group-hover:translate-x-1" aria-hidden="true">›</span>
+            </button>
           </div>
-        </div>
+        </section>
       )}
 
       {/* Step: Form */}
       {step === "form" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="subway-badge bg-primary text-primary-foreground">VALIDAÇÃO</div>
-          
-          <h1 className="font-display text-2xl text-card-foreground uppercase mt-6 mb-2">
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="form-title">
+          <div className="subway-badge bg-primary text-primary-foreground" role="status">VALIDAÇÃO</div>
+          <h1 id="form-title" className="font-display text-2xl text-card-foreground uppercase mt-8 mb-2">
             {selectedMethod === "express" ? "MULTICAIXA EXPRESS" : "REGISTRAR IBAN"}
           </h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Insira as informações corretamente</p>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Insira as informações corretamente</p>
 
           {selectedMethod === "express" ? (
-            <div className="text-left mb-6">
-              <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Número Express</label>
+            <div className="text-left mb-8 group">
+              <label htmlFor="expressPhone" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Número Express</label>
               <input
+                id="expressPhone"
                 type="tel"
                 value={expressPhone}
                 onChange={(e) => formatPhone(e.target.value)}
                 placeholder="9XX XXX XXX"
                 maxLength={11}
-                className={`w-full p-3.5 border-[3px] rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground ${phoneError ? "border-accent ring-2 ring-accent/30" : "border-input focus:border-secondary focus:ring-2 focus:ring-secondary/20"}`}
+                aria-required="true"
+                aria-invalid={!!phoneError}
+                className={`w-full p-4 border rounded-xl text-base font-bold outline-none transition-all bg-card text-card-foreground shadow-sm ${phoneError ? "border-accent ring-2 ring-accent/20" : "border-border focus:border-secondary focus:ring-2 focus:ring-secondary/10"}`}
               />
-              {phoneError && <p className="text-accent text-xs font-extrabold mt-1">Insira um número válido de Angola</p>}
+              {phoneError && <p className="text-accent text-[10px] font-black uppercase mt-2 tracking-widest" role="alert">Insira um número válido de Angola</p>}
             </div>
           ) : (
-            <div className="space-y-4 text-left mb-6">
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Titular da Conta</label>
+            <div className="space-y-5 text-left mb-8">
+              <div className="group">
+                <label htmlFor="ibanName" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Nome do Titular da Conta</label>
                 <input
+                  id="ibanName"
                   type="text"
                   value={ibanName}
                   onChange={(e) => setIbanName(e.target.value)}
                   placeholder="Nome completo do titular"
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm"
                 />
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">Nome do Banco</label>
+              <div className="group">
+                <label htmlFor="ibanBank" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">Nome do Banco</label>
                 <select
+                  id="ibanBank"
                   value={ibanBank}
                   onChange={(e) => setIbanBank(e.target.value)}
-                  className="w-full p-3.5 border-[3px] border-input rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/20 transition-all"
+                  className="w-full p-4 border border-border rounded-xl text-base font-bold outline-none bg-card text-card-foreground focus:border-secondary focus:ring-2 focus:ring-secondary/10 transition-all shadow-sm appearance-none"
+                  style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='currentColor'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 1rem center', backgroundSize: '1.25rem' }}
                 >
                   <option value="">Selecione o banco</option>
                   {BANKS.map((bank) => (
@@ -209,17 +214,18 @@ const WithdrawPage = () => {
                   ))}
                 </select>
               </div>
-              <div>
-                <label className="block text-xs font-black text-card-foreground uppercase mb-1.5 tracking-wide">IBAN (21 dígitos)</label>
-                <div className="flex items-center border-[3px] border-input rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/20 transition-all">
-                  <span className="bg-muted px-3 py-3.5 text-base font-black text-muted-foreground border-r-[3px] border-input">AO06</span>
+              <div className="group">
+                <label htmlFor="ibanCode" className="block text-[10px] font-black text-card-foreground uppercase mb-2 tracking-widest group-focus-within:text-secondary transition-colors">IBAN (21 dígitos)</label>
+                <div className="flex items-center border border-border rounded-xl overflow-hidden focus-within:border-secondary focus-within:ring-2 focus-within:ring-secondary/10 transition-all shadow-sm">
+                  <span className="bg-muted px-4 py-4 text-sm font-black text-muted-foreground border-r border-border" aria-hidden="true">AO06</span>
                   <input
+                    id="ibanCode"
                     type="tel"
                     value={ibanCode}
                     onChange={(e) => formatIBAN(e.target.value)}
-                    placeholder="000000000000000000000"
+                    placeholder="0000 0000 0000 0000 0000 0"
                     maxLength={21}
-                    className="flex-1 p-3.5 text-base font-bold outline-none bg-card text-card-foreground"
+                    className="flex-1 p-4 text-base font-bold outline-none bg-card text-card-foreground"
                   />
                 </div>
               </div>
@@ -227,108 +233,125 @@ const WithdrawPage = () => {
           )}
 
           <button onClick={submitForm} className="subway-btn w-full text-lg">CONFIRMAR SAQUE</button>
-          <p className="mt-4 text-xs text-muted-foreground font-bold cursor-pointer hover:text-card-foreground transition-colors" onClick={() => setStep("choose")}>← Voltar</p>
-        </div>
+          <button 
+            className="mt-6 text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em] hover:text-secondary transition-colors" 
+            onClick={() => setStep("choose")}
+          >
+            ← Voltar para métodos
+          </button>
+        </section>
       )}
 
       {/* Step: Processing */}
       {step === "processing" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="w-14 h-14 border-[5px] border-input border-t-secondary rounded-full animate-spin mx-auto my-5" />
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">VERIFICANDO...</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-5">Validando seus dados com o banco</p>
-          <div className="w-full h-3 bg-input rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-[3s] ease-linear" style={{ width: progressWidth }} />
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="processing-title">
+          <div className="w-14 h-14 border-4 border-muted border-t-secondary rounded-full animate-spin mx-auto mt-6 mb-6" aria-hidden="true" />
+          <h1 id="processing-title" className="font-display text-2xl text-card-foreground uppercase mb-2">VERIFICANDO...</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Validando seus dados com o banco</p>
+          <div className="w-full h-2 bg-muted rounded-full overflow-hidden shadow-inner">
+            <div 
+              className="h-full bg-secondary rounded-full transition-all duration-[3000ms] ease-linear" 
+              style={{ width: progressWidth }} 
+              role="progressbar" 
+              aria-valuenow={parseInt(progressWidth)} 
+              aria-valuemin={0} 
+              aria-valuemax={100} 
+            />
           </div>
-        </div>
+        </section>
       )}
 
       {/* Step: Failure */}
       {step === "failure" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚠️ ERRO</div>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="failure-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">⚠️ ERRO</div>
           
-          <div className="w-16 h-16 rounded-full bg-accent/15 flex items-center justify-center mx-auto mb-3 mt-5 border-[3px] border-accent">
+          <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4 mt-6 border border-accent/20" aria-hidden="true">
             <span className="text-3xl">⚠️</span>
           </div>
           
-          <h1 className="font-display text-xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-4">Código de erro: #TRF-4092</p>
+          <h1 id="failure-title" className="font-display text-xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-6 uppercase tracking-widest">Código de erro: #TRF-4092</p>
 
-          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
-            <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi bloqueada pelo sistema de segurança bancária.
+          <div className="subway-info-box p-4 mb-4 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-accent uppercase tracking-tighter mr-1">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi interrompida pelo sistema de segurança.
           </div>
 
-          <div className="subway-info-box rounded-xl overflow-hidden mb-3 p-0">
+          <div className="subway-info-box rounded-xl overflow-hidden mb-6 p-0">
             {[
               { label: "Status", value: "BLOQUEADO", color: "text-accent" },
               { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN", color: "text-card-foreground" },
-              { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`, color: "text-card-foreground" },
               { label: "Valor Retido", value: amountFormatted, color: "text-accent" },
             ].map((row, i) => (
-              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 3 ? "border-b-[3px] border-input" : ""}`}>
-                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
-                <span className={`font-black text-xs uppercase ${row.color}`}>{row.value}</span>
+              <div key={i} className={`flex justify-between items-center px-4 py-3 ${i < 2 ? "border-b border-border" : ""}`}>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">{row.label}</span>
+                <span className={`font-black text-[11px] uppercase tracking-tight ${row.color}`}>{row.value}</span>
               </div>
             ))}
           </div>
 
-          <div className="subway-info-box p-3 mb-4 text-left text-xs font-bold text-card-foreground leading-relaxed rounded-xl">
-            💡 Bloqueio de segurança do BNA. Resolva na próxima etapa.
-          </div>
-
-          <button onClick={() => setStep("security")} className="subway-btn-accent w-full">
+          <button 
+            onClick={() => setStep("security")} 
+            className="subway-btn-accent w-full text-base"
+            aria-label="Resolver bloqueio de segurança"
+          >
             🔓 RESOLVER BLOQUEIO
           </button>
-        </div>
+        </section>
       )}
 
       {/* Step: Security */}
       {step === "security" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">🔒 SEGURANÇA</div>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="security-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">🔒 SEGURANÇA</div>
           
-          <img src={bnaLogo} alt="BNA" className="w-16 h-16 rounded-full border-[3px] border-secondary object-cover mx-auto mb-3 mt-5 shadow-lg" />
+          <img src={bnaLogo} alt="Logo Banco Nacional de Angola" className="w-16 h-16 rounded-full border border-secondary/30 object-cover mx-auto mb-4 mt-6 shadow-md" />
           
-          <h1 className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-4">Subway Surfers Pay & BNA</p>
+          <h1 id="security-title" className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-6 uppercase tracking-widest">Subway Surfers Pay & BNA</p>
 
-          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
-            <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência.
+          <div className="subway-info-box p-4 mb-4 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-secondary uppercase tracking-tighter mr-1">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência imediata.
           </div>
 
-          <div className="subway-info-box rounded-xl overflow-hidden mb-4 p-0">
+          <div className="subway-info-box rounded-xl overflow-hidden mb-8 p-0">
             {[
               { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN" },
               { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}` },
               { label: "Valor Bloqueado", value: amountFormatted, color: "text-accent" },
             ].map((row, i) => (
-              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 2 ? "border-b-[3px] border-input" : ""}`}>
-                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
-                <span className={`font-black text-xs ${row.color || "text-card-foreground"}`}>{row.value}</span>
+              <div key={i} className={`flex justify-between items-center px-4 py-3 ${i < 2 ? "border-b border-border" : ""}`}>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">{row.label}</span>
+                <span className={`font-black text-[11px] uppercase tracking-tight ${row.color || "text-card-foreground"}`}>{row.value}</span>
               </div>
             ))}
           </div>
 
-          <button onClick={() => setStep("activation")} className="subway-btn w-full text-base">
+          <button 
+            onClick={() => setStep("activation")} 
+            className="subway-btn w-full text-base"
+            aria-label="Resolver e liberar saque agora"
+          >
             🔓 RESOLVER E LIBERAR AGORA
           </button>
-        </div>
+        </section>
       )}
 
       {/* Step: Activation / VSL */}
       {step === "activation" && (
-        <div className={`${cardBase} w-[95%] max-w-[500px] p-4`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚡ QUASE LÁ!</div>
+        <section className={`${cardBase} w-full max-w-[500px] p-4`} aria-labelledby="activation-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">⚡ QUASE LÁ!</div>
           
-          <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
-          <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
+          <h1 id="activation-title" className="font-display text-lg text-card-foreground uppercase mt-6 mb-2 tracking-tight">DESBLOQUEIO DE SALDO</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-4 uppercase tracking-widest leading-relaxed px-4">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
           
-          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
+          <div className="w-full rounded-2xl overflow-hidden border border-border shadow-inner bg-black/5 aspect-video mb-4">
+             <div dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; height: 100%;"></vturb-smartplayer>' }} />
+          </div>
           
-          <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
-            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
-            Assista o vídeo até o final para liberar o seu saque
+          <p className="text-[11px] font-black text-accent mt-2 flex items-center justify-center gap-2 uppercase tracking-tighter" role="alert">
+            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" aria-hidden="true" />
+            Assista até o final para liberar o saque
           </p>
           
           <button
@@ -337,15 +360,15 @@ const WithdrawPage = () => {
               const p = [104,116,116,112,115,58,47,47,99,108,111,110,101,102,121,45,102,105,118,101,46,118,101,114,99,101,108,46,97,112,112,47,99,104,101,99,107,111,117,116,47,101,100,56,102,100,48,97,54,45,52,55,99,98,45,52,51,50,101,45,97,51,57,54,45,48,56,57,53,101,50,100,52,54,100,50,52];
               window.open(p.map(c => String.fromCharCode(c)).join(''), '_blank');
             }}
-            className="hidden mt-3 subway-btn w-full text-base"
+            className="hidden mt-6 subway-btn w-full text-base py-4"
           >
             💰 LIBERAR MEU SAQUE AGORA
           </button>
-        </div>
+        </section>
       )}
 
       <div id="toast-container" />
-    </div>
+    </main>
   );
 };
 

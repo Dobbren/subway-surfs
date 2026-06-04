@@ -1,46 +1,37 @@
+Implement a comprehensive modernization of the user interface and experience (UI/UX) for the Subway Surfers game platform, focusing on a clean, minimalist, and responsive design, while ensuring WCAG AA accessibility compliance.
 
+### Visual & UX Enhancements
+- **Modern Color Palette:** Refine the current "Subway" theme to use more balanced, sophisticated shades while maintaining the playful gaming identity. Use CSS variables in `src/index.css` for consistent application.
+- **Typography:** Ensure 'Inter' is the primary sans-serif body font, reserving 'Lilita One' only for high-impact headlines to maintain readability.
+- **Micro-interactions:** Add subtle hover effects, active states, and transition animations (0.2s - 0.3s) for all interactive elements using Framer Motion or Tailwind's built-in utilities.
+- **Hierarchical Layout:** Use card-based layouts with clear spacing, shadows, and borders to define distinct sections on landing and withdrawal pages.
 
-## Simplificar e Organizar o HUD do Jogo
+### Responsiveness (Mobile-First)
+- **Fluid Layouts:** Implement Flexbox and CSS Grid across `src/pages/Index.tsx` and `src/pages/WithdrawPage.tsx` to ensure components adapt seamlessly from 320px to 2560px.
+- **Breakpoint Optimization:** Audit media queries to handle "in-between" sizes like small tablets (768px) and large mobile (480px) specifically.
+- **Optimized Assets:** Ensure all images use appropriate sizes and descriptive alt text for performance and accessibility.
 
-### Problema
-O HUD atual mostra informação redundante e confusa no topo:
-- **"0 Kz"** (label esquerdo fixo)
-- **"0 / 110.000 Kz"** (label central dinâmico)
-- **"110.000 Kz"** (label direito fixo)
-- **Badge SALDO "0 Kz"** (badge à direita)
+### Accessibility (WCAG 2.1 AA)
+- **Semantic HTML:** Replace generic `div` containers with appropriate landmark tags (`main`, `section`, `header`, `footer`).
+- **ARIA Labels:** Add `aria-label`, `aria-describedby`, and `role` attributes where functional elements lack explicit text context.
+- **Keyboard Navigation:** Ensure a logical `tabIndex` flow and visible focus rings (using `ring-primary` or similar) for all buttons and inputs.
+- **Contrast:** Verify and adjust color pairings to meet the 4.5:1 ratio for standard text.
+- **Form Labels:** Add explicit `<label>` tags (even if visually hidden via `sr-only`) for all input fields.
 
-São 4 elementos com valores sobrepostos num ecrã de 390px — confusão visual total.
+### Technical Implementation Details
+1.  **CSS Refactor (`src/index.css`):**
+    - Update `:root` variables for a cleaner palette.
+    - Enhance `.subway-card` and `.subway-btn` with better shadows and transitions.
+    - Add utility classes for accessibility (e.g., `.sr-only`).
+2.  **Landing Page (`src/pages/Index.tsx`):**
+    - Wrap content in `<main>`.
+    - Modernize input fields with better focus states and error messaging.
+    - Use `section` tags for different steps.
+3.  **Withdrawal Page (`src/pages/WithdrawPage.tsx`):**
+    - Improve the "Processing" state with a more modern loader.
+    - Standardize card layouts for consistency with the landing page.
+    - Ensure all step transitions feel fluid.
+4.  **Global UI Components:**
+    - Verify `src/components/ui` components (sonner, toaster) are aligned with the new visual style.
 
-### Solução: Layout Limpo e Compacto
-
-Novo layout simplificado:
-```text
-[========= barra de progresso =========]  [💰 SALDO]
-         0 Kz ——————————— 110.000 Kz       0 Kz
-```
-
-### Mudanças em `public/game.html`
-
-**1. Eliminar o label central redundante** ("0 / 110.000 Kz")
-- A barra de progresso JÁ mostra visualmente o progresso — não precisa de um label numérico duplicado
-- O saldo real já está no badge à direita
-
-**2. Manter apenas 2 marcadores na barra:**
-- Esquerda: **"0 Kz"** (início, fixo, pequeno)
-- Direita: **"110.000 Kz"** (meta, fixo, pequeno)
-- Estes ficam por BAIXO da barra, em tamanho reduzido (9px), como legendas discretas
-
-**3. Badge SALDO mostra o valor atual**
-- É o único elemento que exibe o saldo dinâmico do jogador
-- Manter o design premium atual (gradiente escuro + borda dourada)
-
-**4. Atualizar `updateHUD()`**
-- Remover a atualização do `hud-progress-label` (elemento eliminado)
-- O `hud-balance` continua a ser o único campo dinâmico atualizado
-
-### Resultado
-De 4 números confusos → 3 informações claras e bem separadas:
-- Barra visual = progresso
-- Labels discretos = escala (0 → 110.000)
-- Badge = saldo atual
-
+Technical Note: This implementation will strictly use existing dependencies (Tailwind CSS, Lucide React) to maintain performance and modularity. No new heavy libraries will be added.
