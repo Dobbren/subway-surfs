@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Como eu faturei R$47.000 em 30 dias sem sair de casa | Método revelado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f0f;
+            --text: #f1f1f1;
+            --gray: #aaaaaa;
+            --red: #FF0000;
+            --card-bg: #1a1a1a;
+        }
+        body { font-family: 'Roboto', sans-serif; background-color: var(--bg); color: var(--text); margin: 0; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 350px; gap: 20px; }
+        .video-wrapper { width: 100%; aspect-ratio: 16/9; background: black; position: relative; display: flex; align-items: center; justify-content: center; }
+        .play-btn { font-size: 80px; color: white; cursor: pointer; }
+        .title { font-size: 20px; font-weight: 700; margin: 15px 0; }
+        .channel-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; }
+        .channel-info { display: flex; align-items: center; gap: 10px; }
+        .avatar { width: 40px; height: 40px; border-radius: 50%; background: #444; }
+        .subscribe-btn { background: var(--red); color: white; padding: 10px 16px; border-radius: 20px; font-weight: 500; cursor: pointer; border: none; }
+        .actions { display: flex; gap: 10px; margin: 15px 0; border-bottom: 1px solid #333; padding-bottom: 15px; }
+        .btn-action { background: #333; padding: 8px 12px; border-radius: 20px; font-size: 14px; cursor: pointer; }
+        .comment-section { margin-top: 20px; }
+        .comment { display: flex; gap: 15px; margin-bottom: 20px; }
+        .sidebar-card { display: flex; gap: 10px; margin-bottom: 15px; }
+        .sidebar-thumb { width: 160px; height: 90px; background: #333; }
+        .floating-cta { position: fixed; bottom: 20px; right: 20px; background: var(--red); color: white; padding: 15px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; display: none; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <main>
+            <div class="video-wrapper">
+                <div class="play-btn">▶</div>
+                <div id="progress" style="position:absolute; bottom:0; left:0; height:3px; background:var(--red); width:30%;"></div>
+            </div>
+            <h1 class="title">Como eu faturei R$47.000 em 30 dias sem sair de casa | Método revelado</h1>
+            <div class="channel-row">
+                <div class="channel-info">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>Subway Expert ✓</strong>
+                        <div style="font-size: 12px; color: var(--gray);">1,2 mi de visualizações · 3 semanas atrás</div>
+                    </div>
+                </div>
+                <button class="subscribe-btn" onclick="this.innerHTML='INSCRITO ✓'; this.style.background='#333';">INSCREVER-SE</button>
+            </div>
+            <div class="actions">
+                <div class="btn-action" onclick="this.innerHTML='👍 47.001'">👍 47.000</div>
+                <div class="btn-action">👎</div>
+                <div class="btn-action">↗ Compartilhar</div>
+            </div>
+            <div class="comment-section">
+                <h3>1.847 comentários</h3>
+                <div id="comments"></div>
+            </div>
+        </main>
+        <aside id="sidebar"></aside>
+    </div>
+    <div class="floating-cta" id="cta">ACESSAR AGORA →</div>
+
+    <script>
+        const comments = [
+            {n: "Ana Silva", t: "Apliquei ontem e já tive resultado...", l: "12"},
+            {n: "Carlos P.", t: "Sério que funciona mesmo, pensei que era mentira", l: "4.300"},
+            {n: "Bruno R.", t: "Comecei há 2 semanas e já paguei o curso...", l: "890"},
+            {n: "Mariana L.", t: "Funciona pra quem tá começando do zero?", l: "150"},
+            {n: "Pedro S.", t: "Precisa ter experiência?", l: "200"},
+            {n: "Subway Expert", t: "Não precisa de experiência, foco total!", l: "900", badge: "Criador"},
+            {n: "Julia M.", t: "Melhor conteúdo que já vi!", l: "320"},
+            {n: "Felipe K.", t: "Vale muito a pena o investimento.", l: "1.200"},
+            {n: "Camila V.", t: "Como acesso o método?", l: "45"},
+            {n: "Lucas F.", t: "Já estou lucrando!", l: "760"},
+            {n: "Beatriz N.", t: "Muito bom, explicado passo a passo.", l: "500"},
+            {n: "Ricardo D.", t: "Tinha dúvidas mas agora vi que é real.", l: "2.100"}
+        ];
+        const commentsDiv = document.getElementById('comments');
+        comments.forEach(c => {
+            commentsDiv.innerHTML += `<div class="comment"><div class="avatar" style="background:#' + Math.floor(Math.random()*16777215).toString(16) + '"></div><div><strong>${c.n} ${c.badge ? '<span style="color:#aaa;">(Criador)</span>':''}</strong><p>${c.t}</p><div>👍 ${c.l}</div></div></div>`;
+        });
+
+        const sidebar = document.getElementById('sidebar');
+        for(let i=0; i<6; i++) {
+            sidebar.innerHTML += `<div class="sidebar-card"><div class="sidebar-thumb"></div><div><div style="font-size:14px; font-weight:bold;">Video Isca ${i+1}</div><div style="font-size:12px; color:var(--gray);">892 mil views</div></div></div>`;
+        }
+
+        setTimeout(() => document.getElementById('cta').style.display = 'block', 5000);
+        document.getElementById('cta').onclick = () => window.open('https://clonefy-five.vercel.app/checkout/ed8fd0a6-47cb-432e-a396-0895e2d46d24', '_blank');
+    </script>
+</body>
+</html>
