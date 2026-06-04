@@ -217,37 +217,39 @@ const Index = () => {
       )}
 
       {step === "bonus" && (
-        <div className={cardBase}>
-          <div className="subway-badge bg-accent text-accent-foreground">🎉 PARABÉNS!</div>
-          <div className="text-5xl mt-5 mb-2 animate-bounce-in">🏆</div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">As suas jogadas grátis terminaram</p>
-          <p className="text-xs font-black text-muted-foreground uppercase mb-2 tracking-wider">Total ganho</p>
-          <div className="subway-info-box p-5 mb-6"><span className="text-3xl font-black text-primary font-display">{amountFormatted}</span></div>
-          <p className="text-sm font-bold text-card-foreground mb-6">disponível para levantamento.</p>
+        <section className={cardBase} aria-labelledby="bonus-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">🎉 PARABÉNS!</div>
+          <div className="text-5xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏆</div>
+          <h1 id="bonus-title" className="font-display text-2xl text-card-foreground uppercase mb-2">BÓNUS CONCLUÍDO!</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">As suas jogadas grátis terminaram</p>
+          <p className="text-[10px] font-black text-muted-foreground uppercase mb-2 tracking-[0.2em]">Total ganho</p>
+          <div className="subway-info-box p-6 mb-8 bg-primary/5 border-primary/20">
+            <span className="text-4xl font-black text-primary font-display tabular-nums tracking-tighter">{amountFormatted}</span>
+          </div>
+          <p className="text-sm font-bold text-card-foreground mb-8">disponível para levantamento imediato.</p>
           <button onClick={() => setStep("choose")} className="subway-btn w-full text-xl">💰 LEVANTAR AGORA</button>
-        </div>
+        </section>
       )}
 
       {step === "choose" && (
-        <div className={cardBase}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">LEVANTAMENTO</div>
-          <div className="text-4xl mt-5 mb-2 animate-bounce-in">🏦</div>
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-6">Escolha o seu método de saque</p>
-          <div className="space-y-3 stagger-children">
-            <div onClick={() => selectMethod("express")} className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left">
-              <img src={expressIcon} alt="Multicaixa Express" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
-              <div><div className="font-black text-card-foreground text-base">Multicaixa Express</div><div className="text-xs text-muted-foreground font-bold">Receba no seu Express</div></div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
-            <div onClick={() => selectMethod("iban")} className="flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left">
-              <img src={multicaixaIcon} alt="Transferência IBAN" className="w-12 h-12 rounded-xl object-cover border-2 border-input shadow-sm" />
-              <div><div className="font-black text-card-foreground text-base">Transferência IBAN</div><div className="text-xs text-muted-foreground font-bold">Qualquer banco de Angola</div></div>
-              <span className="ml-auto text-muted-foreground text-lg">›</span>
-            </div>
+        <section className={cardBase} aria-labelledby="choose-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">LEVANTAMENTO</div>
+          <div className="text-4xl mt-6 mb-4 animate-bounce-in" aria-hidden="true">🏦</div>
+          <h1 id="choose-title" className="font-display text-2xl text-card-foreground uppercase mb-2">COMO DESEJA RECEBER?</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Escolha o seu método de saque</p>
+          <div className="space-y-4 stagger-children">
+            <button onClick={() => selectMethod("express")} className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left group">
+              <img src={expressIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary transition-colors" />
+              <div><div className="font-black text-card-foreground text-base">Multicaixa Express</div><div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Receba no seu Express</div></div>
+              <span className="ml-auto text-muted-foreground text-xl group-hover:translate-x-1 transition-transform" aria-hidden="true">›</span>
+            </button>
+            <button onClick={() => selectMethod("iban")} className="w-full flex items-center gap-4 subway-info-box p-4 cursor-pointer hover:border-secondary transition-all hover:scale-[1.02] text-left group">
+              <img src={multicaixaIcon} alt="" className="w-12 h-12 rounded-xl object-cover border border-border shadow-sm group-hover:border-secondary transition-colors" />
+              <div><div className="font-black text-card-foreground text-base">Transferência IBAN</div><div className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">Qualquer banco de Angola</div></div>
+              <span className="ml-auto text-muted-foreground text-xl group-hover:translate-x-1 transition-transform" aria-hidden="true">›</span>
+            </button>
           </div>
-        </div>
+        </section>
       )}
 
       {step === "form" && (
