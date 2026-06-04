@@ -244,54 +244,60 @@ const WithdrawPage = () => {
 
       {/* Step: Processing */}
       {step === "processing" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px]`}>
-          <div className="w-14 h-14 border-[5px] border-input border-t-secondary rounded-full animate-spin mx-auto my-5" />
-          <h1 className="font-display text-2xl text-card-foreground uppercase mb-2">VERIFICANDO...</h1>
-          <p className="text-sm font-extrabold text-muted-foreground uppercase mb-5">Validando seus dados com o banco</p>
-          <div className="w-full h-3 bg-input rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-primary to-secondary rounded-full transition-all duration-[3s] ease-linear" style={{ width: progressWidth }} />
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="processing-title">
+          <div className="w-14 h-14 border-4 border-muted border-t-secondary rounded-full animate-spin mx-auto mt-6 mb-6" aria-hidden="true" />
+          <h1 id="processing-title" className="font-display text-2xl text-card-foreground uppercase mb-2">VERIFICANDO...</h1>
+          <p className="text-xs font-black text-muted-foreground uppercase mb-8 tracking-widest">Validando seus dados com o banco</p>
+          <div className="w-full h-2 bg-muted rounded-full overflow-hidden shadow-inner">
+            <div 
+              className="h-full bg-secondary rounded-full transition-all duration-[3000ms] ease-linear" 
+              style={{ width: progressWidth }} 
+              role="progressbar" 
+              aria-valuenow={parseInt(progressWidth)} 
+              aria-valuemin={0} 
+              aria-valuemax={100} 
+            />
           </div>
-        </div>
+        </section>
       )}
 
       {/* Step: Failure */}
       {step === "failure" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚠️ ERRO</div>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="failure-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">⚠️ ERRO</div>
           
-          <div className="w-16 h-16 rounded-full bg-accent/15 flex items-center justify-center mx-auto mb-3 mt-5 border-[3px] border-accent">
+          <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4 mt-6 border border-accent/20" aria-hidden="true">
             <span className="text-3xl">⚠️</span>
           </div>
           
-          <h1 className="font-display text-xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-4">Código de erro: #TRF-4092</p>
+          <h1 id="failure-title" className="font-display text-xl text-card-foreground uppercase mb-1">Falha na Transferência</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-6 uppercase tracking-widest">Código de erro: #TRF-4092</p>
 
-          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
-            <span className="font-black text-accent">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi bloqueada pelo sistema de segurança bancária.
+          <div className="subway-info-box p-4 mb-4 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-accent uppercase tracking-tighter mr-1">Erro detectado:</span> A transferência de <span className="font-black">{amountFormatted}</span> para <span className="font-black">{selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`}</span> foi interrompida pelo sistema de segurança.
           </div>
 
-          <div className="subway-info-box rounded-xl overflow-hidden mb-3 p-0">
+          <div className="subway-info-box rounded-xl overflow-hidden mb-6 p-0">
             {[
               { label: "Status", value: "BLOQUEADO", color: "text-accent" },
               { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN", color: "text-card-foreground" },
-              { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}`, color: "text-card-foreground" },
               { label: "Valor Retido", value: amountFormatted, color: "text-accent" },
             ].map((row, i) => (
-              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 3 ? "border-b-[3px] border-input" : ""}`}>
-                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
-                <span className={`font-black text-xs uppercase ${row.color}`}>{row.value}</span>
+              <div key={i} className={`flex justify-between items-center px-4 py-3 ${i < 2 ? "border-b border-border" : ""}`}>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">{row.label}</span>
+                <span className={`font-black text-[11px] uppercase tracking-tight ${row.color}`}>{row.value}</span>
               </div>
             ))}
           </div>
 
-          <div className="subway-info-box p-3 mb-4 text-left text-xs font-bold text-card-foreground leading-relaxed rounded-xl">
-            💡 Bloqueio de segurança do BNA. Resolva na próxima etapa.
-          </div>
-
-          <button onClick={() => setStep("security")} className="subway-btn-accent w-full">
+          <button 
+            onClick={() => setStep("security")} 
+            className="subway-btn-accent w-full text-base"
+            aria-label="Resolver bloqueio de segurança"
+          >
             🔓 RESOLVER BLOQUEIO
           </button>
-        </div>
+        </section>
       )}
 
       {/* Step: Security */}
