@@ -302,35 +302,39 @@ const WithdrawPage = () => {
 
       {/* Step: Security */}
       {step === "security" && (
-        <div className={`${cardBase} w-[90%] max-w-[450px] p-5`}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">🔒 SEGURANÇA</div>
+        <section className={`${cardBase} w-full max-w-[450px]`} aria-labelledby="security-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">🔒 SEGURANÇA</div>
           
-          <img src={bnaLogo} alt="BNA" className="w-16 h-16 rounded-full border-[3px] border-secondary object-cover mx-auto mb-3 mt-5 shadow-lg" />
+          <img src={bnaLogo} alt="Logo Banco Nacional de Angola" className="w-16 h-16 rounded-full border border-secondary/30 object-cover mx-auto mb-4 mt-6 shadow-md" />
           
-          <h1 className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-4">Subway Surfers Pay & BNA</p>
+          <h1 id="security-title" className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-6 uppercase tracking-widest">Subway Surfers Pay & BNA</p>
 
-          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
-            <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência.
+          <div className="subway-info-box p-4 mb-4 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-secondary uppercase tracking-tighter mr-1">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência imediata.
           </div>
 
-          <div className="subway-info-box rounded-xl overflow-hidden mb-4 p-0">
+          <div className="subway-info-box rounded-xl overflow-hidden mb-8 p-0">
             {[
               { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN" },
               { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}` },
               { label: "Valor Bloqueado", value: amountFormatted, color: "text-accent" },
             ].map((row, i) => (
-              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 2 ? "border-b-[3px] border-input" : ""}`}>
-                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
-                <span className={`font-black text-xs ${row.color || "text-card-foreground"}`}>{row.value}</span>
+              <div key={i} className={`flex justify-between items-center px-4 py-3 ${i < 2 ? "border-b border-border" : ""}`}>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">{row.label}</span>
+                <span className={`font-black text-[11px] uppercase tracking-tight ${row.color || "text-card-foreground"}`}>{row.value}</span>
               </div>
             ))}
           </div>
 
-          <button onClick={() => setStep("activation")} className="subway-btn w-full text-base">
+          <button 
+            onClick={() => setStep("activation")} 
+            className="subway-btn w-full text-base"
+            aria-label="Resolver e liberar saque agora"
+          >
             🔓 RESOLVER E LIBERAR AGORA
           </button>
-        </div>
+        </section>
       )}
 
       {/* Step: Activation / VSL */}
