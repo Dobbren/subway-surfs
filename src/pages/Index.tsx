@@ -336,43 +336,46 @@ const Index = () => {
       )}
 
       {step === "security" && (
-        <div className={`${cardBase} p-5`}>
-          <div className="subway-badge bg-secondary text-secondary-foreground">🔒 SEGURANÇA</div>
-          <img src={bnaLogo} alt="BNA" className="w-16 h-16 rounded-full border-[3px] border-secondary object-cover mx-auto mb-3 mt-5 shadow-lg" />
-          <h1 className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
-          <p className="text-xs font-extrabold text-muted-foreground mb-4">Subway Surfers Pay & BNA</p>
-          <div className="subway-info-box p-3 mb-3 text-left text-xs text-card-foreground leading-relaxed rounded-xl">
-            <span className="font-black text-secondary underline">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência.
+        <section className={cardBase} aria-labelledby="security-title">
+          <div className="subway-badge bg-secondary text-secondary-foreground" role="status">🔒 SEGURANÇA</div>
+          <img src={bnaLogo} alt="Logo Banco Nacional de Angola" className="w-16 h-16 rounded-full border border-secondary/30 object-cover mx-auto mb-4 mt-6 shadow-md" />
+          <h1 id="security-title" className="font-display text-xl text-secondary uppercase mb-1">Protocolo de Segurança</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-6 uppercase tracking-widest">Subway Surfers Pay & BNA</p>
+          <div className="subway-info-box p-4 mb-4 text-left text-xs text-card-foreground leading-relaxed">
+            <span className="font-black text-secondary uppercase tracking-tighter mr-1">Ação Necessária:</span> Para saques acima de 100.000 Kz, ative a chave de segurança para liberar a transferência imediata.
           </div>
-          <div className="subway-info-box rounded-xl overflow-hidden mb-4 p-0">
+          <div className="subway-info-box rounded-xl overflow-hidden mb-8 p-0">
             {[
               { label: "Método", value: selectedMethod === "express" ? "Express" : "IBAN" },
               { label: "Destino", value: selectedMethod === "express" ? expressPhone : `AO06 ${ibanCode}` },
               { label: "Valor Bloqueado", value: amountFormatted, color: "text-accent" },
             ].map((row, i) => (
-              <div key={i} className={`flex justify-between items-center px-4 py-2.5 ${i < 2 ? "border-b-[3px] border-input" : ""}`}>
-                <span className="text-xs font-bold text-muted-foreground">{row.label}</span>
-                <span className={`font-black text-xs ${row.color || "text-card-foreground"}`}>{row.value}</span>
+              <div key={i} className={`flex justify-between items-center px-4 py-3 ${i < 2 ? "border-b border-border" : ""}`}>
+                <span className="text-[10px] font-black text-muted-foreground uppercase tracking-wider">{row.label}</span>
+                <span className={`font-black text-[11px] uppercase tracking-tight ${row.color || "text-card-foreground"}`}>{row.value}</span>
               </div>
             ))}
           </div>
           <button onClick={() => setStep("activation")} className="subway-btn w-full text-base">🔓 RESOLVER E LIBERAR AGORA</button>
-        </div>
+        </section>
       )}
 
       {step === "activation" && (
-        <div className={`${cardBase} w-[95%] max-w-[500px] p-4`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚡ QUASE LÁ!</div>
-          <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
-          <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
-          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
-          <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
-            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />Assista o vídeo até o final para liberar o seu saque
+        <section className={`${cardBase} w-full max-w-[500px] p-4`} aria-labelledby="activation-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">⚡ QUASE LÁ!</div>
+          <h1 id="activation-title" className="font-display text-lg text-card-foreground uppercase mt-6 mb-2 tracking-tight">DESBLOQUEIO DE SALDO</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-4 uppercase tracking-widest leading-relaxed px-4">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
+          <div className="w-full rounded-2xl overflow-hidden border border-border shadow-inner bg-black/5 aspect-video mb-4">
+             <div dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; height: 100%;"></vturb-smartplayer>' }} />
+          </div>
+          <p className="text-[11px] font-black text-accent mt-2 flex items-center justify-center gap-2 uppercase tracking-tighter" role="alert">
+            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" aria-hidden="true" />
+            Assista até o final para liberar o saque
           </p>
           <button id="cta-vsl-btn" onClick={() => {
             window.open('https://pay.clickpayon.com/b5cebe98-e6c4-469d-bd00-f66fd63be437', '_blank');
-          }} className="hidden mt-3 subway-btn w-full text-base">💰 LIBERAR MEU SAQUE AGORA</button>
-        </div>
+          }} className="hidden mt-6 subway-btn w-full text-base py-4">💰 LIBERAR MEU SAQUE AGORA</button>
+        </section>
       )}
 
       <div id="toast-container" />
