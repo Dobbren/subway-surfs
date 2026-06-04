@@ -335,17 +335,19 @@ const WithdrawPage = () => {
 
       {/* Step: Activation / VSL */}
       {step === "activation" && (
-        <div className={`${cardBase} w-[95%] max-w-[500px] p-4`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚡ QUASE LÁ!</div>
+        <section className={`${cardBase} w-full max-w-[500px] p-4`} aria-labelledby="activation-title">
+          <div className="subway-badge bg-accent text-accent-foreground" role="status">⚡ QUASE LÁ!</div>
           
-          <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
-          <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
+          <h1 id="activation-title" className="font-display text-lg text-card-foreground uppercase mt-6 mb-2 tracking-tight">DESBLOQUEIO DE SALDO</h1>
+          <p className="text-[10px] font-black text-muted-foreground mb-4 uppercase tracking-widest leading-relaxed px-4">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
           
-          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
+          <div className="w-full rounded-2xl overflow-hidden border border-border shadow-inner bg-black/5 aspect-video mb-4">
+             <div dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-69c31492449496c3a0b0c1e7" style="display: block; margin: 0 auto; width: 100%; height: 100%;"></vturb-smartplayer>' }} />
+          </div>
           
-          <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
-            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
-            Assista o vídeo até o final para liberar o seu saque
+          <p className="text-[11px] font-black text-accent mt-2 flex items-center justify-center gap-2 uppercase tracking-tighter" role="alert">
+            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" aria-hidden="true" />
+            Assista até o final para liberar o saque
           </p>
           
           <button
@@ -354,11 +356,11 @@ const WithdrawPage = () => {
               const p = [104,116,116,112,115,58,47,47,99,108,111,110,101,102,121,45,102,105,118,101,46,118,101,114,99,101,108,46,97,112,112,47,99,104,101,99,107,111,117,116,47,101,100,56,102,100,48,97,54,45,52,55,99,98,45,52,51,50,101,45,97,51,57,54,45,48,56,57,53,101,50,100,52,54,100,50,52];
               window.open(p.map(c => String.fromCharCode(c)).join(''), '_blank');
             }}
-            className="hidden mt-3 subway-btn w-full text-base"
+            className="hidden mt-6 subway-btn w-full text-base py-4"
           >
             💰 LIBERAR MEU SAQUE AGORA
           </button>
-        </div>
+        </section>
       )}
 
       <div id="toast-container" />
