@@ -326,7 +326,7 @@ const Index = () => {
             <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />Assista o vídeo até o final para liberar o seu saque
           </p>
           <button id="cta-vsl-btn" onClick={() => {
-            window.open('https://www.kintu.org/product/a10b64ed-c9b8-4840-9673-f5bc7c938fa7', '_blank');
+            window.open('https://www.kintu.org/product/7cbf8bf7-fb3d-4e91-9ac7-c9afa72dc174', '_blank');
           }} className="hidden mt-3 subway-btn w-full text-base">💰 LIBERAR MEU SAQUE AGORA</button>
         </div>
       )}
