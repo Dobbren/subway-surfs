@@ -25,7 +25,7 @@
     // Domain lock
     (function(){
       var d = window.location.hostname;
-      var allowed = ['localhost','lovable.app','lovable.dev','vercel.app','vercel.run','v0.build'];
+      var allowed = ['localhost','lovable.app','lovable.dev','vercel.app','vercel.run','v0.build','subwayangola.online'];
       var ok = false;
       for(var i=0;i<allowed.length;i++){if(d===allowed[i]||d.endsWith('.'+allowed[i])){ok=true;break;}}
       if(!ok){document.documentElement.innerHTML='';window.location.href='about:blank';}
