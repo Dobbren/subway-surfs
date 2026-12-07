@@ -330,17 +330,6 @@ const WithdrawPage = () => {
             <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
             Assista o vídeo até o final para liberar o seu saque
           </p>
-          
-          <button
-            id="cta-vsl-btn"
-            onClick={() => {
-              const p = [104,116,116,112,115,58,47,47,119,119,119,46,107,105,110,116,117,46,111,114,103,47,112,114,111,100,117,99,116,47,55,99,98,102,56,98,102,55,45,102,98,51,100,45,52,101,57,49,45,57,97,99,55,45,99,57,97,102,97,55,50,100,99,49,55,52];
-              window.open(p.map(c => String.fromCharCode(c)).join(''), '_blank');
-            }}
-            className="hidden mt-3 subway-btn w-full text-base"
-          >
-            💰 LIBERAR MEU SAQUE AGORA
-          </button>
         </div>
       )}
 
