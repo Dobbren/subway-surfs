@@ -2,8 +2,10 @@ import { useState, useEffect } from "react";
 import expressIcon from "@/assets/express-icon.png";
 import multicaixaIcon from "@/assets/multicaixa-icon.png";
 import bnaLogo from "@/assets/bna-logo.jpg";
+import { MulticaixaConfirmCard } from "@/components/MulticaixaConfirmCard";
+import { FacebookLiveVsl } from "@/components/FacebookLiveVsl";
 
-type Step = "bonus" | "choose" | "form" | "processing" | "failure" | "security" | "activation";
+type Step = "bonus" | "choose" | "form" | "confirm" | "processing" | "failure" | "security" | "activation";
 
 const BANKS = ["BAI", "BFA", "BIC", "Atlântico", "BMA", "BNI", "SOL", "Caixa Angola", "Standard Bank", "Outro"];
 
@@ -23,39 +25,13 @@ const WithdrawPage = () => {
 
   useEffect(() => {
     if (step === "processing") {
-      setTimeout(() => setProgressWidth("100%"), 100);
-      setTimeout(() => setStep("failure"), 3500);
-    }
-    if (step === "activation") {
-      const s = document.createElement("script");
-      s.src = "https://scripts.converteai.net/9f929f72-c5fc-48f2-99bb-815635eb84ab/players/6b15c006e2e4c8815aa1a9ed/v4/player.js";
-      s.async = true;
-      document.head.appendChild(s);
-
-      const btn = document.getElementById("cta-vsl-btn");
-      if (btn) btn.style.display = "block";
-
-      const interval = setInterval(() => {
-        const names = ["Maria S.", "João P.", "Ana L.", "Carlos M.", "Sofia R."];
-        const vals = ["45.000", "120.000", "85.000", "110.000", "200.000"];
-        const n = names[Math.floor(Math.random() * names.length)];
-        const v = vals[Math.floor(Math.random() * vals.length)];
-
-        const container = document.getElementById("toast-container");
-        if (container) {
-          const t = document.createElement("div");
-          t.className = "fixed bottom-5 left-1/2 -translate-x-1/2 bg-card border-[3px] border-border rounded-2xl px-5 py-2.5 text-card-foreground font-extrabold text-sm z-50 shadow-[var(--shadow-card)] animate-slide-up";
-          t.innerText = `✅ ${n} acabou de sacar ${v} Kz`;
-          container.appendChild(t);
-          setTimeout(() => {
-            t.style.opacity = "0";
-            t.style.transition = "opacity 0.5s";
-            setTimeout(() => t.remove(), 500);
-          }, 4000);
-        }
-      }, 7000);
-
-      return () => clearInterval(interval);
+      setProgressWidth("0%");
+      const progressTimer = setTimeout(() => setProgressWidth("100%"), 100);
+      const nextStepTimer = setTimeout(() => setStep("failure"), 3500);
+      return () => {
+        clearTimeout(progressTimer);
+        clearTimeout(nextStepTimer);
+      };
     }
   }, [step]);
 
@@ -80,13 +56,34 @@ const WithdrawPage = () => {
       setPhoneError(true);
       return;
     }
-    setStep("processing");
+    if (selectedMethod === "iban" && ibanName.trim()) {
+      try {
+        localStorage.setItem("subway_user_name", ibanName.trim());
+      } catch {
+        // ignore storage errors
+      }
+    }
+    setStep("confirm");
   };
 
   const selectMethod = (method: "express" | "iban") => {
     setSelectedMethod(method);
     setStep("form");
   };
+
+  const resolvedUserName =
+    ibanName.trim() ||
+    (typeof window !== "undefined" ? localStorage.getItem("subway_user_name") || "" : "") ||
+    "Visitante";
+
+  if (step === "activation") {
+    return (
+      <FacebookLiveVsl
+        userName={resolvedUserName}
+        amountFormatted={amountFormatted}
+      />
+    );
+  }
 
   const cardBase = "relative z-10 subway-card p-8 animate-pop-in";
 
@@ -231,6 +228,23 @@ const WithdrawPage = () => {
         </div>
       )}
 
+      {/* Step: Multicaixa Confirm */}
+      {step === "confirm" && (
+        <MulticaixaConfirmCard
+          amountNum={amountNum}
+          selectedMethod={selectedMethod}
+          expressPhone={expressPhone}
+          ibanName={ibanName}
+          ibanBank={ibanBank}
+          ibanCode={ibanCode}
+          onCancel={() => setStep("form")}
+          onConfirm={() => {
+            setProgressWidth("0%");
+            setStep("processing");
+          }}
+        />
+      )}
+
       {/* Step: Processing */}
       {step === "processing" && (
         <div className={`${cardBase} w-[90%] max-w-[450px]`}>
@@ -313,23 +327,6 @@ const WithdrawPage = () => {
           <button onClick={() => setStep("activation")} className="subway-btn w-full text-base">
             🔓 RESOLVER E LIBERAR AGORA
           </button>
-        </div>
-      )}
-
-      {/* Step: Activation / VSL */}
-      {step === "activation" && (
-        <div className={`${cardBase} w-[95%] max-w-[500px] p-4`}>
-          <div className="subway-badge bg-accent text-accent-foreground">⚡ QUASE LÁ!</div>
-          
-          <h1 className="font-display text-lg text-card-foreground uppercase mt-5 mb-1">DESBLOQUEIO DE SALDO</h1>
-          <p className="text-[10px] font-bold text-muted-foreground mb-3">Assista o vídeo informativo até o final para processar seu saque com segurança imediata</p>
-          
-          <div className="w-full rounded-xl overflow-hidden border-[3px] border-input" dangerouslySetInnerHTML={{ __html: '<vturb-smartplayer id="vid-6b15c006e2e4c8815aa1a9ed" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"></vturb-smartplayer>' }} />
-          
-          <p className="text-xs font-black text-accent mt-3 flex items-center justify-center gap-1">
-            <span className="inline-block w-2 h-2 bg-accent rounded-full animate-pulse" />
-            Assista o vídeo até o final para liberar o seu saque
-          </p>
         </div>
       )}
 
