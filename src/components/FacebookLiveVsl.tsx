@@ -227,7 +227,7 @@ export const FacebookLiveVsl: React.FC<FacebookLiveVslProps> = ({
   // Inject Vturb smartplayer script once
   useEffect(() => {
     const scriptUrl =
-      "https://scripts.converteai.net/9f929f72-c5fc-48f2-99bb-815635eb84ab/players/6b15c006e2e4c8815aa1a9ed/v4/player.js";
+      "https://scripts.converteai.net/1a338a78-ad73-4bea-8063-e311aa0cac74/players/6b2ea0a1cf0822eff1db50bf/v4/player.js";
     const existing = document.querySelector(`script[src="${scriptUrl}"]`);
     if (!existing) {
       const s = document.createElement("script");
@@ -386,7 +386,7 @@ export const FacebookLiveVsl: React.FC<FacebookLiveVslProps> = ({
 
     const getPlayerSeconds = (): number => {
       try {
-        const el = document.getElementById("vid-6b15c006e2e4c8815aa1a9ed") as
+        const el = document.getElementById("vid-6b2ea0a1cf0822eff1db50bf") as
           | (HTMLElement & {
               currentTime?: number;
               video?: { currentTime?: number };
@@ -734,7 +734,7 @@ export const FacebookLiveVsl: React.FC<FacebookLiveVslProps> = ({
             className="w-full"
             dangerouslySetInnerHTML={{
               __html:
-                '<vturb-smartplayer id="vid-6b15c006e2e4c8815aa1a9ed" style="display: block; margin: 0 auto; width: 100%;"></vturb-smartplayer>',
+                '<vturb-smartplayer id="vid-6b2ea0a1cf0822eff1db50bf" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 178.21782178217822% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer>',
             }}
           />
 
